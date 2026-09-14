@@ -10,6 +10,7 @@ export default function CustomerServicePage() {
   const certs = [
     { src: '/images/certs/coc.jpg', alt: '醫療器材許可證 1' },
     { src: '/images/certs/cqc.jpg', alt: '醫療器材許可證 2' },
+    { src: '/images/certs/fda.png', alt: '醫療器材許可證 3' }
   ];
 
   return (

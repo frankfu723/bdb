@@ -1,6 +1,7 @@
 'use client';
 
 import Image from "next/image";
+import Certificates from '@/components/Certificates';
 import {
   DocumentCheckIcon,
   ChatBubbleBottomCenterTextIcon,
@@ -13,8 +14,7 @@ import {
 const certs = [
   { src: "/images/certs/coc.jpg", alt: "醫療器材許可證 1" },
   { src: "/images/certs/cqc.jpg", alt: "醫療器材許可證 2" },
-  // { src: "/images/certs/cert3.jpg", alt: "醫療器材許可證 3" },
-  // { src: "/images/certs/cert4.jpg", alt: "醫療器材許可證 4" },
+  { src: '/images/certs/fda.png', alt: '醫療器材許可證 3' }
 ];
 
 export default function AboutPage() {
@@ -176,34 +176,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-
-      {/* ── 證書區 ── */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="font-serif text-3xl font-semibold text-green-900">
-            相關技術證書
-          </h2>
-          <p className="mt-2 text-gray-500">
-            產品經 CQC 與 CNAS 認證檢測，符合國際品質與安全標準，安心選用
-          </p>
-        </div>
-
-        <div className="mt-8 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {certs.map(({ src, alt }, idx) => (
-            <div
-              key={idx}
-              className="relative w-full h-0 pb-[125%] shadow-lg overflow-hidden "
-            >
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                className="object-contain"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* 證照 */}
+      <Certificates certs={certs} />
     </div>
   );
 }
