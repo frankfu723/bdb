@@ -51,7 +51,7 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-white shadow-md border-b border-gray-200 font-serif font-semibold">
+    <header className="fixed top-0 left-0 w-full z-50 bg-white shadow-md border-b border-gray-200 font-sans font-semibold">
       {/* 頂部藍色資訊列 */}
       <TopBar />
 

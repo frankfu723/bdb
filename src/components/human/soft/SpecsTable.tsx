@@ -111,7 +111,7 @@ export default function SpecsTable() {
 
   return (
     <>
-      <h2 className="mb-6 text-center font-serif text-3xl font-semibold text-green-900 md:mb-8 md:text-4xl">
+      <h2 className="mb-6 text-center font-sans text-3xl font-semibold text-green-900 md:mb-8 md:text-4xl">
         規格說明
       </h2>
 
@@ -122,7 +122,7 @@ export default function SpecsTable() {
             key={colIdx}
             className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
           >
-            <div className="bg-green-900/90 px-4 py-3 text-center font-serif font-semibold leading-relaxed text-white">
+            <div className="bg-green-900/90 px-4 py-3 text-center font-sans font-semibold leading-relaxed text-white">
               {HEADERS[colIdx]}
             </div>
 
@@ -150,7 +150,7 @@ export default function SpecsTable() {
 
       {/* 桌機版 */}
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[900px] table-auto border-collapse border border-gray-200 font-serif text-sm text-green-900 md:text-base">
+        <table className="w-full min-w-[900px] table-auto border-collapse border border-gray-200 font-sans text-sm text-green-900 md:text-base">
           <thead>
             <tr className="bg-green-900 text-white">
               {HEADERS.map((header) => (

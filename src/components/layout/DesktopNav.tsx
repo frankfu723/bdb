@@ -1,148 +1,1059 @@
-// /src/components/DesktopNav.tsx
+
 'use client';
-import Link from "next/link";
-import { FaChevronDown } from "react-icons/fa";
 
-type Region = { region: string; items: { name: string; url: string }[] };
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 
-// 註：目前未使用 partnerRegions，但先保留型別介面
-export default function DesktopNav({}: { partnerRegions: Region[] }) {
+import {
+  ChevronDownIcon,
+  ArrowUpRightIcon,
+  ArrowRightIcon,
+  CpuChipIcon,
+  CubeIcon,
+  MapPinIcon,
+  DocumentTextIcon,
+  NewspaperIcon,
+  PlayCircleIcon,
+} from '@heroicons/react/24/outline';
+
+// ==================================================
+// TYPES
+// ==================================================
+
+type Region = {
+  region: string;
+  items: {
+    name: string;
+    url: string;
+  }[];
+};
+
+type MenuType = 'products' | 'locations' | 'resources';
+
+type NavLink = {
+  title: string;
+  description: string;
+  href: string;
+};
+
+// ==================================================
+// PRODUCT NAVIGATION
+// ==================================================
+
+const CHIP_LINKS: NavLink[] = [
+  {
+    title: '寵物晶片',
+    description: 'RFID 識別、溫感晶片與讀卡機',
+    href: '/products/chip-series/pet',
+  },
+  {
+    title: '汽車晶片',
+    description: '汽車相關晶片產品',
+    href: '/products/chip-series/auto',
+  },
+];
+
+const OXY_LINKS: NavLink[] = [
+  {
+    title: '寵物高壓氧艙',
+    description: '動物醫療與專業照護設備',
+    href: '/products/oxy-series/pet',
+  },
+  {
+    title: '人用微壓氧艙',
+    description: '日常保養與健康管理設備',
+    href: '/products/oxy-series/human/soft',
+  },
+];
+
+// ==================================================
+// LOCATION NAVIGATION
+// ==================================================
+
+const LOCATION_LINKS = [
+  {
+    Icon: MapPinIcon,
+    title: '寵物高壓氧艙據點',
+    description: '動物醫療與專業照護場域',
+    href: '/locations/pet',
+  },
+  {
+    Icon: MapPinIcon,
+    title: '人用微壓氧艙據點',
+    description: '運動恢復與健康管理場域',
+    href: '/locations/human',
+  },
+];
+
+// ==================================================
+// RESOURCE NAVIGATION
+// ==================================================
+
+const RESOURCE_LINKS = [
+  {
+    Icon: DocumentTextIcon,
+    title: '醫學文獻',
+    description: '相關研究與學術資料',
+    href: '/resources/papers',
+  },
+  {
+    Icon: NewspaperIcon,
+    title: '新聞報導',
+    description: '品牌消息與產業資訊',
+    href: '/resources/news',
+  },
+  {
+    Icon: PlayCircleIcon,
+    title: '影音科普',
+    description: '氧艙知識與科普短影片',
+    href: '/resources/videos',
+  },
+];
+
+const LINE_URL = 'https://lin.ee/99Ad6LH';
+
+// ==================================================
+// SHARED STYLES
+// ==================================================
+
+const NAV_ITEM_CLASS = `
+  relative inline-flex items-center
+  justify-center whitespace-nowrap
+  px-2 py-5
+  text-[13px] font-medium
+  transition-colors duration-200
+  hover:text-[#0C3028]
+  focus-visible:outline
+  focus-visible:outline-2
+  focus-visible:outline-offset-[-2px]
+  focus-visible:outline-[#557D6C]
+  md:px-3 md:text-[14px]
+  lg:px-4 lg:text-[15px]
+  xl:px-5 xl:text-base
+`;
+
+// ==================================================
+// SHARED COMPONENT — PRODUCT LINK
+// ==================================================
+
+function ProductLink({
+  item,
+  onClose,
+  active,
+}: {
+  item: NavLink;
+  onClose: () => void;
+  active: boolean;
+}) {
   return (
-    // ✅ 640px(=sm) 以上就顯示，iPad 不會消失
-    <nav className="hidden sm:flex flex-1 justify-end font-serif font-semibold">
-      <ul className="flex items-center text-[13px] sm:text-sm md:text-[15px] lg:text-base text-green-900 divide-x divide-green-700">
-        <li className="px-2 sm:px-2.5 md:px-3 lg:px-5 whitespace-nowrap">
-          <Link href="/">首頁</Link>
+    <Link
+      href={item.href}
+      onClick={onClose}
+      aria-current={active ? 'page' : undefined}
+      className={`
+        group/product flex items-start
+        justify-between gap-4
+        rounded-sm px-4 py-4
+        transition-colors duration-200
+        ${
+          active
+            ? 'bg-[#EDF3EF]'
+            : 'hover:bg-[#F1F5F2]'
+        }
+      `}
+    >
+      <div className="min-w-0">
+
+        <p className="text-[15px] font-semibold text-[#0C3028]">
+          {item.title}
+        </p>
+
+        <p className="mt-1.5 text-[12px] font-normal leading-relaxed text-[#64736B]">
+          {item.description}
+        </p>
+
+      </div>
+
+      <ArrowUpRightIcon
+        aria-hidden="true"
+        className="
+          mt-1 h-4 w-4 shrink-0
+          text-[#557D6C]
+          transition-transform duration-200
+          group-hover/product:-translate-y-0.5
+          group-hover/product:translate-x-0.5
+          motion-reduce:transition-none
+        "
+      />
+    </Link>
+  );
+}
+
+// ==================================================
+// DESKTOP NAVIGATION
+// ==================================================
+
+export default function DesktopNav(
+  _props: { partnerRegions: Region[] }
+) {
+  const pathname = usePathname() ?? '';
+
+  const [openMenu, setOpenMenu] =
+    useState<MenuType | null>(null);
+
+  const navRef = useRef<HTMLElement>(null);
+
+  const triggerRefs = useRef<
+    Partial<Record<MenuType, HTMLButtonElement | null>>
+  >({});
+
+  const pointerOpenedMenu = useRef<MenuType | null>(null);
+
+  // Close dropdown when changing pages
+
+  useEffect(() => {
+    setOpenMenu(null);
+    pointerOpenedMenu.current = null;
+  }, [pathname]);
+
+  // Close dropdown when clicking outside or pressing ESC
+
+  useEffect(() => {
+    function handlePointerDown(event: PointerEvent) {
+      if (
+        navRef.current &&
+        !navRef.current.contains(event.target as Node)
+      ) {
+        setOpenMenu(null);
+        pointerOpenedMenu.current = null;
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && openMenu) {
+        triggerRefs.current[openMenu]?.focus();
+        setOpenMenu(null);
+        pointerOpenedMenu.current = null;
+      }
+    }
+
+    document.addEventListener(
+      'pointerdown',
+      handlePointerDown
+    );
+
+    document.addEventListener(
+      'keydown',
+      handleKeyDown
+    );
+
+    return () => {
+      document.removeEventListener(
+        'pointerdown',
+        handlePointerDown
+      );
+
+      document.removeEventListener(
+        'keydown',
+        handleKeyDown
+      );
+    };
+  }, [openMenu]);
+
+  function closeMenu() {
+    setOpenMenu(null);
+    pointerOpenedMenu.current = null;
+  }
+
+  function toggleMenu(menu: MenuType) {
+    // If already opened by mouse hover, keep it open
+    // on the first click. Touch and keyboard use toggle.
+
+    if (pointerOpenedMenu.current === menu) {
+      pointerOpenedMenu.current = null;
+      setOpenMenu(menu);
+      return;
+    }
+
+    setOpenMenu((current) =>
+      current === menu ? null : menu
+    );
+  }
+
+  function handleMouseEnter(
+    menu: MenuType,
+    pointerType: string
+  ) {
+    if (pointerType !== 'mouse') return;
+
+    pointerOpenedMenu.current = menu;
+    setOpenMenu(menu);
+  }
+
+  function handleMouseLeave(
+    menu: MenuType,
+    pointerType: string
+  ) {
+    if (pointerType !== 'mouse') return;
+
+    pointerOpenedMenu.current = null;
+
+    setOpenMenu((current) =>
+      current === menu ? null : current
+    );
+  }
+
+  function isActive(href: string) {
+    if (href === '/') return pathname === '/';
+
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`)
+    );
+  }
+
+  function isMenuActive(menu: MenuType) {
+    switch (menu) {
+      case 'products':
+        return pathname.startsWith('/products');
+
+      case 'locations':
+        return pathname.startsWith('/locations');
+
+      case 'resources':
+        return pathname.startsWith('/resources');
+
+      default:
+        return false;
+    }
+  }
+
+  // ==================================================
+  // ACTIVE INDICATOR
+  // ==================================================
+
+  function ActiveIndicator({
+    active,
+  }: {
+    active: boolean;
+  }) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`
+          absolute bottom-0 left-3 right-3
+          h-[2px] origin-center
+          bg-[#0C3028]
+          transition-transform duration-200
+          ${
+            active
+              ? 'scale-x-100'
+              : 'scale-x-0 group-hover/nav:scale-x-100'
+          }
+        `}
+      />
+    );
+  }
+
+  // ==================================================
+  // DROPDOWN BUTTON
+  // ==================================================
+
+  function renderMenuButton(
+    menu: MenuType,
+    label: string
+  ) {
+    const expanded = openMenu === menu;
+    const active = expanded || isMenuActive(menu);
+
+    return (
+      <button
+        ref={(element) => {
+          triggerRefs.current[menu] = element;
+        }}
+        type="button"
+        onClick={() => toggleMenu(menu)}
+        aria-expanded={expanded}
+        aria-controls={`desktop-${menu}-menu`}
+        className={`
+          ${NAV_ITEM_CLASS}
+          group/nav cursor-pointer gap-1.5
+          ${
+            active
+              ? 'text-[#0C3028]'
+              : 'text-[#33443D]'
+          }
+        `}
+      >
+        {label}
+
+        <ChevronDownIcon
+          aria-hidden="true"
+          className={`
+            h-3 w-3 shrink-0
+            text-[#557D6C]
+            transition-transform duration-200
+            motion-reduce:transition-none
+            ${expanded ? 'rotate-180' : 'rotate-0'}
+          `}
+        />
+
+        <ActiveIndicator active={active} />
+      </button>
+    );
+  }
+
+  // ==================================================
+  // MAIN NAVIGATION
+  // ==================================================
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="主要網站導覽"
+      className="hidden flex-1 justify-end font-sans sm:flex"
+      onBlur={(event) => {
+        if (
+          !event.currentTarget.contains(
+            event.relatedTarget as Node | null
+          )
+        ) {
+          closeMenu();
+        }
+      }}
+    >
+
+      <ul className="flex items-center">
+
+        {/* ==========================================
+            01. HOME
+        ========================================== */}
+
+        <li>
+          <Link
+            href="/"
+            onClick={closeMenu}
+            aria-current={isActive('/') ? 'page' : undefined}
+            className={`
+              ${NAV_ITEM_CLASS}
+              group/nav
+              ${
+                isActive('/')
+                  ? 'text-[#0C3028]'
+                  : 'text-[#33443D]'
+              }
+            `}
+          >
+            首頁
+
+            <ActiveIndicator active={isActive('/')} />
+          </Link>
         </li>
 
-        <li className="px-2 sm:px-2.5 md:px-3 lg:px-5 whitespace-nowrap">
-          <Link href="/about">關於寶的寶</Link>
+        {/* ==========================================
+            02. ABOUT
+        ========================================== */}
+
+        <li>
+          <Link
+            href="/about"
+            onClick={closeMenu}
+            aria-current={
+              isActive('/about') ? 'page' : undefined
+            }
+            className={`
+              ${NAV_ITEM_CLASS}
+              group/nav
+              ${
+                isActive('/about')
+                  ? 'text-[#0C3028]'
+                  : 'text-[#33443D]'
+              }
+            `}
+          >
+            關於寶的寶
+
+            <ActiveIndicator
+              active={isActive('/about')}
+            />
+          </Link>
         </li>
 
-        {/* 產品介紹（改為：氧艙系列＋醫美產品） */}
-        <li className="relative px-2 sm:px-2.5 md:px-3 lg:px-5 group whitespace-nowrap">
-          <span className="cursor-pointer inline-flex items-center gap-1">
-            產品介紹
-            <FaChevronDown className="transition-transform duration-200 group-hover:rotate-180" aria-hidden />
-          </span>
+        {/* ==========================================
+            03. PRODUCTS — MEGA MENU
+        ========================================== */}
 
-          {/* 提高可滑入區域，避免移出後閃爍 */}
-          <span className="absolute left-0 right-0 top-full h-2 block" />
+        <li
+          className="relative"
+          onPointerEnter={(event) =>
+            handleMouseEnter(
+              'products',
+              event.pointerType
+            )
+          }
+          onPointerLeave={(event) =>
+            handleMouseLeave(
+              'products',
+              event.pointerType
+            )
+          }
+        >
+
+          {renderMenuButton('products', '產品介紹')}
 
           <div
-            className="
-              absolute left-1/2 -translate-x-1/2 top-full mt-2
-              w-[280px] md:w-[320px]
-              bg-white shadow-lg border border-gray-100 z-10
-              opacity-0 invisible transition-opacity duration-200
-              group-hover:opacity-100 group-hover:visible
-            "
-            role="menu"
-            aria-label="產品介紹選單"
+            id="desktop-products-menu"
+            className={`
+              absolute left-1/2 top-full
+              z-50 w-[min(560px,calc(100vw_-_32px))]
+              -translate-x-1/2 pt-3
+              transition-all duration-200
+              motion-reduce:transition-none
+              ${
+                openMenu === 'products'
+                  ? 'visible translate-y-0 opacity-100'
+                  : 'invisible translate-y-2 opacity-0 pointer-events-none'
+              }
+            `}
           >
-            <div className="py-1">
-              <div className="px-4 pt-3 pb-1 font-bold text-green-800/80 tracking-wider">氧艙系列</div>
-              <Link href="/products/oxy-series/human/soft" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                人用微壓氧艙
-              </Link>
-              <Link href="/products/oxy-series/human/premium" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                豪華高壓氧艙
-              </Link>
-              <Link href="/products/oxy-series/pet" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                寵物高壓氧艙
-              </Link>
-              
-              <div className="px-4 pt-3 pb-1 font-bold text-green-800/80 tracking-wider">芯片系列</div>
-              <Link href="/products/chip-series/pet" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                寵物芯片
-              </Link>
-              <Link href="/products/chip-series/auto" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                汽車芯片
-              </Link>
-              <Link href="/products/chip-series/semiconductor" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                半導體芯片
-              </Link>
 
-              {/* <div className="px-4 pt-4 pb-1 text-s font-bold text-green-800/80 tracking-wider border-t border-gray-100 mt-1">保養系列</div>
-              <Link href="/products/aesthetics/exosome-microcrystal-mask" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                外泌體微晶貼膜
-              </Link>
-              <Link href="/products/aesthetics/hair-serum" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                靈芝多肽生髮液
-              </Link>
-              <Link href="/products/aesthetics/qi-blood-essence" className="block px-4 py-2 text-gray-700 hover:bg-gray-50" role="menuitem">
-                氣血提升精華
-              </Link> */}
+            <div
+              className="
+                overflow-hidden rounded-md
+                border border-[#DCE5DF]
+                bg-white
+                shadow-[0_12px_40px_rgba(12,48,40,0.10)]
+              "
+            >
+
+              {/* Mega Menu Header */}
+
+              <div
+                className="
+                  border-b border-[#E1E8E3]
+                  bg-[#F8FAF8] px-6 py-5
+                "
+              >
+                <p
+                  className="
+                    text-[10px] font-semibold uppercase
+                    tracking-[0.2em] text-[#557D6C]
+                  "
+                >
+                  BDB Product Solutions
+                </p>
+
+                <p className="mt-2 text-lg font-semibold text-[#0C3028]">
+                  探索產品系列
+                </p>
+              </div>
+
+              {/* Two Column Product Menu */}
+
+              <div className="grid grid-cols-2 divide-x divide-[#E1E8E3]">
+
+                {/* RFID Series */}
+
+                <div className="min-w-0 p-4">
+
+                  <div
+                    className="
+                      mb-2 flex items-center gap-3
+                      px-4 pb-4 pt-2
+                    "
+                  >
+
+                    <span
+                      className="
+                        flex h-10 w-10 shrink-0
+                        items-center justify-center
+                        rounded-sm bg-[#EDF3EF]
+                        text-[#557D6C]
+                      "
+                    >
+                      <CpuChipIcon
+                        aria-hidden="true"
+                        className="h-5 w-5"
+                      />
+                    </span>
+
+                    <div>
+
+                      <p className="text-[15px] font-semibold text-[#0C3028]">
+                        晶片系列
+                      </p>
+
+                      <p className="mt-1 text-[10px] tracking-wide text-[#64736B]">
+                        RFID Technology
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  <div className="space-y-1">
+                    {CHIP_LINKS.map((item) => (
+                      <ProductLink
+                        key={item.href}
+                        item={item}
+                        active={isActive(item.href)}
+                        onClose={closeMenu}
+                      />
+                    ))}
+                  </div>
+
+                </div>
+
+                {/* Oxygen Series */}
+
+                <div className="min-w-0 p-4">
+
+                  <div
+                    className="
+                      mb-2 flex items-center gap-3
+                      px-4 pb-4 pt-2
+                    "
+                  >
+
+                    <span
+                      className="
+                        flex h-10 w-10 shrink-0
+                        items-center justify-center
+                        rounded-sm bg-[#EDF3EF]
+                        text-[#557D6C]
+                      "
+                    >
+                      <CubeIcon
+                        aria-hidden="true"
+                        className="h-5 w-5"
+                      />
+                    </span>
+
+                    <div>
+
+                      <p className="text-[15px] font-semibold text-[#0C3028]">
+                        氧艙系列
+                      </p>
+
+                      <p className="mt-1 text-[10px] tracking-wide text-[#64736B]">
+                        Oxygen Systems
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  <div className="space-y-1">
+                    {OXY_LINKS.map((item) => (
+                      <ProductLink
+                        key={item.href}
+                        item={item}
+                        active={isActive(item.href)}
+                        onClose={closeMenu}
+                      />
+                    ))}
+                  </div>
+
+                </div>
+
+              </div>
+
+              {/* Mega Menu Footer */}
+
+              <div
+                className="
+                  flex items-center justify-between
+                  gap-4 border-t border-[#E1E8E3]
+                  bg-[#F8FAF8] px-6 py-4
+                "
+              >
+
+                <p className="text-xs text-[#64736B]">
+                  產品選擇與商業合作
+                </p>
+
+                <Link
+                  href="/customer-service#contact"
+                  onClick={closeMenu}
+                  className="
+                    group/cta inline-flex items-center
+                    gap-2 whitespace-nowrap
+                    text-xs font-semibold
+                    text-[#0C3028]
+                    transition-colors
+                    hover:text-[#557D6C]
+                  "
+                >
+                  洽詢產品資訊
+
+                  <ArrowRightIcon
+                    aria-hidden="true"
+                    className="
+                      h-4 w-4
+                      transition-transform duration-200
+                      group-hover/cta:translate-x-1
+                      motion-reduce:transition-none
+                    "
+                  />
+
+                </Link>
+
+              </div>
+
             </div>
+
           </div>
+
         </li>
 
-        {/* 服務據點（維持原設計） */}
-        <li className="relative px-2 sm:px-2.5 md:px-3 lg:px-5 group whitespace-nowrap">
-          <span className="cursor-pointer inline-flex items-center gap-1">
-            服務據點
-            <FaChevronDown className="transition-transform duration-200 group-hover:rotate-180" aria-hidden />
-          </span>
-          <span className="absolute left-0 right-0 top-full h-2 block" />
+        {/* ==========================================
+            04. SERVICE LOCATIONS
+        ========================================== */}
+
+        <li
+          className="relative"
+          onPointerEnter={(event) =>
+            handleMouseEnter(
+              'locations',
+              event.pointerType
+            )
+          }
+          onPointerLeave={(event) =>
+            handleMouseLeave(
+              'locations',
+              event.pointerType
+            )
+          }
+        >
+
+          {renderMenuButton('locations', '服務據點')}
+
           <div
-            className="
-              absolute left-1/2 -translate-x-1/2 top-full mt-2
-              w-60 md:w-64
-              bg-white shadow-lg border border-gray-100 z-10
-              opacity-0 invisible transition-opacity duration-200
-              group-hover:opacity-100 group-hover:visible
-            "
-            role="menu"
-            aria-label="服務據點選單"
+            id="desktop-locations-menu"
+            className={`
+              absolute right-0 top-full z-50
+              w-[290px] pt-3
+              transition-all duration-200
+              motion-reduce:transition-none
+              ${
+                openMenu === 'locations'
+                  ? 'visible translate-y-0 opacity-100'
+                  : 'invisible translate-y-2 opacity-0 pointer-events-none'
+              }
+            `}
           >
-            <div className="py-2">
-              <Link href="/locations/pet" className="block px-4 py-2 text-gray-600 hover:bg-gray-50" role="menuitem">
-                寵物照護場域
-              </Link>
-              <Link href="/locations/human" className="block px-4 py-2 text-gray-600 hover:bg-gray-50" role="menuitem">
-                運動恢復場域
-              </Link>
+
+            <div
+              className="
+                overflow-hidden rounded-md
+                border border-[#DCE5DF]
+                bg-white
+                shadow-[0_12px_40px_rgba(12,48,40,0.10)]
+              "
+            >
+
+              <div
+                className="
+                  border-b border-[#E1E8E3]
+                  bg-[#F8FAF8] px-5 py-4
+                "
+              >
+                <p
+                  className="
+                    text-[10px] font-semibold uppercase
+                    tracking-[0.18em] text-[#557D6C]
+                  "
+                >
+                  Service Locations
+                </p>
+
+                <p className="mt-2 text-base font-semibold text-[#0C3028]">
+                  尋找服務據點
+                </p>
+
+              </div>
+
+              <div className="space-y-1 p-2">
+
+                {LOCATION_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={
+                      isActive(item.href) ? 'page' : undefined
+                    }
+                    className={`
+                      group/location flex items-start
+                      gap-3 rounded-sm px-4 py-4
+                      transition-colors duration-200
+                      ${
+                        isActive(item.href)
+                          ? 'bg-[#EDF3EF]'
+                          : 'hover:bg-[#F1F5F2]'
+                      }
+                    `}
+                  >
+
+                    <item.Icon
+                      aria-hidden="true"
+                      className="
+                        mt-0.5 h-5 w-5
+                        shrink-0 text-[#557D6C]
+                      "
+                    />
+
+                    <div className="min-w-0 flex-1">
+
+                      <p className="text-[14px] font-semibold text-[#0C3028]">
+                        {item.title}
+                      </p>
+
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#64736B]">
+                        {item.description}
+                      </p>
+
+                    </div>
+
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="
+                        mt-1 h-4 w-4 shrink-0
+                        text-[#557D6C]
+                        transition-transform duration-200
+                        group-hover/location:-translate-y-0.5
+                        group-hover/location:translate-x-0.5
+                        motion-reduce:transition-none
+                      "
+                    />
+
+                  </Link>
+                ))}
+
+              </div>
+
             </div>
+
           </div>
+
         </li>
 
-        {/* 相關資訊（維持原設計） */}
-        <li className="relative px-2 sm:px-2.5 md:px-3 lg:px-5 group whitespace-nowrap">
-          <span className="cursor-pointer inline-flex items-center gap-1">
-            相關資訊
-            <FaChevronDown className="transition-transform duration-200 group-hover:rotate-180" aria-hidden />
-          </span>
-          <span className="absolute left-0 right-0 top-full h-2 block" />
+        {/* ==========================================
+            05. KNOWLEDGE & RESOURCES
+        ========================================== */}
+
+        <li
+          className="relative"
+          onPointerEnter={(event) =>
+            handleMouseEnter(
+              'resources',
+              event.pointerType
+            )
+          }
+          onPointerLeave={(event) =>
+            handleMouseLeave(
+              'resources',
+              event.pointerType
+            )
+          }
+        >
+
+          {renderMenuButton('resources', '相關資訊')}
+
           <div
-            className="
-              absolute left-1/2 -translate-x-1/2 top-full mt-2
-              w-56 md:w-60
-              bg-white shadow-lg border border-gray-100 z-10
-              opacity-0 invisible transition-opacity duration-200
-              group-hover:opacity-100 group-hover:visible
-            "
-            role="menu"
-            aria-label="相關資訊選單"
+            id="desktop-resources-menu"
+            className={`
+              absolute right-0 top-full z-50
+              w-[280px] pt-3
+              transition-all duration-200
+              motion-reduce:transition-none
+              ${
+                openMenu === 'resources'
+                  ? 'visible translate-y-0 opacity-100'
+                  : 'invisible translate-y-2 opacity-0 pointer-events-none'
+              }
+            `}
           >
-            <Link href="/resources/papers" className="block px-4 py-2 text-gray-600 hover:bg-gray-50" role="menuitem">
-              醫學文獻
-            </Link>
-            <Link href="/resources/news" className="block px-4 py-2 text-gray-600 hover:bg-gray-50" role="menuitem">
-              新聞報導
-            </Link>
-            <Link href="/resources/videos" className="block px-4 py-2 text-gray-600 hover:bg-gray-50" role="menuitem">
-              影音科普
-            </Link>
+
+            <div
+              className="
+                overflow-hidden rounded-md
+                border border-[#DCE5DF]
+                bg-white
+                shadow-[0_12px_40px_rgba(12,48,40,0.10)]
+              "
+            >
+
+              <div
+                className="
+                  border-b border-[#E1E8E3]
+                  bg-[#F8FAF8] px-5 py-4
+                "
+              >
+
+                <p
+                  className="
+                    text-[10px] font-semibold uppercase
+                    tracking-[0.18em] text-[#557D6C]
+                  "
+                >
+                  Knowledge &amp; Resources
+                </p>
+
+                <p className="mt-2 text-base font-semibold text-[#0C3028]">
+                  專業知識與資訊
+                </p>
+
+              </div>
+
+              <div className="space-y-1 p-2">
+
+                {RESOURCE_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={
+                      isActive(item.href) ? 'page' : undefined
+                    }
+                    className={`
+                      group/resource flex items-start
+                      gap-3 rounded-sm px-4 py-4
+                      transition-colors duration-200
+                      ${
+                        isActive(item.href)
+                          ? 'bg-[#EDF3EF]'
+                          : 'hover:bg-[#F1F5F2]'
+                      }
+                    `}
+                  >
+
+                    <item.Icon
+                      aria-hidden="true"
+                      className="
+                        mt-0.5 h-5 w-5
+                        shrink-0 text-[#557D6C]
+                      "
+                    />
+
+                    <div className="min-w-0 flex-1">
+
+                      <p className="text-[14px] font-semibold text-[#0C3028]">
+                        {item.title}
+                      </p>
+
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#64736B]">
+                        {item.description}
+                      </p>
+
+                    </div>
+
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="
+                        mt-1 h-4 w-4 shrink-0
+                        text-[#557D6C]
+                        transition-transform duration-200
+                        group-hover/resource:-translate-y-0.5
+                        group-hover/resource:translate-x-0.5
+                        motion-reduce:transition-none
+                      "
+                    />
+
+                  </Link>
+                ))}
+
+              </div>
+
+            </div>
+
           </div>
+
         </li>
 
-        <li className="px-2 sm:px-2.5 md:px-3 lg:px-5 whitespace-nowrap">
-          <Link href="/customer-service">客戶服務</Link>
+        {/* ==========================================
+            06. CUSTOMER SERVICE
+        ========================================== */}
+
+        <li>
+
+          <Link
+            href="/customer-service"
+            onClick={closeMenu}
+            aria-current={
+              isActive('/customer-service')
+                ? 'page'
+                : undefined
+            }
+            className={`
+              ${NAV_ITEM_CLASS}
+              group/nav
+              ${
+                isActive('/customer-service')
+                  ? 'text-[#0C3028]'
+                  : 'text-[#33443D]'
+              }
+            `}
+          >
+
+            客戶服務
+
+            <ActiveIndicator
+              active={isActive('/customer-service')}
+            />
+
+          </Link>
+
         </li>
-        <li className="px-2 sm:px-2.5 md:px-3 lg:px-5 whitespace-nowrap">
-          <a href="https://lin.ee/99Ad6LH" target="_blank" rel="noopener noreferrer">聯絡我們</a>
+
+        {/* ==========================================
+            07. CONTACT CTA
+        ========================================== */}
+
+        <li className="ml-2 lg:ml-4 xl:ml-6">
+
+          <a
+            href={LINE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+            className="
+              group/contact inline-flex shrink-0
+              items-center justify-center
+              gap-2 whitespace-nowrap
+              rounded-sm border border-[#0C3028]
+              bg-[#0C3028]
+              px-3.5 py-2.5
+              text-[13px] font-medium text-white
+              transition-colors duration-200
+              hover:border-[#245344]
+              hover:bg-[#245344]
+              md:px-4 md:text-[14px]
+              lg:gap-3 lg:px-5 lg:py-3
+              lg:text-[15px]
+            "
+          >
+
+            聯絡我們
+
+            <ArrowUpRightIcon
+              aria-hidden="true"
+              className="
+                h-3.5 w-3.5 shrink-0
+                transition-transform duration-200
+                group-hover/contact:-translate-y-0.5
+                group-hover/contact:translate-x-0.5
+                motion-reduce:transition-none
+              "
+            />
+
+          </a>
+
         </li>
+
       </ul>
+
     </nav>
   );
 }

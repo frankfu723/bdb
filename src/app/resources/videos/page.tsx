@@ -1,7 +1,20 @@
-// /src/app/resources/videos/page.tsx
 
-import PageHeader from '@/components/PageHeader';
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+
+import {
+  PlayIcon,
+  XMarkIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  InformationCircleIcon,
+} from '@heroicons/react/24/outline';
+
+// ==================================================
+// TYPES
+// ==================================================
 
 type Video = {
   title: string;
@@ -11,14 +24,9 @@ type Video = {
   url: string;
 };
 
-const introLines: string[] = [
-  '透過短影片快速認識氧艙原理、毛孩照護、人體氧氣支持、運動恢復與日常保養觀念。',
-  '本專區以科普方式說明氧氣、壓力與身體恢復之間的關係，協助大眾建立正確的氧艙使用認知。',
-  '影片內容涵蓋寵物術後照護、皮膚照護、氧氣支持、運動恢復、睡眠與專注力等主題。',
-];
-
-const disclaimerNote =
-  '註：本專區內容為一般科普與產品知識介紹，非醫療診斷、治療建議或療效保證。如涉及個人健康、睡眠問題、運動傷害、寵物疾病、術後照護或特殊身體狀況，請諮詢專業醫師、獸醫師或相關專業人員。';
+// ==================================================
+// VIDEO DATA
+// ==================================================
 
 const videos: Video[] = [
   {
@@ -103,163 +111,892 @@ const videos: Video[] = [
   },
 ];
 
-const petVideos = videos.filter((video) => video.audience === '寵物氧艙');
-const humanVideos = videos.filter((video) => video.audience === '人體氧艙');
+const petVideos = videos.filter(
+  (video) => video.audience === '寵物氧艙'
+);
 
-function VideoTags({ video }: { video: Video }) {
+const humanVideos = videos.filter(
+  (video) => video.audience === '人體氧艙'
+);
+
+const disclaimerNote =
+  '本專區內容為一般科普與產品知識介紹，非醫療診斷、治療建議或療效保證。如涉及個人健康、睡眠問題、運動傷害、寵物疾病、術後照護或特殊身體狀況，請諮詢專業醫師、獸醫師或相關專業人員。';
+
+const CONTAINER =
+  'mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12';
+
+// ==================================================
+// VIDEO CARD
+// ==================================================
+
+function VideoCard({
+  video,
+  index,
+  onPlay,
+}: {
+  video: Video;
+  index: number;
+  onPlay: (
+    video: Video,
+    trigger: HTMLButtonElement
+  ) => void;
+}) {
   return (
-    <div className="mb-5 flex flex-wrap gap-2">
-      <span className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600">
-        {video.audience}
-      </span>
+    <article
+      className="
+        group relative flex h-full min-w-0
+        flex-col overflow-hidden
+        rounded-lg border border-[#DFE6E1]
+        bg-white p-6
+        transition-all duration-300
+        hover:-translate-y-1
+        hover:border-[#91B6A7]
+        hover:shadow-[0_8px_30px_rgba(12,48,40,0.06)]
+        motion-reduce:transform-none
+        motion-reduce:transition-none
+        sm:p-7
+      "
+    >
 
-      <span className="rounded-full bg-green-50 px-3 py-1 text-xs text-green-800">
-        {video.category}
-      </span>
-    </div>
-  );
-}
+      {/* Category */}
 
-function VideoCard({ video, index }: { video: Video; index: number }) {
-  return (
-    <article className="group relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:shadow-lg">
-      <div className="absolute right-5 top-5 text-5xl font-serif text-green-50 transition-colors group-hover:text-green-100">
-        {String(index + 1).padStart(2, '0')}
+      <div className="flex items-center justify-between gap-4">
+
+        <span
+          className="
+            inline-flex items-center gap-2
+            whitespace-nowrap rounded-sm
+            bg-[#EDF3EF] px-3 py-2
+            text-[13px] font-medium
+            text-[#557D6C]
+          "
+        >
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#557D6C]"
+          />
+
+          {video.category}
+        </span>
+
+        <span className="text-xs font-medium tabular-nums tracking-wider text-[#87978E]">
+          / {String(index + 1).padStart(2, '0')}
+        </span>
+
       </div>
 
-      <div className="relative z-10 flex h-full flex-col">
-        <VideoTags video={video} />
+      {/* Play Icon */}
 
-        <h4 className="text-xl font-medium leading-snug text-green-800">
-          {video.title}
-        </h4>
+      <div className="mt-7 flex items-center gap-4">
 
-        <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-gray-600">
-          {video.description}
-        </p>
-
-        <div className="mt-auto pt-8">
-          <Link
-            href={video.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-green-700 px-5 py-2 text-sm font-medium text-green-700 transition-colors hover:bg-green-700 hover:text-white"
-          >
-            在 Instagram 觀看影片 →
-          </Link>
+        <div
+          className="
+            flex h-12 w-12 shrink-0
+            items-center justify-center
+            rounded-full border border-[#DCE5DF]
+            bg-[#F5F8F6]
+            text-[#0C3028]
+            transition-colors duration-300
+            group-hover:border-[#0C3028]
+            group-hover:bg-[#0C3028]
+            group-hover:text-white
+          "
+        >
+          <PlayIcon
+            aria-hidden="true"
+            className="ml-0.5 h-5 w-5"
+          />
         </div>
+
+        <div className="min-w-0">
+
+          <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#557D6C]">
+            BDB Knowledge
+          </p>
+
+          <p className="mt-1.5 text-xs text-[#64736B]">
+            {video.audience === '寵物氧艙'
+              ? 'Veterinary Knowledge'
+              : 'Human Wellness'}
+          </p>
+
+        </div>
+
       </div>
+
+      {/* Video Title */}
+
+      <h3
+        className="
+          mt-6 text-[21px] font-semibold
+          leading-[1.65] tracking-tight
+          text-[#0C3028]
+        "
+      >
+        {video.title}
+      </h3>
+
+      {/* Description */}
+
+      <p
+        className="
+          mt-4 flex-1 text-[15px]
+          leading-[1.9] text-[#64736B]
+        "
+      >
+        {video.description}
+      </p>
+
+      {/* Card Footer */}
+
+      <div
+        className="
+          mt-7 flex items-center
+          justify-between gap-4
+          border-t border-[#E1E8E3]
+          pt-5
+        "
+      >
+        <span className="text-sm font-semibold text-[#0C3028]">
+          立即觀看影片
+        </span>
+
+        <ArrowUpRightIcon
+          aria-hidden="true"
+          className="
+            h-[18px] w-[18px] shrink-0
+            text-[#557D6C]
+            transition-transform duration-200
+            group-hover:-translate-y-0.5
+            group-hover:translate-x-0.5
+            motion-reduce:transition-none
+          "
+        />
+      </div>
+
+      {/* Entire Card Clickable */}
+
+      <button
+        type="button"
+        aria-label={`觀看影片：${video.title}`}
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          onPlay(video, event.currentTarget);
+        }}
+        className="
+          absolute inset-0 z-10
+          cursor-pointer rounded-lg
+          focus-visible:outline
+          focus-visible:outline-2
+          focus-visible:outline-offset-[-3px]
+          focus-visible:outline-[#557D6C]
+        "
+      />
+
     </article>
   );
 }
 
+// ==================================================
+// VIDEO SECTION
+// ==================================================
+
 function VideoSection({
   id,
+  number,
   eyebrow,
   title,
   description,
   items,
+  onPlay,
 }: {
   id: string;
+  number: string;
   eyebrow: string;
   title: string;
   description: string;
   items: Video[];
+  onPlay: (
+    video: Video,
+    trigger: HTMLButtonElement
+  ) => void;
 }) {
   return (
-    <section id={id} className="mb-20 scroll-mt-28">
-      <div className="mb-8 flex flex-col gap-4 border-b border-gray-200 pb-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="mb-2 text-xs font-medium tracking-[0.24em] text-green-700">
-            {eyebrow}
-          </p>
+    <section
+      id={id}
+      className="scroll-mt-28"
+    >
 
-          <h3 className="font-serif text-2xl font-semibold text-green-950 md:text-3xl">
+      {/* Section Header */}
+
+      <div
+        className="
+          flex flex-col justify-between gap-5
+          border-b border-[#DCE5DF] pb-7
+          sm:flex-row sm:items-end
+        "
+      >
+
+        <div className="max-w-3xl">
+
+          <div className="flex items-center gap-3">
+
+            <span
+              aria-hidden="true"
+              className="h-px w-7 shrink-0 bg-[#557D6C]"
+            />
+
+            <p
+              className="
+                text-[11px] font-semibold
+                uppercase tracking-[0.18em]
+                text-[#557D6C]
+                sm:text-xs
+              "
+            >
+              {number} / {eyebrow}
+            </p>
+
+          </div>
+
+          <h2
+            className="
+              mt-5 text-[28px] font-semibold
+              leading-snug tracking-tight
+              text-[#0C3028]
+              sm:text-[34px]
+            "
+          >
             {title}
-          </h3>
+          </h2>
 
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600 md:text-base">
+          <p
+            className="
+              mt-4 max-w-3xl text-base
+              leading-[1.9] text-[#64736B]
+            "
+          >
             {description}
           </p>
+
         </div>
+
+        <div className="shrink-0">
+
+          <span
+            className="
+              inline-flex items-center gap-2
+              rounded-sm border border-[#DCE5DF]
+              bg-white px-3 py-2
+              text-[13px] font-medium
+              text-[#557D6C]
+            "
+          >
+            <PlayIcon
+              aria-hidden="true"
+              className="h-4 w-4"
+            />
+
+            {items.length} 支影片
+
+          </span>
+
+        </div>
+
       </div>
 
-      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+      {/* Video Grid */}
+
+      <div
+        className="
+          mt-8 grid grid-cols-1
+          items-stretch gap-6
+          md:grid-cols-2
+          xl:grid-cols-3
+          xl:gap-7
+        "
+      >
         {items.map((video, index) => (
-          <VideoCard key={video.title} video={video} index={index} />
+          <VideoCard
+            key={video.url}
+            video={video}
+            index={index}
+            onPlay={onPlay}
+          />
         ))}
       </div>
+
     </section>
   );
 }
 
+// ==================================================
+// MAIN PAGE
+// ==================================================
+
 export default function VideosPage() {
+  const [activeVideo, setActiveVideo] =
+    useState<Video | null>(null);
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // Open Video
+
+  function openVideo(
+    video: Video,
+    trigger: HTMLButtonElement
+  ) {
+    triggerRef.current = trigger;
+    setActiveVideo(video);
+  }
+
+  // Close Video
+
+  function closeVideo() {
+    dialogRef.current?.close();
+    setActiveVideo(null);
+  }
+
+  // Modal lifecycle and scroll lock
+
+  useEffect(() => {
+    if (!activeVideo) return;
+
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+
+    closeButtonRef.current?.focus();
+
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+
+      if (dialog?.open) {
+        dialog.close();
+      }
+    };
+  }, [activeVideo]);
+
   return (
-    <main className="w-full bg-white">
-      <div className="mx-auto max-w-6xl px-6">
-        <section className="pt-16 md:pt-24">
-          <PageHeader title="氧艙科普影音" subtitle="Videos" />
-        </section>
+    <main className="w-full bg-white font-sans text-[#33443D]">
 
-        <section className="mb-14 mt-12 md:mt-16">
-          <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-50 via-white to-green-50 px-6 py-10 text-center md:px-12">
-            <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-green-100/60 blur-2xl" />
-            <div className="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-stone-100 blur-2xl" />
+      {/* ==================================================
+          01. PAGE HEADER
+      ================================================== */}
 
-            <div className="relative z-10">
-              <p className="mb-3 text-xs font-medium tracking-[0.24em] text-green-700">
-                OXYGEN CHAMBER KNOWLEDGE
+      <section
+        className="
+          border-b border-[#E1E8E3]
+          bg-[#F1F5F2]
+        "
+      >
+        <div
+          className={`
+            ${CONTAINER}
+            py-14 sm:py-20 lg:py-24
+          `}
+        >
+
+          {/* Breadcrumb */}
+
+          <nav
+            aria-label="目前頁面位置"
+            className="
+              mb-10 flex flex-wrap
+              items-center gap-3
+              text-xs text-[#64736B]
+            "
+          >
+            <Link
+              href="/"
+              className="transition-colors hover:text-[#0C3028]"
+            >
+              首頁
+            </Link>
+
+            <span aria-hidden="true">/</span>
+
+            <span className="font-medium text-[#0C3028]">
+              氧艙科普影音
+            </span>
+          </nav>
+
+          {/* Page Heading */}
+
+          <div className="max-w-4xl">
+
+            <div className="flex items-center gap-3">
+
+              <span
+                aria-hidden="true"
+                className="h-px w-8 shrink-0 bg-[#557D6C]"
+              />
+
+              <p
+                className="
+                  text-[11px] font-semibold
+                  uppercase tracking-[0.22em]
+                  text-[#557D6C]
+                  sm:text-xs
+                "
+              >
+                Knowledge &amp; Resources
               </p>
 
-              <h2 className="mb-6 font-serif text-xl font-bold text-gray-600 md:text-2xl">
-                – 本內容為科普性質 –
+            </div>
+
+            <h1
+              className="
+                mt-6 text-[36px] font-semibold
+                leading-[1.3] tracking-tight
+                text-[#0C3028]
+                sm:text-[48px]
+                lg:text-[56px]
+              "
+            >
+              氧艙科普影音
+            </h1>
+
+            <p
+              className="
+                mt-4 text-sm font-medium
+                tracking-[0.08em]
+                text-[#557D6C]
+                sm:text-base
+              "
+            >
+              Oxygen Chamber Knowledge
+            </p>
+
+            <p
+              className="
+                mt-7 max-w-3xl
+                text-base leading-[1.95]
+                text-[#64736B]
+                sm:text-[18px]
+              "
+            >
+              透過簡單易懂的短影片，認識氧艙原理、
+              毛孩照護、人體氧氣支持、運動恢復與日常保養觀念，
+              建立正確的氧艙使用認知。
+            </p>
+
+          </div>
+
+          {/* Category Navigation */}
+
+          <div
+            className="
+              mt-10 grid grid-cols-1
+              gap-4 sm:grid-cols-2
+              lg:max-w-3xl
+            "
+          >
+
+            <Link
+              href="#pet-videos"
+              className="
+                group flex items-center
+                justify-between gap-5
+                rounded-md border border-[#DCE5DF]
+                bg-white p-5 sm:p-6
+                transition-colors duration-200
+                hover:border-[#91B6A7]
+              "
+            >
+
+              <div>
+
+                <p className="text-xs font-medium tracking-wide text-[#557D6C]">
+                  PET OXYGEN CHAMBER
+                </p>
+
+                <p className="mt-2 text-lg font-semibold text-[#0C3028]">
+                  寵物氧艙科普
+                </p>
+
+                <p className="mt-2 text-sm text-[#64736B]">
+                  {petVideos.length} 支影片
+                </p>
+
+              </div>
+
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="
+                  h-5 w-5 shrink-0
+                  text-[#557D6C]
+                  transition-transform duration-200
+                  group-hover:translate-x-1
+                  motion-reduce:transition-none
+                "
+              />
+
+            </Link>
+
+            <Link
+              href="#human-videos"
+              className="
+                group flex items-center
+                justify-between gap-5
+                rounded-md border border-[#DCE5DF]
+                bg-white p-5 sm:p-6
+                transition-colors duration-200
+                hover:border-[#91B6A7]
+              "
+            >
+
+              <div>
+
+                <p className="text-xs font-medium tracking-wide text-[#557D6C]">
+                  HUMAN OXYGEN CHAMBER
+                </p>
+
+                <p className="mt-2 text-lg font-semibold text-[#0C3028]">
+                  人體氧艙科普
+                </p>
+
+                <p className="mt-2 text-sm text-[#64736B]">
+                  {humanVideos.length} 支影片
+                </p>
+
+              </div>
+
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="
+                  h-5 w-5 shrink-0
+                  text-[#557D6C]
+                  transition-transform duration-200
+                  group-hover:translate-x-1
+                  motion-reduce:transition-none
+                "
+              />
+
+            </Link>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ==================================================
+          02. KNOWLEDGE NOTICE
+      ================================================== */}
+
+      <section className="bg-white">
+        <div className={`${CONTAINER} pt-10 sm:pt-14`}>
+
+          <div
+            className="
+              flex items-start gap-4
+              rounded-md border border-[#E1E8E3]
+              bg-[#F8FAF8] p-5
+              sm:gap-5 sm:p-6
+            "
+          >
+
+            <InformationCircleIcon
+              aria-hidden="true"
+              className="
+                mt-0.5 h-6 w-6 shrink-0
+                text-[#557D6C]
+              "
+            />
+
+            <div>
+
+              <h2 className="text-[15px] font-semibold text-[#0C3028]">
+                科普內容說明
               </h2>
 
-              <ul className="mx-auto max-w-4xl space-y-4 leading-relaxed text-gray-600">
-                {introLines.map((line, index) => (
-                  <li key={index}>{line}</li>
-                ))}
-              </ul>
-
-              <p className="mx-auto mt-8 max-w-4xl text-sm leading-relaxed text-gray-500">
-                {disclaimerNote}
+              <p
+                className="
+                  mt-2 text-[14px]
+                  leading-[1.9]
+                  text-[#64736B]
+                "
+              >
+                本專區以科普方式說明氧氣、壓力與身體恢復之間的關係，
+                內容涵蓋寵物術後照護、皮膚照護、氧氣支持、
+                運動恢復、睡眠與專注力等主題。
               </p>
 
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="#pet-videos"
-                  className="rounded-full bg-green-800 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-green-900"
-                >
-                  寵物氧艙科普
-                </Link>
+              <p className="mt-3 text-[13px] leading-[1.9] text-[#64736B]">
+                影片內容僅供一般知識參考，不作為醫療診斷、
+                治療建議或療效保證。
+              </p>
 
-                <Link
-                  href="#human-videos"
-                  className="rounded-full border border-green-800 px-5 py-2 text-sm font-medium text-green-800 transition-colors hover:bg-green-800 hover:text-white"
-                >
-                  人體氧艙科普
-                </Link>
-              </div>
             </div>
+
           </div>
-        </section>
 
-        <VideoSection
-          id="pet-videos"
-          eyebrow="PET OXYGEN CHAMBER"
-          title="寵物氧艙科普"
-          description="以飼主容易理解的方式，介紹毛孩術後恢復、皮膚照護、氧氣支持與進艙情境，降低大眾對寵物氧艙的陌生感。"
-          items={petVideos}
-        />
+        </div>
+      </section>
 
-        <VideoSection
-          id="human-videos"
-          eyebrow="HUMAN OXYGEN CHAMBER"
-          title="人體氧艙科普"
-          description="從運動恢復、睡眠品質、專注力與日常保養切入，讓大眾快速理解氧氣在身體恢復與狀態管理中的角色。"
-          items={humanVideos}
-        />
-      </div>
+      {/* ==================================================
+          03. PET VIDEOS
+      ================================================== */}
+
+      <section className="bg-white py-14 sm:py-20">
+        <div className={CONTAINER}>
+
+          <VideoSection
+            id="pet-videos"
+            number="01"
+            eyebrow="Pet Oxygen Chamber"
+            title="寵物氧艙科普"
+            description="以飼主容易理解的方式，介紹毛孩術後恢復、皮膚照護、氧氣支持與進艙情境，降低大眾對寵物氧艙的陌生感。"
+            items={petVideos}
+            onPlay={openVideo}
+          />
+
+        </div>
+      </section>
+
+      {/* ==================================================
+          04. HUMAN VIDEOS
+      ================================================== */}
+
+      <section
+        className="
+          border-y border-[#E1E8E3]
+          bg-[#F1F5F2]
+          py-14 sm:py-20
+        "
+      >
+        <div className={CONTAINER}>
+
+          <VideoSection
+            id="human-videos"
+            number="02"
+            eyebrow="Human Oxygen Chamber"
+            title="人體氧艙科普"
+            description="從運動恢復、睡眠品質、專注力與日常保養切入，讓大眾快速理解氧氣在身體恢復與狀態管理中的角色。"
+            items={humanVideos}
+            onPlay={openVideo}
+          />
+
+        </div>
+      </section>
+
+      {/* ==================================================
+          05. DISCLAIMER
+      ================================================== */}
+
+      <section className="bg-white py-12 sm:py-16">
+        <div className={CONTAINER}>
+
+          <div className="border-l-2 border-[#91B6A7] pl-5 sm:pl-6">
+
+            <p
+              className="
+                text-[11px] font-semibold
+                uppercase tracking-[0.18em]
+                text-[#557D6C]
+              "
+            >
+              Important Notice
+            </p>
+
+            <h2 className="mt-2 text-lg font-semibold text-[#0C3028]">
+              免責聲明
+            </h2>
+
+            <p
+              className="
+                mt-4 max-w-5xl
+                text-[14px] leading-[1.95]
+                text-[#64736B]
+              "
+            >
+              {disclaimerNote}
+            </p>
+
+            <Link
+              href="/disclaimer"
+              className="
+                mt-5 inline-flex items-center
+                gap-2 text-sm font-medium
+                text-[#0C3028]
+                transition-colors
+                hover:text-[#557D6C]
+              "
+            >
+              查看完整免責聲明
+
+              <ArrowUpRightIcon
+                aria-hidden="true"
+                className="h-4 w-4"
+              />
+
+            </Link>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ==================================================
+          06. INSTAGRAM VIDEO MODAL
+      ================================================== */}
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="video-modal-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeVideo();
+        }}
+        onClose={() => {
+          setActiveVideo(null);
+          triggerRef.current?.focus();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeVideo();
+          }
+        }}
+        className="
+          fixed inset-0 m-auto
+          w-[calc(100%-32px)]
+          max-w-[480px]
+          max-h-[94dvh]
+          overflow-y-auto
+          rounded-xl border-0
+          bg-white p-0
+          font-sans text-[#0C3028]
+          shadow-2xl
+          backdrop:bg-black/75
+          backdrop:backdrop-blur-sm
+        "
+      >
+
+        {activeVideo && (
+          <div className="w-full">
+
+            {/* Modal Header */}
+
+            <div
+              className="
+                flex items-start justify-between
+                gap-4 border-b border-[#E1E8E3]
+                px-5 py-4
+              "
+            >
+
+              <div className="min-w-0">
+
+                <p className="text-xs font-medium text-[#557D6C]">
+                  {activeVideo.category}
+                </p>
+
+                <h2
+                  id="video-modal-title"
+                  className="
+                    mt-2 text-base font-semibold
+                    leading-relaxed
+                    sm:text-lg
+                  "
+                >
+                  {activeVideo.title}
+                </h2>
+
+              </div>
+
+              {/* Close Button */}
+
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeVideo}
+                aria-label="關閉影片"
+                className="
+                  flex h-9 w-9 shrink-0
+                  items-center justify-center
+                  rounded-full
+                  bg-[#F1F5F2]
+                  text-[#0C3028]
+                  transition-colors
+                  hover:bg-[#DCE5DF]
+                "
+              >
+
+                <XMarkIcon
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                />
+
+              </button>
+
+            </div>
+
+            {/* Instagram Reel Player */}
+
+            <div className="flex w-full justify-center bg-white">
+
+              <iframe
+                key={activeVideo.url}
+                src={`${activeVideo.url.replace(/\/+$/, '')}/embed/`}
+                title={activeVideo.title}
+                className="
+                  block h-[min(650px,65dvh)]
+                  w-full border-0
+                  bg-white
+                "
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+
+            </div>
+
+            {/* Instagram Fallback */}
+
+            <div
+              className="
+                border-t border-[#E1E8E3]
+                px-5 py-4 text-center
+              "
+            >
+
+              <a
+                href={activeVideo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  inline-flex items-center
+                  gap-2 text-[13px]
+                  font-medium text-[#557D6C]
+                  transition-colors
+                  hover:text-[#0C3028]
+                "
+              >
+
+                在 Instagram 觀看原始影片
+
+                <ArrowUpRightIcon
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                />
+
+              </a>
+
+            </div>
+
+          </div>
+        )}
+
+      </dialog>
+
     </main>
   );
 }

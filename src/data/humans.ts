@@ -41,5 +41,13 @@ export const humans: Human[] = [
     phone: "",
     siteUrl: "https://www.instagram.com/studio_stray_/",
     tags: ["預約制","自主訓練"],
+  },
+  {
+    name: "舒芙壯舉Sufu Training 輔大店",
+    address: "新北市新莊區三多里中正路488號",
+    hours: "週一至週五 10:00-22:00、週六日 10:00-16:00",
+    phone: "02-2901-0056",
+    siteUrl: "https://www.instagram.com/sufu_training_fju/",
+    tags: ["預約制"],
   }
 ];

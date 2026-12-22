@@ -52,7 +52,7 @@ export default function GymsPage() {
     <div className="w-full">
       {/* 內容最大寬度與首頁一致 */}
       <section className="max-w-6xl mx-auto px-6 pt-10 sm:pt-14">
-        <h1 className="font-serif text-4xl sm:text-4xl text-green-900 text-center font-semibold tracking-wide">
+        <h1 className="font-sans text-4xl sm:text-4xl text-green-900 text-center font-semibold tracking-wide">
           運動恢復場域
         </h1>
         <p className="text-gray-600 text-center mt-3">
@@ -81,7 +81,7 @@ export default function GymsPage() {
                   key={g.name}
                   className="border border-gray-200 p-4 hover:shadow-md transition"
                 >
-                  <h3 className="font-serif text-xl text-green-900 font-semibold break-words">
+                  <h3 className="font-sans text-xl text-green-900 font-semibold break-words">
                     {g.name}
                   </h3>
 

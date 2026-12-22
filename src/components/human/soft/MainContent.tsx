@@ -68,7 +68,7 @@ export default function MainContent() {
             MILD PRESSURIZED OXYGEN EXPERIENCE
           </p>
 
-          <h2 className="font-serif text-3xl font-semibold leading-tight text-green-900 md:text-5xl">
+          <h2 className="font-sans text-3xl font-semibold leading-tight text-green-900 md:text-5xl">
             把恢復與放鬆，
             <br />
             自然融入日常
@@ -138,7 +138,7 @@ export default function MainContent() {
             DESIGNED FOR COMFORT
           </p>
 
-          <h3 className="font-serif text-2xl font-semibold leading-tight text-green-900 md:text-4xl">
+          <h3 className="font-sans text-2xl font-semibold leading-tight text-green-900 md:text-4xl">
             舒適，
             <br className="hidden lg:block" />
             本來就應該是氧艙體驗的一部分
@@ -156,7 +156,7 @@ export default function MainContent() {
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
 
             <div className="border-t border-green-800 pt-4">
-              <h4 className="font-serif text-lg font-semibold text-green-900">
+              <h4 className="font-sans text-lg font-semibold text-green-900">
                 舒適坐躺
               </h4>
               <p className="mt-2 text-sm leading-6 text-gray-500">
@@ -165,7 +165,7 @@ export default function MainContent() {
             </div>
 
             <div className="border-t border-green-800 pt-4">
-              <h4 className="font-serif text-lg font-semibold text-green-900">
+              <h4 className="font-sans text-lg font-semibold text-green-900">
                 獨立降溫
               </h4>
               <p className="mt-2 text-sm leading-6 text-gray-500">
@@ -174,7 +174,7 @@ export default function MainContent() {
             </div>
 
             <div className="border-t border-green-800 pt-4">
-              <h4 className="font-serif text-lg font-semibold text-green-900">
+              <h4 className="font-sans text-lg font-semibold text-green-900">
                 穩定環境
               </h4>
               <p className="mt-2 text-sm leading-6 text-gray-500">
@@ -194,7 +194,7 @@ export default function MainContent() {
             PRODUCT DESIGN
           </p>
 
-          <h2 className="font-serif text-3xl font-semibold text-green-900 md:text-4xl">
+          <h2 className="font-sans text-3xl font-semibold text-green-900 md:text-4xl">
             每一個細節，都為長時間使用而設計
           </h2>
         </div>
@@ -219,7 +219,7 @@ export default function MainContent() {
                   {eyebrow}
                 </p>
 
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-green-900">
+                <h3 className="mt-2 font-sans text-2xl font-semibold text-green-900">
                   {title}
                 </h3>
 
@@ -243,7 +243,7 @@ export default function MainContent() {
             SAFETY
           </p>
 
-          <h3 className="font-serif text-2xl font-semibold text-green-900 md:text-3xl">
+          <h3 className="font-sans text-2xl font-semibold text-green-900 md:text-3xl">
             多重安全監控
           </h3>
 
@@ -277,7 +277,7 @@ export default function MainContent() {
             FLEXIBLE DEPLOYMENT
           </p>
 
-          <h3 className="font-serif text-2xl font-semibold text-green-900 md:text-3xl">
+          <h3 className="font-sans text-2xl font-semibold text-green-900 md:text-3xl">
             從單一空間，到商業場館
           </h3>
 

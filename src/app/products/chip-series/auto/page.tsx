@@ -11,7 +11,7 @@ export default function AutoChipPage() {
   return (
     <div className="w-full">
       <section className="max-w-6xl mx-auto px-6 pt-10 sm:pt-14">
-        <h1 className="font-serif text-4xl text-green-900 text-center font-semibold tracking-wide">
+        <h1 className="font-sans text-4xl text-green-900 text-center font-semibold tracking-wide">
           汽車芯片
         </h1>
         <p className="text-gray-600 text-center mt-3">
@@ -33,7 +33,7 @@ export default function AutoChipPage() {
 
         {/* 產品系列 */}
         <div className="py-10 sm:py-12">
-          <h2 className="font-serif text-2xl text-green-900 font-semibold">產品系列</h2>
+          <h2 className="font-sans text-2xl text-green-900 font-semibold">產品系列</h2>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
@@ -56,7 +56,7 @@ export default function AutoChipPage() {
               },
             ].map((p) => (
               <article key={p.name} className="border border-gray-200 p-5 bg-white hover:shadow-md transition rounded-2xl">
-                <h3 className="font-serif text-lg text-green-900 font-semibold">{p.name}</h3>
+                <h3 className="font-sans text-lg text-green-900 font-semibold">{p.name}</h3>
                 <p className="text-sm text-gray-700 mt-2 leading-relaxed">{p.desc}</p>
                 <ul className="mt-3 text-sm text-gray-600 space-y-1">
                   {p.spec.map((s) => (
@@ -70,7 +70,7 @@ export default function AutoChipPage() {
 
         {/* 應用與服務 */}
         <div className="py-10 sm:py-12 border-t border-gray-100">
-          <h2 className="font-serif text-2xl text-green-900 font-semibold">應用與服務</h2>
+          <h2 className="font-sans text-2xl text-green-900 font-semibold">應用與服務</h2>
           <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-700 leading-relaxed">
             <li>● 售後維修：鑰匙遺失/備份、點火系統替換</li>
             <li>● 車隊管理：防盜識別與授權啟動</li>
@@ -82,7 +82,7 @@ export default function AutoChipPage() {
         {/* CTA */}
         {/* <div className="py-10 sm:py-12">
           <div className="border border-gray-200 rounded-2xl p-6 sm:p-8 bg-white">
-            <h3 className="font-serif text-xl text-green-900 font-semibold">
+            <h3 className="font-sans text-xl text-green-900 font-semibold">
               需求評估與相容清單
             </h3>
             <p className="text-gray-700 mt-2">
