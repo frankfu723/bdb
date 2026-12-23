@@ -1,6 +1,11 @@
+import Link from 'next/link';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
+
 import ContactSection from '@/components/ContactSection';
 import ProductCarousel from '@/components/ProductCarousel';
+
 import ProductImage from './ProductImage';
+import GlassTubeVisual from './GlassTubeVisual';
 
 import {
   PET_CHIP_CONTENT,
@@ -9,6 +14,7 @@ import {
   PET_READER_MODELS,
   PET_CHIP_OVERVIEW,
   PET_CHIP_APPLICATIONS,
+  PET_GLASS_TUBE,
 } from '@/data/regional/products/pet-chip';
 
 export const metadata = PET_CHIP_CONTENT.metadata;
@@ -30,7 +36,6 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-4xl">
-
       <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-gray-500">
         {eyebrow}
       </p>
@@ -44,7 +49,6 @@ function SectionHeading({
           {desc}
         </p>
       )}
-
     </div>
   );
 }
@@ -58,6 +62,7 @@ export default function PetChipPage() {
     <main className="w-full overflow-hidden bg-white font-sans">
 
       {/* HERO */}
+
       <section className="mx-auto max-w-7xl px-6 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20 lg:px-12">
 
         <div className="mx-auto max-w-4xl text-center">
@@ -96,11 +101,26 @@ export default function PetChipPage() {
 
           <span>{CONTENT.hero.reader}</span>
 
-        </div>
+          {PET_GLASS_TUBE && (
+            <>
+              <span className="hidden text-gray-300 sm:inline">
+                /
+              </span>
 
+              <Link
+                href="#glass-tube"
+                className="transition-colors hover:text-green-900"
+              >
+                {PET_GLASS_TUBE.name}
+              </Link>
+            </>
+          )}
+
+        </div>
       </section>
 
       {/* PRODUCT SHOWCASE */}
+
       <section
         id="products"
         className="mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-12"
@@ -115,6 +135,8 @@ export default function PetChipPage() {
         </div>
 
         <div className="space-y-16 sm:space-y-24 lg:space-y-32">
+
+          {/* STANDARD & TEMPERATURE CHIPS */}
 
           {PET_CHIP_PRODUCTS.map((product, index) => (
             <article
@@ -161,7 +183,6 @@ export default function PetChipPage() {
                     {product.desc}
                   </p>
 
-                  {/* MICROCHIP SPECIFICATIONS */}
                   {product.specifications && (
                     <div className="mt-8">
 
@@ -170,13 +191,11 @@ export default function PetChipPage() {
                       </p>
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-
                         {product.specifications.map((spec) => (
                           <div
                             key={spec.size}
                             className="rounded-xl border border-green-900/10 bg-[#F7F9F7] px-4 py-5"
                           >
-
                             <p className="text-lg font-semibold text-green-900 sm:text-xl">
                               {spec.size}
                             </p>
@@ -184,50 +203,41 @@ export default function PetChipPage() {
                             <p className="mt-2 text-sm leading-6 text-gray-600">
                               {spec.application}
                             </p>
-
                           </div>
                         ))}
-
                       </div>
-
                     </div>
                   )}
 
                   <div className="mt-8 space-y-4">
-
                     {product.features.map((feature) => (
                       <div
                         key={feature}
                         className="flex items-center gap-3 text-base text-gray-700"
                       >
-
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-800" />
 
                         <span>{feature}</span>
-
                       </div>
                     ))}
-
                   </div>
 
                 </div>
               </div>
-
             </article>
           ))}
 
           {/* RFID READER */}
+
           <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
 
             <div className="lg:col-span-7">
-
               <ProductCarousel
                 images={PET_CHIP_IMAGES.reader}
                 title={CONTENT.reader.carouselTitle}
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className="aspect-[5/4] sm:aspect-[6/4] lg:aspect-[5/4]"
               />
-
             </div>
 
             <div className="lg:col-span-5">
@@ -252,34 +262,97 @@ export default function PetChipPage() {
                 </p>
 
                 <div className="mt-8 space-y-4">
-
                   {CONTENT.reader.features.map((feature) => (
                     <div
                       key={feature}
                       className="flex items-center gap-3 text-base text-gray-700"
                     >
-
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-800" />
 
                       <span>{feature}</span>
-
                     </div>
                   ))}
-
                 </div>
 
               </div>
             </div>
-
           </article>
 
-        </div>
+          {/* GLASS TRANSPONDER — CHINA ONLY */}
 
+          {PET_GLASS_TUBE && (
+            <article
+              id="glass-tube"
+              className="
+                grid scroll-mt-28 items-center gap-8
+                lg:grid-cols-12 lg:gap-12
+              "
+            >
+
+              <div className="lg:order-2 lg:col-span-7">
+                <GlassTubeVisual
+                  images={PET_GLASS_TUBE.images}
+                  title={PET_GLASS_TUBE.name}
+                  className="aspect-[5/4] sm:aspect-[6/4] lg:aspect-[5/4]"
+                />
+              </div>
+
+              <div className="lg:order-1 lg:col-span-5">
+                <div className="max-w-lg">
+
+                  <span className="font-sans text-sm font-medium tracking-[0.15em] text-gray-500">
+                    {PET_GLASS_TUBE.number} / GLASS TRANSPONDER
+                  </span>
+
+                  <h3 className="mt-5 font-sans text-2xl font-semibold tracking-wide text-green-900 sm:text-3xl">
+                    {PET_GLASS_TUBE.name}
+                  </h3>
+
+                  <p className="mt-3 font-sans text-sm text-gray-500 sm:text-base">
+                    {PET_GLASS_TUBE.en}
+                  </p>
+
+                  <div className="my-7 h-px w-14 bg-green-800/40" />
+
+                  <p className="text-base leading-8 text-gray-700 sm:text-lg">
+                    {PET_GLASS_TUBE.description}
+                  </p>
+
+                  <Link
+                    href={PET_GLASS_TUBE.href}
+                    className="
+                      group mt-8 inline-flex items-center
+                      justify-center gap-6
+                      rounded-sm bg-green-900
+                      px-6 py-3.5
+                      text-sm font-semibold text-white
+                      transition-colors hover:bg-green-800
+                    "
+                  >
+                    查看产品详情
+
+                    <ArrowRightIcon
+                      aria-hidden="true"
+                      className="
+                        h-4 w-4
+                        transition-transform
+                        group-hover:translate-x-1
+                        motion-reduce:transition-none
+                      "
+                    />
+                  </Link>
+
+                </div>
+              </div>
+            </article>
+          )}
+
+        </div>
       </section>
 
       {/* READER COMPARISON */}
-      <section className="bg-[#F7F9F7] py-20 sm:py-24">
 
+      <section className="bg-[#F7F9F7] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
 
           <SectionHeading
@@ -289,7 +362,6 @@ export default function PetChipPage() {
           />
 
           <div className="mt-10 overflow-hidden rounded-2xl border border-gray-200 bg-white">
-
             <div className="overflow-x-auto">
 
               <table className="w-full min-w-[640px] border-collapse text-left">
@@ -313,7 +385,6 @@ export default function PetChipPage() {
                 </thead>
 
                 <tbody>
-
                   {PET_READER_MODELS.map((model) => (
                     <tr
                       key={model.name}
@@ -321,7 +392,6 @@ export default function PetChipPage() {
                     >
 
                       <td className="px-6 py-6 sm:px-8">
-
                         <p className="font-sans text-lg font-semibold text-green-900">
                           {model.name}
                         </p>
@@ -333,11 +403,9 @@ export default function PetChipPage() {
                         <p className="mt-2 text-base leading-7 text-gray-600">
                           {model.desc}
                         </p>
-
                       </td>
 
                       <td className="px-5 py-6 text-center">
-
                         <span
                           className={`text-xl font-semibold ${
                             model.id
@@ -347,11 +415,9 @@ export default function PetChipPage() {
                         >
                           {model.id ? '✓' : '—'}
                         </span>
-
                       </td>
 
                       <td className="px-5 py-6 text-center">
-
                         <span
                           className={`text-xl font-semibold ${
                             model.temperature
@@ -361,18 +427,15 @@ export default function PetChipPage() {
                         >
                           {model.temperature ? '✓' : '—'}
                         </span>
-
                       </td>
 
                     </tr>
                   ))}
-
                 </tbody>
 
               </table>
 
             </div>
-
           </div>
 
           <p className="mt-5 text-sm leading-7 text-gray-500">
@@ -380,23 +443,21 @@ export default function PetChipPage() {
           </p>
 
         </div>
-
       </section>
 
       {/* PACKAGING */}
+
       <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-24 lg:px-12">
 
         <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
 
           <div className="lg:col-span-7">
-
             <ProductImage
               src={PET_CHIP_IMAGES.packaging}
               alt={CONTENT.packaging.imageAlt}
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="aspect-[5/4] sm:aspect-[6/4]"
             />
-
           </div>
 
           <div className="lg:col-span-5">
@@ -432,12 +493,11 @@ export default function PetChipPage() {
             </p>
 
           </div>
-
         </div>
-
       </section>
 
       {/* TECHNICAL OVERVIEW */}
+
       <section className="border-y border-gray-100 py-14 sm:py-16">
 
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
@@ -450,7 +510,6 @@ export default function PetChipPage() {
 
             {PET_CHIP_OVERVIEW.map((item) => (
               <div key={item.label}>
-
                 <p className="font-sans text-base text-gray-600">
                   {item.label}
                 </p>
@@ -458,7 +517,6 @@ export default function PetChipPage() {
                 <p className="mt-3 font-sans text-xl font-semibold text-green-900 sm:text-2xl">
                   {item.value}
                 </p>
-
               </div>
             ))}
 
@@ -469,10 +527,10 @@ export default function PetChipPage() {
           </p>
 
         </div>
-
       </section>
 
       {/* APPLICATIONS */}
+
       <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-24 lg:px-12">
 
         <SectionHeading
@@ -488,7 +546,6 @@ export default function PetChipPage() {
               key={item.number}
               className="min-w-0 border-t border-gray-200 pt-6"
             >
-
               <span className="font-sans text-sm font-medium text-gray-500">
                 {item.number}
               </span>
@@ -504,15 +561,14 @@ export default function PetChipPage() {
               <p className="mt-5 text-balance text-base leading-8 text-gray-600">
                 {item.desc}
               </p>
-
             </div>
           ))}
 
         </div>
-
       </section>
 
       {/* CONTACT */}
+
       <ContactSection />
 
     </main>

@@ -6,7 +6,6 @@ const t = (tw: string, cn: string): string =>
 
 // ==================================================
 // PRODUCT IMAGES
-// 共用圖片，未來可依地區分別設定
 // ==================================================
 
 export const PET_CHIP_IMAGES = {
@@ -32,6 +31,73 @@ export const PET_CHIP_IMAGES = {
 };
 
 // ==================================================
+// GLASS TRANSPONDER — CHINA ONLY
+// ==================================================
+
+type GlassTubeProduct = {
+  number: string;
+  name: string;
+  en: string;
+  href: string;
+  description: string;
+  detailDescription: string | null;
+  images: string[];
+  specifications: {
+    label: string;
+    value: string | null;
+  }[];
+};
+
+export const PET_GLASS_TUBE: GlassTubeProduct | null =
+  IS_CHINA
+    ? {
+        number: '04',
+
+        name: '宠物玻璃管',
+
+        en: 'RFID Glass Transponder',
+
+        href: '/products/chip-series/pet/glass-tube',
+
+        description:
+          '面向宠物身份识别应用的 RFID 玻璃管产品。产品图片及详细技术资料将陆续更新。',
+
+        detailDescription: null,
+
+        // 待正式產品圖片提供後加入
+        images: [],
+
+        // 待正式規格確認後填入
+        specifications: [
+          {
+            label: '产品型号',
+            value: null,
+          },
+          {
+            label: '产品尺寸',
+            value: null,
+          },
+          {
+            label: '工作频率',
+            value: null,
+          },
+          {
+            label: '通信协议',
+            value: null,
+          },
+          {
+            label: '适用读取设备',
+            value: null,
+          },
+          {
+            label: '包装规格',
+            value: null,
+          },
+        ],
+      }
+    : null;
+
+// ==================================================
 // PAGE CONTENT
 // ==================================================
 
@@ -44,16 +110,18 @@ export const PET_CHIP_CONTENT = {
 
     description: t(
       'BDB 寵物晶片識別系列，涵蓋一般 RFID 晶片注射器、溫感晶片注射器及兩種功能規格的手持式讀卡機，提供完整動物識別與資訊管理方案。',
-      `${COMPANY_NAME}宠物芯片识别系列，涵盖普通 RFID 芯片注射器、温感芯片注射器及两种功能规格的手持式读卡器，提供完整的动物识别与信息管理方案。`,
+      `${COMPANY_NAME}宠物芯片系列涵盖普通 RFID 芯片注射器、温感芯片注射器、宠物玻璃管及手持式读卡器，提供动物识别与信息管理相关产品。`,
     ),
   },
 
-  // ==================================================
   // HERO
-  // ==================================================
 
   hero: {
-    eyebrow: `${COMPANY_CONTENT.brandShort} / RFID SOLUTIONS`,
+    eyebrow: `${
+      IS_CHINA
+        ? COMPANY_CONTENT.brandSubtitle
+        : COMPANY_CONTENT.brandShort
+    } / RFID SOLUTIONS`,
 
     title: t('寵物芯片', '宠物芯片'),
 
@@ -64,7 +132,7 @@ export const PET_CHIP_CONTENT = {
 
     description: t(
       '從動物身分識別到溫度資訊讀取，整合晶片注射器與手持式設備，提供完整且便利的動物識別方案。',
-      '从动物身份识别到温度信息读取，整合芯片注射器与手持式设备，提供完整且便捷的动物识别方案。',
+      '从动物身份识别到温度信息读取，整合 RFID 芯片注射器、玻璃管及手持式读取设备，提供多元化的动物识别产品方案。',
     ),
 
     identification: t(
@@ -83,16 +151,14 @@ export const PET_CHIP_CONTENT = {
     ),
   },
 
-  // ==================================================
   // PRODUCT COLLECTION
-  // ==================================================
 
   collection: {
     title: t('產品系列', '产品系列'),
 
     description: t(
       '一般與溫感晶片注射器，搭配兩種功能規格的手持式讀卡機，滿足動物識別與溫度資訊管理需求。',
-      '普通与温感芯片注射器，搭配两种功能规格的手持式读卡器，满足动物识别与温度信息管理需求。',
+      '涵盖普通芯片注射器、温感芯片注射器、手持式读卡器及宠物玻璃管，满足不同动物识别与信息管理需求。',
     ),
 
     specifications: t(
@@ -101,9 +167,7 @@ export const PET_CHIP_CONTENT = {
     ),
   },
 
-  // ==================================================
   // RFID READER
-  // ==================================================
 
   reader: {
     title: t(
@@ -137,9 +201,7 @@ export const PET_CHIP_CONTENT = {
     ],
   },
 
-  // ==================================================
   // READER COMPARISON
-  // ==================================================
 
   comparison: {
     title: t(
@@ -173,9 +235,7 @@ export const PET_CHIP_CONTENT = {
     ),
   },
 
-  // ==================================================
   // PACKAGING
-  // ==================================================
 
   packaging: {
     title: t(
@@ -203,9 +263,7 @@ export const PET_CHIP_CONTENT = {
     ),
   },
 
-  // ==================================================
   // TECHNICAL OVERVIEW
-  // ==================================================
 
   overview: {
     note: t(
@@ -214,9 +272,7 @@ export const PET_CHIP_CONTENT = {
     ),
   },
 
-  // ==================================================
   // APPLICATIONS
-  // ==================================================
 
   applications: {
     title: t('應用領域', '应用领域'),
@@ -253,7 +309,6 @@ export const PET_CHIP_PRODUCTS = [
     specifications: [
       {
         size: '1.4 × 10 mm',
-
         application: t(
           '適用於家寵及特寵',
           '适用于家宠及特宠',
@@ -261,7 +316,6 @@ export const PET_CHIP_PRODUCTS = [
       },
       {
         size: '2.12 × 12 mm',
-
         application: t(
           '適用於大型寵物',
           '适用于大型宠物',
@@ -280,7 +334,6 @@ export const PET_CHIP_PRODUCTS = [
       ),
     ],
   },
-
   {
     number: '02',
 
