@@ -1,0 +1,30 @@
+services:
+  bdb-cn:
+    image: bdb-cn:local
+    container_name: bdb-cn
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_REGION: "cn"
+        NEXT_PUBLIC_SITE_URL: "https://soartechco.com"
+        NEXT_PUBLIC_SITE_INDEXABLE: "false"
+        NEXT_PUBLIC_SITE_FAVICON: "/favicon.ico"
+        NEXT_PUBLIC_SITE_APPLE_ICON: "/apple-touch-icon.png"
+
+    ports:
+      - "127.0.0.1:3001:3000"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

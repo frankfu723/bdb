@@ -1,0 +1,37 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build output
+.next
+out
+out.zip
+dist
+coverage
+*.tsbuildinfo
+
+# Git and deployment
+.git
+.github
+.vercel
+
+# Environment variables and secrets
+.env*
+**/.env*
+.npmrc
+**/.npmrc
+**/*.pem
+**/*.key
+**/*.p12
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+**/.DS_Store
+
+# Local development tools
+.agents
+.vscode
+.idea

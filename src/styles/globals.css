@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,4 +6,10 @@
 /* 🔷 讓點擊 Navbar 時滾動更流暢 */
 html {
   scroll-behavior: smooth;
+}
+
+/* Self-hosted fonts */
+:root {
+  --font-sans: 'Noto Sans TC Variable';
+  --font-serif: 'Noto Serif TC Variable';
 }

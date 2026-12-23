@@ -5,10 +5,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/footer';
 import BackToTop from '@/components/BackToTop';
 
-import {
-  Noto_Sans_TC,
-  Noto_Serif_TC,
-} from 'next/font/google';
+import '@fontsource-variable/noto-sans-tc/wght.css';
+import '@fontsource-variable/noto-serif-tc/wght.css';
 
 import {
   SITE_LOCALE,
@@ -25,19 +23,9 @@ import {
 // FONTS
 // ==================================================
 
-const notoSans = Noto_Sans_TC({
-  weight: ['400', '500', '700'],
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
-const notoSerif = Noto_Serif_TC({
-  weight: ['400', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-});
+
+
 
 // ==================================================
 // GLOBAL SEO METADATA
@@ -89,7 +77,7 @@ export default function RootLayout({
   return (
     <html lang={SITE_LOCALE}>
       <body
-        className={`${notoSans.variable} ${notoSerif.variable} bg-white text-gray-900 antialiased font-sans`}
+        className={`bg-white text-gray-900 antialiased font-sans`}
       >
         <Header />
 
