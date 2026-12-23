@@ -1,5 +1,5 @@
-
 import Link from 'next/link';
+
 import {
   PhoneIcon,
   ClockIcon,
@@ -9,68 +9,103 @@ import {
   ChevronDownIcon,
 } from '@heroicons/react/24/outline';
 
-type FooterLink = {
-  href: string;
-  label: string;
+import { IS_CHINA } from '@/config/site';
+
+import {
+  COMPANY_CONTENT,
+  COMPANY_PHONE_HREF,
+} from '@/data/regional/company';
+
+import {
+  CHIP_LINKS,
+  OXY_LINKS,
+  LOCATION_LINKS,
+  NAV_CONTENT,
+} from '@/data/regional/header';
+
+// ==================================================
+// REGIONAL CONTENT
+// ==================================================
+
+const t = (tw: string, cn: string): string =>
+  IS_CHINA ? cn : tw;
+
+const TEXT = {
+  eyebrow: t(
+    'Connect with BDB',
+    'Connect with us',
+  ),
+
+  ctaDescription: t(
+    '產品諮詢、技術支援與商業合作。',
+    '产品咨询、技术支持与商务合作。',
+  ),
+
+  brandDescription1: t(
+    '整合識別科技與氧艙設備，',
+    '整合动物识别技术与氧舱设备，',
+  ),
+
+  brandDescription2: t(
+    '提供專業產品與服務。',
+    '提供专业产品与服务。',
+  ),
+
+  products: t('產品系列', '产品系列'),
+
+  chipCategory: t('RFID 晶片', 'RFID 芯片'),
+
+  oxyCategory: t('氧艙設備', '氧舱设备'),
+
+  explore: t('探索 BDB', '探索硕电'),
+
+  navigation: t(
+    '網站導覽與服務據點',
+    '网站导航',
+  ),
+
+  contactInfo: t('聯絡資訊', '联系信息'),
+
+  phone: t('服務電話', '服务电话'),
+
+  email: t('電子信箱', '电子邮箱'),
+
+  address: t('公司地址', '公司地址'),
+
+  businessHours: t('服務時間', '服务时间'),
+
+  disclaimer: t('免責聲明', '免责声明'),
+
+  statement: t('特別聲明', '特别声明'),
 };
 
-// 晶片系列
-const CHIP_LINKS: FooterLink[] = [
-  {
-    href: '/products/chip-series/pet',
-    label: '寵物晶片',
-  },
-  {
-    href: '/products/chip-series/auto',
-    label: '汽車晶片',
-  },
-];
+// ==================================================
+// NAVIGATION DATA
+// ==================================================
 
-// 氧艙系列
-const OXY_LINKS: FooterLink[] = [
-  {
-    href: '/products/oxy-series/pet',
-    label: '寵物高壓氧艙',
-  },
-  {
-    href: '/products/oxy-series/human/soft',
-    label: '人用微壓氧艙',
-  },
-];
+type FooterLink = {
+  href: string;
+  title: string;
+};
 
-// 公司導覽
 const COMPANY_LINKS: FooterLink[] = [
   {
     href: '/',
-    label: '首頁',
+    title: NAV_CONTENT.home,
   },
   {
     href: '/about',
-    label: '關於寶的寶',
+    title: NAV_CONTENT.about,
   },
   {
     href: '/customer-service',
-    label: '客戶服務',
+    title: NAV_CONTENT.customerService,
   },
 ];
 
-// 服務據點
-const LOCATION_LINKS: FooterLink[] = [
-  {
-    href: '/locations/pet',
-    label: '寵物高壓氧艙據點',
-  },
-  {
-    href: '/locations/human',
-    label: '人用微壓氧艙據點',
-  },
-];
-
-const LINE_URL = 'https://lin.ee/99Ad6LH';
-
-const MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent('桃園市中壢區青商路59號2樓');
+// ==================================================
+// SHARED STYLES
+// ==================================================
 
 const LINK_CLASS =
   'inline-block text-[15px] leading-relaxed text-[#C5D8D0] ' +
@@ -78,14 +113,27 @@ const LINK_CLASS =
   'focus-visible:outline focus-visible:outline-2 ' +
   'focus-visible:outline-offset-4 focus-visible:outline-white';
 
-// 通用導覽連結
-function FooterLinks({ links }: { links: FooterLink[] }) {
+const CONTACT_ICON_CLASS =
+  'mt-0.5 h-[18px] w-[18px] shrink-0 text-[#91B6A7]';
+
+// ==================================================
+// SHARED COMPONENTS
+// ==================================================
+
+function FooterLinks({
+  links,
+}: {
+  links: FooterLink[];
+}) {
   return (
     <ul className="space-y-2.5">
       {links.map((item) => (
         <li key={item.href}>
-          <Link href={item.href} className={LINK_CLASS}>
-            {item.label}
+          <Link
+            href={item.href}
+            className={LINK_CLASS}
+          >
+            {item.title}
           </Link>
         </li>
       ))}
@@ -93,7 +141,6 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
   );
 }
 
-// 次級分類標題
 function CategoryTitle({
   children,
 }: {
@@ -106,7 +153,6 @@ function CategoryTitle({
   );
 }
 
-// 桌面版欄位標題
 function ColumnTitle({
   children,
 }: {
@@ -119,149 +165,207 @@ function ColumnTitle({
   );
 }
 
-// 產品系列
+// ==================================================
+// PRODUCT LINKS
+// ==================================================
+
 function ProductLinks() {
   return (
     <div className="space-y-6">
+
       <div>
-        <CategoryTitle>RFID 晶片</CategoryTitle>
+        <CategoryTitle>
+          {TEXT.chipCategory}
+        </CategoryTitle>
+
         <FooterLinks links={CHIP_LINKS} />
       </div>
 
       <div>
-        <CategoryTitle>氧艙設備</CategoryTitle>
+        <CategoryTitle>
+          {TEXT.oxyCategory}
+        </CategoryTitle>
+
         <FooterLinks links={OXY_LINKS} />
       </div>
+
     </div>
   );
 }
 
-// 公司導覽與服務據點
+// ==================================================
+// COMPANY & LOCATION LINKS
+// ==================================================
+
 function NavigationLinks() {
   return (
     <div className="space-y-6">
+
       <FooterLinks links={COMPANY_LINKS} />
 
-      <div>
-        <CategoryTitle>服務據點</CategoryTitle>
-        <FooterLinks links={LOCATION_LINKS} />
-      </div>
+      {NAV_CONTENT.showLocations && (
+        <div>
+          <CategoryTitle>
+            {NAV_CONTENT.locations}
+          </CategoryTitle>
+
+          <FooterLinks links={LOCATION_LINKS} />
+        </div>
+      )}
+
     </div>
   );
 }
 
-// 聯絡資訊
+// ==================================================
+// CONTACT ITEM
+// ==================================================
+
+function ContactItem({
+  Icon,
+  label,
+  children,
+  href,
+  external = false,
+}: {
+  Icon: typeof PhoneIcon;
+  label: string;
+  children: React.ReactNode;
+  href?: string;
+  external?: boolean;
+}) {
+  const content = (
+    <>
+      <Icon
+        className={CONTACT_ICON_CLASS}
+        aria-hidden="true"
+      />
+
+      <div className="min-w-0">
+        <span className="mb-1 block text-xs text-[#91B6A7]">
+          {label}
+        </span>
+
+        {children}
+      </div>
+    </>
+  );
+
+  return (
+    <li>
+      {href ? (
+        <a
+          href={href}
+          target={external ? '_blank' : undefined}
+          rel={
+            external
+              ? 'noopener noreferrer'
+              : undefined
+          }
+          className="group flex items-start gap-3 transition-colors hover:text-white"
+        >
+          {content}
+        </a>
+      ) : (
+        <div className="flex items-start gap-3">
+          {content}
+        </div>
+      )}
+    </li>
+  );
+}
+
+// ==================================================
+// CONTACT INFORMATION
+// ==================================================
+
 function ContactInfo() {
-  const iconClass =
-    'mt-0.5 h-[18px] w-[18px] shrink-0 text-[#91B6A7]';
+  const {
+    phone,
+    email,
+    addressLines,
+    mapHref,
+    businessHours,
+    businessHoursNote,
+  } = COMPANY_CONTENT;
 
   return (
     <address className="not-italic">
+
       <ul className="space-y-5 text-[14px] leading-relaxed text-[#C5D8D0]">
 
         {/* 電話 */}
-        <li>
-          <a
-            href="tel:032871723"
-            className="group flex items-start gap-3 transition-colors hover:text-white"
+        {phone && (
+          <ContactItem
+            Icon={PhoneIcon}
+            label={TEXT.phone}
+            href={COMPANY_PHONE_HREF}
           >
-            <PhoneIcon
-              className={iconClass}
-              aria-hidden="true"
-            />
-
-            <div>
-              <span className="mb-1 block text-xs text-[#91B6A7]">
-                服務電話
-              </span>
-
-              <span className="tabular-nums">
-                03-2871723
-              </span>
-            </div>
-          </a>
-        </li>
+            <span className="tabular-nums">
+              {phone}
+            </span>
+          </ContactItem>
+        )}
 
         {/* 電子信箱 */}
-        <li>
-          <a
-            href="mailto:frank.fu@bdb.com.tw"
-            className="group flex items-start gap-3 transition-colors hover:text-white"
+        {email && (
+          <ContactItem
+            Icon={EnvelopeIcon}
+            label={TEXT.email}
+            href={`mailto:${email}`}
           >
-            <EnvelopeIcon
-              className={iconClass}
-              aria-hidden="true"
-            />
-
-            <div className="min-w-0">
-              <span className="mb-1 block text-xs text-[#91B6A7]">
-                電子信箱
-              </span>
-
-              <span className="break-all">
-                frank.fu@bdb.com.tw
-              </span>
-            </div>
-          </a>
-        </li>
+            <span className="break-all">
+              {email}
+            </span>
+          </ContactItem>
+        )}
 
         {/* 公司地址 */}
-        <li>
-          <a
-            href={MAP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-start gap-3 transition-colors hover:text-white"
+        {addressLines.length > 0 && (
+          <ContactItem
+            Icon={MapPinIcon}
+            label={TEXT.address}
+            href={mapHref || undefined}
+            external={Boolean(mapHref)}
           >
-            <MapPinIcon
-              className={iconClass}
-              aria-hidden="true"
-            />
-
-            <div>
-              <span className="mb-1 block text-xs text-[#91B6A7]">
-                公司地址
+            {addressLines.map((line, index) => (
+              <span
+                key={index}
+                className="block"
+              >
+                {line}
               </span>
-
-              <span className="block">
-                桃園市中壢區
-              </span>
-
-              <span className="block">
-                青商路59號2樓
-              </span>
-            </div>
-          </a>
-        </li>
+            ))}
+          </ContactItem>
+        )}
 
         {/* 服務時間 */}
-        <li className="flex items-start gap-3">
-          <ClockIcon
-            className={iconClass}
-            aria-hidden="true"
-          />
-
-          <div>
-            <span className="mb-1 block text-xs text-[#91B6A7]">
-              服務時間
-            </span>
-
+        {businessHours && (
+          <ContactItem
+            Icon={ClockIcon}
+            label={TEXT.businessHours}
+          >
             <span className="block">
-              週一至週五 09:00–17:00
+              {businessHours}
             </span>
 
-            <span className="mt-0.5 block text-xs text-[#91B6A7]">
-              例假日休息
-            </span>
-          </div>
-        </li>
+            {businessHoursNote && (
+              <span className="mt-0.5 block text-xs text-[#91B6A7]">
+                {businessHoursNote}
+              </span>
+            )}
+          </ContactItem>
+        )}
 
       </ul>
     </address>
   );
 }
 
-// 手機版 Accordion
+// ==================================================
+// MOBILE ACCORDION
+// ==================================================
+
 function MobileAccordion({
   title,
   children,
@@ -271,6 +375,7 @@ function MobileAccordion({
 }) {
   return (
     <details className="group border-b border-white/15">
+
       <summary
         className="
           flex cursor-pointer list-none items-center
@@ -290,25 +395,49 @@ function MobileAccordion({
             motion-reduce:transition-none
           "
         />
+
       </summary>
 
       <div className="pb-6">
         {children}
       </div>
+
     </details>
   );
 }
 
+// ==================================================
+// FOOTER
+// ==================================================
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
+  const {
+    name,
+    brandShort,
+    brandSubtitle,
+    copyrightName,
+    contactHref,
+    contactExternal,
+    icpNumber,
+  } = COMPANY_CONTENT;
+
+  const hasContactInfo = Boolean(
+    COMPANY_CONTENT.phone ||
+    COMPANY_CONTENT.email ||
+    COMPANY_CONTENT.addressLines.length ||
+    COMPANY_CONTENT.businessHours
+  );
+
   return (
     <footer className="bg-[#0C3028] text-white">
+
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
 
-        {/* ====================================== */}
-        {/* 頂部 CTA / 品牌洽詢區                    */}
-        {/* ====================================== */}
+        {/* ==================================================
+            CTA / 品牌洽詢區
+        ================================================== */}
 
         <section
           className="
@@ -320,8 +449,9 @@ export default function Footer() {
           "
         >
           <div>
+
             <span className="mb-3 block text-[11px] font-medium uppercase tracking-[0.25em] text-[#91B6A7]">
-              Connect with BDB
+              {TEXT.eyebrow}
             </span>
 
             <h2
@@ -335,14 +465,21 @@ export default function Footer() {
             </h2>
 
             <p className="mt-4 text-[15px] leading-relaxed text-[#C5D8D0] sm:text-base">
-              產品諮詢、技術支援與商業合作。
+              {TEXT.ctaDescription}
             </p>
+
           </div>
 
-          <a
-            href={LINE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={contactHref}
+            target={
+              contactExternal ? '_blank' : undefined
+            }
+            rel={
+              contactExternal
+                ? 'noopener noreferrer'
+                : undefined
+            }
             className="
               group inline-flex w-full shrink-0
               items-center justify-between gap-12
@@ -355,7 +492,7 @@ export default function Footer() {
               sm:w-auto sm:min-w-[200px]
             "
           >
-            <span>聯絡我們</span>
+            <span>{NAV_CONTENT.contact}</span>
 
             <ArrowUpRightIcon
               aria-hidden="true"
@@ -366,29 +503,34 @@ export default function Footer() {
                 motion-reduce:transition-none
               "
             />
-          </a>
+
+          </Link>
+
         </section>
 
-        {/* ====================================== */}
-        {/* 主要 Footer 資訊區                       */}
-        {/* ====================================== */}
+        {/* ==================================================
+            主要 Footer 資訊區
+        ================================================== */}
 
         <div
-          className="
+          className={`
             grid grid-cols-1 gap-8 py-10
             md:grid-cols-2 md:gap-x-12 md:gap-y-12
-            md:py-12
-            lg:grid-cols-[1.25fr_0.85fr_0.9fr_1.15fr]
-            lg:gap-10 lg:py-16
-          "
+            md:py-12 lg:gap-10 lg:py-16
+            ${
+              hasContactInfo
+                ? 'lg:grid-cols-[1.25fr_0.85fr_0.9fr_1.15fr]'
+                : 'lg:grid-cols-[1.25fr_0.85fr_0.9fr]'
+            }
+          `}
         >
 
           {/* 第一欄：品牌識別 */}
-
           <div className="min-w-0">
+
             <Link
               href="/"
-              aria-label="BDB International 首頁"
+              aria-label={`${brandSubtitle || brandShort} ${NAV_CONTENT.home}`}
               className="inline-block"
             >
               <div
@@ -398,16 +540,20 @@ export default function Footer() {
                   sm:text-[54px]
                 "
               >
-                BDB<span className="text-[#91B6A7]">.</span>
+                {brandShort}
+                <span className="text-[#91B6A7]">.</span>
               </div>
 
-              <div className="mt-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#91B6A7]">
-                BDB International
-              </div>
+              {brandSubtitle && (
+                <div className="mt-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#91B6A7]">
+                  {brandSubtitle}
+                </div>
+              )}
+
             </Link>
 
             <h3 className="mt-7 text-base font-semibold tracking-wide">
-              寶的寶有限公司
+              {name}
             </h3>
 
             <p
@@ -417,12 +563,15 @@ export default function Footer() {
                 text-[#C5D8D0]
               "
             >
-              整合識別科技與氧艙設備，
+              {TEXT.brandDescription1}
+
               <br className="hidden lg:block" />
-              提供專業產品與服務。
+
+              {TEXT.brandDescription2}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+
               <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
                 RFID Technology
               </span>
@@ -432,61 +581,72 @@ export default function Footer() {
               <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
                 Oxygen Systems
               </span>
+
             </div>
+
           </div>
 
-          {/* 第二欄：產品系列 / 桌面與平板 */}
-
+          {/* 第二欄：產品系列 */}
           <nav
-            aria-label="產品系列"
+            aria-label={TEXT.products}
             className="hidden md:block"
           >
-            <ColumnTitle>產品系列</ColumnTitle>
+            <ColumnTitle>
+              {TEXT.products}
+            </ColumnTitle>
 
             <ProductLinks />
           </nav>
 
-          {/* 第三欄：探索 BDB / 桌面與平板 */}
-
+          {/* 第三欄：公司導覽 */}
           <nav
-            aria-label="網站導覽與服務據點"
+            aria-label={TEXT.navigation}
             className="hidden md:block"
           >
-            <ColumnTitle>探索 BDB</ColumnTitle>
+            <ColumnTitle>
+              {TEXT.explore}
+            </ColumnTitle>
 
             <NavigationLinks />
           </nav>
 
-          {/* 第四欄：聯絡資訊 / 桌面與平板 */}
+          {/* 第四欄：聯絡資訊 */}
+          {hasContactInfo && (
+            <div className="hidden md:block">
 
-          <div className="hidden md:block">
-            <ColumnTitle>聯絡資訊</ColumnTitle>
+              <ColumnTitle>
+                {TEXT.contactInfo}
+              </ColumnTitle>
 
-            <ContactInfo />
-          </div>
+              <ContactInfo />
 
-          {/* 手機版專用導覽 */}
+            </div>
+          )}
 
+          {/* 手機版 Accordion */}
           <div className="border-t border-white/15 md:hidden">
 
-            <MobileAccordion title="產品系列">
+            <MobileAccordion title={TEXT.products}>
               <ProductLinks />
             </MobileAccordion>
 
-            <MobileAccordion title="探索 BDB">
+            <MobileAccordion title={TEXT.explore}>
               <NavigationLinks />
             </MobileAccordion>
 
-            <MobileAccordion title="聯絡資訊">
-              <ContactInfo />
-            </MobileAccordion>
+            {hasContactInfo && (
+              <MobileAccordion title={TEXT.contactInfo}>
+                <ContactInfo />
+              </MobileAccordion>
+            )}
 
           </div>
+
         </div>
 
-        {/* ====================================== */}
-        {/* 底部版權及聲明                           */}
-        {/* ====================================== */}
+        {/* ==================================================
+            COPYRIGHT & LEGAL
+        ================================================== */}
 
         <div
           className="
@@ -497,12 +657,31 @@ export default function Footer() {
             sm:flex-row sm:items-center
           "
         >
-          <p>
-            &copy; {year} BDB International Co., Ltd.
-            <span className="mt-1 block sm:ml-3 sm:mt-0 sm:inline-block">
-              寶的寶有限公司
-            </span>
-          </p>
+
+          <div>
+            <p>
+              &copy; {year} {copyrightName}
+
+              {copyrightName !== name && (
+                <span className="mt-1 block sm:ml-3 sm:mt-0 sm:inline-block">
+                  {name}
+                </span>
+              )}
+            </p>
+
+            {/* 中國 ICP 備案資訊 */}
+            {IS_CHINA && icpNumber && (
+              <a
+                href="https://beian.miit.gov.cn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block transition-colors hover:text-white"
+              >
+                {icpNumber}
+              </a>
+            )}
+
+          </div>
 
           <div className="flex shrink-0 items-center gap-4">
 
@@ -510,7 +689,7 @@ export default function Footer() {
               href="/disclaimer"
               className="whitespace-nowrap transition-colors hover:text-white"
             >
-              免責聲明
+              {TEXT.disclaimer}
             </Link>
 
             <span
@@ -522,13 +701,15 @@ export default function Footer() {
               href="/statement"
               className="whitespace-nowrap transition-colors hover:text-white"
             >
-              特別聲明
+              {TEXT.statement}
             </Link>
 
           </div>
+
         </div>
 
       </div>
+
     </footer>
   );
 }

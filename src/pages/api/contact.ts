@@ -1,6 +1,10 @@
-// /src/pages/api/contact.ts
-import type { NextApiRequest, NextApiResponse } from 'next';
+import type {
+  NextApiRequest,
+  NextApiResponse,
+} from 'next';
+
 import { sendMail } from '@/lib/mailer';
+import { IS_CHINA } from '@/config/site';
 
 type ApiResp = {
   ok: boolean;
@@ -12,98 +16,257 @@ type ApiResp = {
 
 function escapeHtml(input: string) {
   return String(input)
-    .replaceAll(/&/g, '&amp;')
-    .replaceAll(/</g, '&lt;')
-    .replaceAll(/>/g, '&gt;')
-    .replaceAll(/"/g, '&quot;')
-    .replaceAll(/'/g, '&#039;');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse<ApiResp>) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse<ApiResp>,
+) {
+  res.setHeader('Cache-Control', 'no-store');
+
+  // ==================================================
+  // REQUEST METHOD
+  // ==================================================
+
   if (req.method !== 'POST') {
-    return res
-      .status(405)
-      .json({ ok: false, message: 'Method not allowed', code: 'METHOD_NOT_ALLOWED' });
-  }
+    res.setHeader('Allow', 'POST');
 
-  const { name, phone, email, message, website } = (req.body ?? {}) as {
-    name?: string;
-    phone?: string;
-    email?: string;
-    message?: string;
-    website?: string;
-  };
-
-  // 這裡會在 Terminal 打一行簡單的 API log
-  console.log('[API /api/contact] 收到表單', {
-    ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress,
-    name,
-    phone,
-    email,
-    website,
-    messageLength: message?.length ?? 0,
-  });
-
-  const isSpam = !!website;
-  if (!isSpam) {
-    if (!name || !phone || !email || !message) {
-      console.log('[API /api/contact] ❌ 缺少必填欄位');
-      return res
-        .status(400)
-        .json({ ok: false, message: '請完整填寫必填欄位', code: 'BAD_REQUEST' });
-    }
-  }
-
-  // 蜜罐命中：假裝成功
-  if (isSpam) {
-    console.log('[API /api/contact] 蜜罐命中，視為 spam，直接回成功');
-    return res.status(201).json({ ok: true, message: '已收到', provider: undefined });
-  }
-
-  const html = `
-    <h3>新的客服表單</h3>
-    <p><strong>姓名：</strong> ${escapeHtml(name!)} </p>
-    <p><strong>電話：</strong> ${escapeHtml(phone!)} </p>
-    <p><strong>Email：</strong> ${escapeHtml(email!)} </p>
-    <p><strong>內容：</strong></p>
-    <p>${escapeHtml(message!).replace(/\n/g, '<br>')}</p>
-    <hr />
-    <small>此信由官網表單自動發送</small>
-  `;
-
-  const to = process.env.MAIL_TO || 'frank.fu@bdb.com.tw';
-
-  console.log('[API /api/contact] 呼叫 sendMail', {
-    to,
-    subjectPreview: `客服表單 - ${String(name).slice(0, 20)}`,
-  });
-
-  const result = await sendMail({
-    to,
-    subject: `📩 客服表單 - ${String(name).slice(0, 60)}`,
-    html,
-    replyTo: `${name} <${email}>`,
-    from: `BDB 官網表單 <${process.env.MAIL_USER}>`,
-  });
-
-  if (result.ok) {
-    console.log('[API /api/contact] ✅ sendMail 成功');
-    return res.status(201).json({
-      ok: true,
-      message: '信件已成功送出',
-      provider: result.provider,
+    return res.status(405).json({
+      ok: false,
+      message: 'Method not allowed',
+      code: 'METHOD_NOT_ALLOWED',
     });
   }
 
-  console.error(
-    '[API /api/contact] ❌ sendMail 失敗',
-    result.errorCode,
-    result.errorMessage
-  );
+  // ==================================================
+  // CHINA CONTACT API
+  // 暫停中國版寄信，待獨立 SMTP 設定完成
+  // ==================================================
 
-  return res.status(502).json({
-    ok: false,
-    message: '寄信失敗，請稍後再試',
-    code: result.errorCode,
-  });
+  if (IS_CHINA) {
+    return res.status(503).json({
+      ok: false,
+      message: '在线咨询功能暂未开放。',
+      code: 'CONTACT_UNAVAILABLE',
+    });
+  }
+
+  // ==================================================
+  // REQUEST BODY
+  // ==================================================
+
+  const body = req.body;
+
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body)
+  ) {
+    return res.status(400).json({
+      ok: false,
+      message: '請完整填寫必填欄位',
+      code: 'BAD_REQUEST',
+    });
+  }
+
+  const {
+    name,
+    phone,
+    email,
+    message,
+    website,
+  } = body;
+
+  // ==================================================
+  // HONEYPOT
+  // ==================================================
+
+  if (website) {
+    console.log('[API /api/contact] 蜜罐命中');
+
+    return res.status(201).json({
+      ok: true,
+      message: '已收到',
+    });
+  }
+
+  // ==================================================
+  // INPUT VALIDATION
+  // ==================================================
+
+  if (
+    typeof name !== 'string' ||
+    typeof phone !== 'string' ||
+    typeof email !== 'string' ||
+    typeof message !== 'string'
+  ) {
+    return res.status(400).json({
+      ok: false,
+      message: '請完整填寫必填欄位',
+      code: 'BAD_REQUEST',
+    });
+  }
+
+  const form = {
+    name: name.trim(),
+    phone: phone.trim(),
+    email: email.trim(),
+    message: message.trim(),
+  };
+
+  if (
+    !form.name ||
+    !form.phone ||
+    !form.email ||
+    !form.message
+  ) {
+    return res.status(400).json({
+      ok: false,
+      message: '請完整填寫必填欄位',
+      code: 'BAD_REQUEST',
+    });
+  }
+
+  if (
+    form.name.length > 100 ||
+    form.phone.length > 50 ||
+    form.email.length > 254 ||
+    form.message.length > 5000
+  ) {
+    return res.status(400).json({
+      ok: false,
+      message: '輸入內容超過允許長度',
+      code: 'BAD_REQUEST',
+    });
+  }
+
+  const emailPattern =
+    /^[^\s@<> ,;]+@[^\s@<> ,;]+\.[^\s@<> ,;]+$/;
+
+  if (!emailPattern.test(form.email)) {
+    return res.status(400).json({
+      ok: false,
+      message: '請輸入有效的電子信箱',
+      code: 'BAD_REQUEST',
+    });
+  }
+
+  // ==================================================
+  // TAIWAN SMTP CONFIGURATION
+  // ==================================================
+
+  const mailUser = process.env.MAIL_USER;
+
+  const to =
+    process.env.MAIL_TO ||
+    'frank.fu@bdb.com.tw';
+
+  if (!mailUser) {
+    console.error(
+      '[API /api/contact] SMTP 尚未設定',
+    );
+
+    return res.status(503).json({
+      ok: false,
+      message: '服務暫時無法使用，請稍後再試',
+      code: 'CONTACT_UNAVAILABLE',
+    });
+  }
+
+  // ==================================================
+  // EMAIL CONTENT
+  // ==================================================
+
+  const html = `
+    <h3>新的客服表單</h3>
+
+    <p>
+      <strong>姓名：</strong>
+      ${escapeHtml(form.name)}
+    </p>
+
+    <p>
+      <strong>電話：</strong>
+      ${escapeHtml(form.phone)}
+    </p>
+
+    <p>
+      <strong>Email：</strong>
+      ${escapeHtml(form.email)}
+    </p>
+
+    <p>
+      <strong>內容：</strong>
+    </p>
+
+    <p>
+      ${escapeHtml(form.message).replace(/\n/g, '<br>')}
+    </p>
+
+    <hr />
+
+    <small>
+      此信由 BDB 台灣官網表單自動發送
+    </small>
+  `;
+
+  const subjectName = form.name
+    .replace(/[\r\n]/g, ' ')
+    .slice(0, 60);
+
+  // ==================================================
+  // SEND EMAIL
+  // ==================================================
+
+  try {
+    const result = await sendMail({
+      to,
+
+      subject: `📩 客服表單 - ${subjectName}`,
+
+      html,
+
+      replyTo: form.email,
+
+      from: `BDB 官網表單 <${mailUser}>`,
+    });
+
+    if (result.ok) {
+      console.log(
+        '[API /api/contact] 信件寄送成功',
+      );
+
+      return res.status(201).json({
+        ok: true,
+        message: '信件已成功送出',
+        provider: result.provider,
+      });
+    }
+
+    console.error(
+      '[API /api/contact] 寄送失敗'
+    );
+
+    return res.status(502).json({
+      ok: false,
+      message: '寄信失敗，請稍後再試',
+      code: result.errorCode || 'MAIL_FAILED',
+    });
+
+  } catch {
+    console.error(
+      '[API /api/contact] SMTP 執行異常',
+    );
+
+    return res.status(502).json({
+      ok: false,
+      message: '寄信失敗，請稍後再試',
+      code: 'MAIL_FAILED',
+    });
+  }
 }

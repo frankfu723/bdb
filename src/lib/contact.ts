@@ -1,59 +1,134 @@
-// /src/lib/contact.ts
+import { IS_CHINA } from '@/config/site';
 
-export const MSG = {
-  ok: '已送出，我們會盡快與您聯繫。',
-  fill: '請完整填寫必填欄位。',
-  email: '請輸入正確的 Email 格式。',
-  timeout: '連線逾時，請稍後再試。',
-  net: '網路異常，請檢查連線後重試。',
-  fail: '送出失敗，請稍後再試。',
-} as const;
+// ==================================================
+// REGIONAL MESSAGES
+// ==================================================
 
-export const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+export const MSG = IS_CHINA
+  ? {
+      ok: '已提交，我们会尽快与您联系。',
+      fill: '请完整填写必填项。',
+      email: '请输入正确的电子邮箱格式。',
+      timeout: '连接超时，请稍后重试。',
+      net: '网络异常，请检查网络连接后重试。',
+      fail: '提交失败，请稍后重试。',
+    }
+  : {
+      ok: '已送出，我們會盡快與您聯繫。',
+      fill: '請完整填寫必填欄位。',
+      email: '請輸入正確的 Email 格式。',
+      timeout: '連線逾時，請稍後再試。',
+      net: '網路異常，請檢查連線後重試。',
+      fail: '送出失敗，請稍後再試。',
+    };
 
-export type ApiResp = { ok: boolean; message?: string };
+// ==================================================
+// VALIDATION
+// ==================================================
+
+export const isEmail = (s: string) =>
+  /^[^\s@<> ,;]+@[^\s@<> ,;]+\.[^\s@<> ,;]+$/.test(
+    s.trim(),
+  );
+
+// ==================================================
+// TYPES
+// ==================================================
+
+export type ApiResp = {
+  ok: boolean;
+  message?: string;
+  code?: string;
+};
 
 export type FetchResult =
   | 'success'
-  | { error: 'TIMEOUT' | 'NETWORK' | 'API'; msg?: string };
+  | {
+      error: 'TIMEOUT' | 'NETWORK' | 'API';
+      msg?: string;
+      code?: string;
+    };
 
-function isAbortError(e: unknown): boolean {
-  return e instanceof DOMException && e.name === 'AbortError';
+// ==================================================
+// RESPONSE VALIDATION
+// ==================================================
+
+function isApiResp(value: unknown): value is ApiResp {
+  if (!value || typeof value !== 'object') {
+    return false;
+  }
+
+  const data = value as Record<string, unknown>;
+
+  return (
+    typeof data.ok === 'boolean' &&
+    (
+      data.message === undefined ||
+      typeof data.message === 'string'
+    ) &&
+    (
+      data.code === undefined ||
+      typeof data.code === 'string'
+    )
+  );
 }
 
-function isApiResp(v: unknown): v is ApiResp {
-  return !!v && typeof v === 'object' && 'ok' in v;
-}
+// ==================================================
+// FETCH WITH TIMEOUT
+// ==================================================
 
 export async function fetchJsonWithTimeout(
   url: string,
   init: RequestInit,
-  ms = 15000
+  ms = 15000,
 ): Promise<FetchResult> {
-  const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), ms);
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    ms,
+  );
 
   try {
-    const res = await fetch(url, { ...init, signal: ac.signal });
+    const res = await fetch(url, {
+      ...init,
+      signal: controller.signal,
+    });
 
     let data: unknown = null;
+
     try {
       data = await res.json();
+
     } catch {
-      // ignore invalid JSON
+      if (controller.signal.aborted) {
+        return { error: 'TIMEOUT' };
+      }
+
+      return { error: 'API' };
     }
 
-    if (res.ok) {
-      return isApiResp(data) ? (data.ok ? 'success' : { error: 'API', msg: data.message }) : 'success';
+    // 確認 API 回傳格式
+    if (!isApiResp(data)) {
+      return { error: 'API' };
     }
 
-    return isApiResp(data)
-      ? { error: 'API', msg: data.message }
-      : { error: 'API' };
-  } catch (e) {
-    return isAbortError(e)
+    // 必須同時符合 HTTP 成功與 API ok
+    if (res.ok && data.ok) {
+      return 'success';
+    }
+
+    return {
+      error: 'API',
+      msg: data.message,
+      code: data.code,
+    };
+
+  } catch {
+    return controller.signal.aborted
       ? { error: 'TIMEOUT' }
       : { error: 'NETWORK' };
+
   } finally {
     clearTimeout(timer);
   }

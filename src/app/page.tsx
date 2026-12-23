@@ -4,6 +4,13 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import FeaturedVideos from '@/components/FeaturedVideos';
+import {
+  HOME_CONTENT,
+  CHIP_PRODUCTS,
+  OXY_PRODUCTS,
+  TECHNICAL_SUMMARY,
+  HOME_STRENGTHS,
+} from '@/data/regional/home';
 
 import {
   ArrowRightIcon,
@@ -11,7 +18,6 @@ import {
   Squares2X2Icon,
   BuildingOffice2Icon,
   WrenchScrewdriverIcon,
-  PlayIcon,
 } from '@heroicons/react/24/outline';
 
 import ContactSection from '@/components/ContactSection';
@@ -21,147 +27,23 @@ import ProductCarousel from '@/components/ProductCarousel';
 // SEO METADATA
 // ==================================================
 
-export const metadata: Metadata = {
-  title: 'BDB International 寶的寶｜寵物晶片與氧艙設備',
-  description:
-    '寶的寶 BDB International 提供 RFID 寵物識別晶片、溫感晶片注射器、手持式讀卡機、寵物高壓氧艙及人用微壓氧艙，整合動物識別、專業照護與健康管理設備。',
+export const metadata: Metadata =
+  HOME_CONTENT.metadata;
+
+// ==================================================
+// COMPANY STRENGTH ICONS
+// ==================================================
+
+const STRENGTH_ICONS = {
+  products: Squares2X2Icon,
+  applications: BuildingOffice2Icon,
+  support: WrenchScrewdriverIcon,
 };
 
-// ==================================================
-// PRODUCT DATA
-// ==================================================
-
-const CHIP_PRODUCTS = [
-  {
-    number: '01',
-    title: '一般晶片注射器',
-    en: 'RFID Microchip Syringe',
-    images: [
-      '/images/products/pet/standard.png',
-      '/images/products/pet/standard_close.png',
-      '/images/products/pet/package_back.png',
-    ],
-    desc: '透過 RFID 技術建立動物專屬識別資訊，適用於寵物登記與個體管理。',
-    label: 'RFID 身分識別',
-  },
-  {
-    number: '02',
-    title: '溫感晶片注射器',
-    en: 'Temperature Sensing Microchip',
-    images: [
-      '/images/products/pet/temperature.png',
-      '/images/products/pet/temperature_close.png',
-      '/images/products/pet/package_back.png',
-    ],
-    desc: '整合身分識別與溫度感測功能，搭配相容讀卡設備取得晶片溫度資訊。',
-    label: 'RFID ＋ 溫度感測',
-  },
-  {
-    number: '03',
-    title: '手持式讀卡機',
-    en: 'Handheld RFID Reader',
-    images: [
-      '/images/products/pet/reader.png',
-      '/images/products/pet/reader_package_front.png',
-      '/images/products/pet/reader_package_back.png',
-    ],
-    desc: '提供識別碼與溫度讀取、單獨溫度讀取兩種功能規格，支援 USB 充電及資料傳輸。',
-    label: '識別與資料讀取',
-  },
-];
-
-const OXY_PRODUCTS = [
-  {
-    number: '01',
-    title: '寵物高壓氧艙',
-    en: 'Pet Hyperbaric Oxygen Chamber',
-    image: '/images/products/pet/main.jpg',
-    desc: '為動物醫療與專業照護場域提供高壓氧艙設備，結合設備控制與使用管理需求。',
-    category: '動物醫療與專業照護',
-    href: '/products/oxy-series/pet',
-  },
-  {
-    number: '02',
-    title: '人用微壓氧艙',
-    en: 'Mild Hyperbaric Oxygen Chamber',
-    image: '/images/products/human/soft/cover_with_machine.jpg',
-    desc: '以溫和加壓、舒適體驗及便利操作為核心，適用於健康管理與多元服務空間。',
-    category: '健康管理與運動恢復',
-    href: '/products/oxy-series/human/soft',
-  },
-];
-
-const TECHNICAL_SUMMARY = [
-  {
-    label: '識別技術',
-    value: 'RFID',
-    en: 'Identification Technology',
-  },
-  {
-    label: '晶片類型',
-    value: '一般識別／溫度感測',
-    en: 'Microchip Options',
-  },
-  {
-    label: '注射器標準包裝',
-    value: '20 支／盒',
-    en: 'Standard Packaging',
-  },
-];
-
-const BDB_STRENGTHS = [
-  {
-    number: '01',
-    Icon: Squares2X2Icon,
-    title: '多元產品配置',
-    en: 'Product Solutions',
-    desc: '整合 RFID 晶片、讀取設備及氧艙產品，依不同應用需求提供合適的設備選擇。',
-  },
-  {
-    number: '02',
-    Icon: BuildingOffice2Icon,
-    title: '實際場域應用',
-    en: 'Industry Applications',
-    desc: '結合動物識別、動物照護與健康管理需求，持續推動產品在不同場域的應用。',
-  },
-  {
-    number: '03',
-    Icon: WrenchScrewdriverIcon,
-    title: '技術與售後支援',
-    en: 'Technical Support',
-    desc: '提供產品資訊、操作指引及相關技術協助，支援客戶導入與後續使用。',
-  },
-];
-
-const FEATURED_VIDEOS = [
-  {
-    number: '01',
-    title: '毛孩術後恢復快慢差在哪？',
-    description:
-      '從氧氣支持、術後修復環境與恢復黃金期的角度，了解毛孩術後照護可以關注哪些重點。',
-    category: '寵物術後照護',
-    en: 'Postoperative Care',
-    href: '/resources/videos#pet-videos',
-  },
-  {
-    number: '02',
-    title: '狗狗皮膚病，一直好不了？',
-    description:
-      '以科普角度說明氧氣、循環與皮膚修復環境之間的關係，協助飼主建立正確照護觀念。',
-    category: '寵物皮膚照護',
-    en: 'Veterinary Skin Care',
-    href: '/resources/videos#pet-videos',
-  },
-  {
-    number: '03',
-    title: '運動補蛋白質很正常，但你補過氧氣嗎？',
-    description:
-      '用健身族熟悉的補充觀念切入，說明氧氣在運動恢復與身體保養中的角色。',
-    category: '運動恢復',
-    en: 'Sports Recovery',
-    href: '/resources/videos#human-videos',
-  },
-];
+const BDB_STRENGTHS = HOME_STRENGTHS.map((item) => ({
+  ...item,
+  Icon: STRENGTH_ICONS[item.icon],
+}));
 
 // ==================================================
 // SHARED STYLES
@@ -480,7 +362,7 @@ function TechnologyGraphic() {
           letterSpacing="2"
           fontFamily="Arial, sans-serif"
         >
-          BDB
+          {HOME_CONTENT.brand.short}
         </text>
 
         <text
@@ -607,7 +489,7 @@ export default function HomePage() {
                     sm:text-xs
                   "
                 >
-                  BDB International
+                  {HOME_CONTENT.brand.name}
                 </p>
 
               </div>
@@ -624,11 +506,11 @@ export default function HomePage() {
                 "
               >
                 <span className="block">
-                  精準識別科技
+                  {HOME_CONTENT.hero.titlePrimary}
                 </span>
 
                 <span className="mt-1 block text-[#C5D8D0]">
-                  專業氧艙設備
+                  {HOME_CONTENT.hero.titleSecondary}
                 </span>
               </h1>
 
@@ -652,9 +534,7 @@ export default function HomePage() {
                   sm:text-[18px]
                 "
               >
-                專注於 RFID 動物身分識別與氧艙設備，
-                整合產品技術、應用需求與專業服務，
-                為合作夥伴提供多元設備選擇。
+                {HOME_CONTENT.hero.description}
               </p>
 
               {/* Hero Buttons */}
@@ -677,7 +557,7 @@ export default function HomePage() {
                     sm:px-7 sm:py-4
                   "
                 >
-                  探索產品系列
+                  {HOME_CONTENT.hero.exploreButton}
 
                   <ArrowRightIcon
                     aria-hidden="true"
@@ -706,7 +586,7 @@ export default function HomePage() {
                     sm:px-7 sm:py-4
                   "
                 >
-                  合作諮詢
+                  {HOME_CONTENT.hero.contactButton}
 
                   <ArrowUpRightIcon
                     aria-hidden="true"
@@ -741,20 +621,7 @@ export default function HomePage() {
               lg:mt-16
             "
           >
-            {[
-              {
-                en: 'IDENTIFICATION',
-                zh: '動物身分識別',
-              },
-              {
-                en: 'VETERINARY SOLUTIONS',
-                zh: '動物醫療與專業照護',
-              },
-              {
-                en: 'OXYGEN SYSTEMS',
-                zh: '氧艙設備與健康管理',
-              },
-            ].map((item, index) => (
+            {HOME_CONTENT.hero.features.map((item, index) => (
               <div
                 key={item.en}
                 className={`
@@ -805,13 +672,13 @@ export default function HomePage() {
           >
             <SectionHeading
               eyebrow="01 / RFID Identification"
-              title="寵物晶片與讀取設備"
-              description="整合 RFID 身分識別、溫度感測與手持式讀取設備，提供完整的動物識別產品系列。"
+              title={HOME_CONTENT.chipSection.title}
+              description={HOME_CONTENT.chipSection.description}
             />
 
             <div className="shrink-0">
               <TextLink href="/products/chip-series/pet">
-                查看完整產品系列
+                {HOME_CONTENT.chipSection.viewAll}
               </TextLink>
             </div>
           </div>
@@ -930,7 +797,7 @@ export default function HomePage() {
                     "
                   >
                     <span className="text-sm font-semibold text-[#0C3028]">
-                      了解產品
+                      {HOME_CONTENT.chipSection.learnMore}
                     </span>
 
                     <ArrowUpRightIcon
@@ -1025,8 +892,8 @@ export default function HomePage() {
 
           <SectionHeading
             eyebrow="02 / Oxygen Systems"
-            title="專業氧艙設備"
-            description="針對動物照護與人體健康管理需求，提供專業氧艙設備與不同場域的產品選擇。"
+            title={HOME_CONTENT.oxySection.title}
+            description={HOME_CONTENT.oxySection.description}
           />
 
           {/* Oxygen Product Grid */}
@@ -1150,7 +1017,7 @@ export default function HomePage() {
                     "
                   >
                     <span className="text-[15px] font-semibold text-[#0C3028]">
-                      探索產品與設備規格
+                      {HOME_CONTENT.oxySection.learnMore}
                     </span>
 
                     <ArrowUpRightIcon
@@ -1193,14 +1060,14 @@ export default function HomePage() {
 
             <div>
               <SectionHeading
-                eyebrow="03 / Why BDB"
-                title="專業產品，可靠合作"
-                description="從產品選擇、場域應用到技術支援，協助合作夥伴導入合適的設備與解決方案。"
+                eyebrow={HOME_CONTENT.aboutSection.eyebrow}
+                title={HOME_CONTENT.aboutSection.title}
+                description={HOME_CONTENT.aboutSection.description}
               />
 
               <div className="mt-8">
                 <TextLink href="/about">
-                  了解寶的寶
+                  {HOME_CONTENT.aboutSection.learnMore}
                 </TextLink>
               </div>
             </div>
@@ -1286,7 +1153,7 @@ export default function HomePage() {
           05. FEATURED VIDEOS
       ================================================== */}
 
-      <FeaturedVideos />
+      {HOME_CONTENT.showFeaturedVideos && <FeaturedVideos />}
 
 
       {/* ==================================================

@@ -1,6 +1,6 @@
-
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 import {
   DocumentTextIcon,
@@ -8,125 +8,25 @@ import {
   InformationCircleIcon,
 } from '@heroicons/react/24/outline';
 
+import {
+  PAPERS_CONTENT,
+  PAPERS,
+} from '@/data/regional/resources/papers';
+
+import type {
+  Paper,
+} from '@/data/regional/resources/papers';
+
+import {
+  RESOURCE_AVAILABILITY,
+} from '@/data/regional/resources';
+
 // ==================================================
 // SEO METADATA
 // ==================================================
 
-export const metadata: Metadata = {
-  title: '醫學文獻｜BDB International 寶的寶',
-  description:
-    '寶的寶 BDB International 醫學文獻專區，整理高壓氧相關學術研究、臨床試驗及公開文獻，提供氧氣科學與相關技術的知識參考。',
-};
-
-// ==================================================
-// TYPES
-// ==================================================
-
-type Paper = {
-  title: string;
-  originalTitle: string;
-  authors: string;
-  journal: string;
-  year: number;
-  category: string;
-  studyType: string;
-  description: string;
-  doi: string;
-  url: string;
-};
-
-// ==================================================
-// RESEARCH PAPERS
-// ==================================================
-
-const PAPERS: Paper[] = [
-  {
-    title: '高海拔環境下的慢性失眠與高壓氧治療研究',
-    originalTitle:
-      'Hyperbaric oxygen treatment for chronic insomnia at high altitude: A prospective, randomized, open-label, parallel-group trial',
-    authors: 'Sun B., He J., Chen H., et al.',
-    journal: 'Travel Medicine and Infectious Disease',
-    year: 2025,
-    category: '睡眠研究',
-    studyType: '隨機開放標籤試驗',
-    description:
-      '以高海拔地區慢性失眠患者為研究對象，探討高壓氧介入與睡眠品質、失眠程度之間的關係。',
-    doi: '10.1016/j.tmaid.2025.102834',
-    url: 'https://doi.org/10.1016/j.tmaid.2025.102834',
-  },
-  {
-    title: '長新冠相關症狀與神經認知功能研究',
-    originalTitle:
-      'Hyperbaric oxygen therapy improves neurocognitive functions and symptoms of post-COVID condition: randomized controlled trial',
-    authors: 'Zilberman-Itskovich S., Catalogna M., Sasson E., et al.',
-    journal: 'Scientific Reports',
-    year: 2022,
-    category: '神經認知',
-    studyType: '隨機對照試驗',
-    description:
-      '探討高壓氧治療在新冠感染後持續性症狀中的應用，以及神經認知功能與相關症狀的變化。',
-    doi: '10.1038/s41598-022-15565-0',
-    url: 'https://doi.org/10.1038/s41598-022-15565-0',
-  },
-  {
-    title: '高壓氧治療與組織再生機制',
-    originalTitle:
-      'Hyperbaric Oxygen Therapy and Tissue Regeneration: A Literature Survey',
-    authors:
-      'Lindenmann J., Kamolz L., Graier W., Smolle J., Smolle-Juettner F.',
-    journal: 'Biomedicines',
-    year: 2022,
-    category: '組織修復',
-    studyType: '文獻回顧',
-    description:
-      '整理高壓氧與組織再生相關研究，探討細胞訊號、生理反應及組織修復可能涉及的作用機制。',
-    doi: '10.3390/biomedicines10123145',
-    url: 'https://doi.org/10.3390/biomedicines10123145',
-  },
-  {
-    title: '高壓氧與阿茲海默症及輕度認知障礙研究',
-    originalTitle:
-      "Hyperbaric oxygen ameliorates cognitive impairment in patients with Alzheimer's disease and amnestic mild cognitive impairment",
-    authors: 'Chen J., Zhang F., Zhao L., et al.',
-    journal:
-      "Alzheimer's & Dementia: Translational Research & Clinical Interventions",
-    year: 2020,
-    category: '認知功能',
-    studyType: '臨床研究',
-    description:
-      '探討高壓氧介入與阿茲海默症及失憶型輕度認知障礙患者的認知功能變化。',
-    doi: '10.1002/trc2.12030',
-    url: 'https://doi.org/10.1002/trc2.12030',
-  },
-  {
-    title: '高壓氧與腦中風後神經可塑性研究',
-    originalTitle:
-      'Hyperbaric Oxygen Induces Late Neuroplasticity in Post Stroke Patients - Randomized, Prospective Trial',
-    authors: 'Efrati S., Fishlev G., Bechor Y., et al.',
-    journal: 'PLOS ONE',
-    year: 2013,
-    category: '神經可塑性',
-    studyType: '隨機前瞻性試驗',
-    description:
-      '針對具有慢性神經功能缺損的中風患者，研究高壓氧介入與神經功能及神經可塑性之間的關係。',
-    doi: '10.1371/journal.pone.0053716',
-    url: 'https://doi.org/10.1371/journal.pone.0053716',
-  },
-  {
-    title: '高壓氧治療與慢性傷口之文獻回顧',
-    originalTitle:
-      'The use of hyperbaric oxygen therapy to treat chronic wounds: A review',
-    authors: 'Thackham J., McElwain D., Long R.',
-    journal: 'Wound Repair and Regeneration',
-    year: 2008,
-    category: '傷口修復',
-    studyType: '文獻回顧',
-    description:
-      '回顧高壓氧治療於慢性傷口照護中的相關研究，整理氧氣供應、組織修復與臨床應用的研究背景。',
-    doi: '10.1111/j.1524-475X.2008.00372.x',
-    url: 'https://doi.org/10.1111/j.1524-475X.2008.00372.x',
-  },
-];
+export const metadata: Metadata =
+  PAPERS_CONTENT.metadata;
 
 // ==================================================
 // SHARED STYLES
@@ -146,6 +46,8 @@ function PaperCard({
   paper: Paper;
   index: number;
 }) {
+  const { card } = PAPERS_CONTENT;
+
   return (
     <article
       className="
@@ -163,9 +65,7 @@ function PaperCard({
       "
     >
 
-      {/* ==========================================
-          CARD HEADER
-      ========================================== */}
+      {/* CARD HEADER */}
 
       <div className="flex items-center justify-between gap-4">
 
@@ -217,9 +117,7 @@ function PaperCard({
 
       </div>
 
-      {/* ==========================================
-          RESEARCH TYPE
-      ========================================== */}
+      {/* RESEARCH TYPE */}
 
       <div className="mt-7 flex items-center gap-3">
 
@@ -234,9 +132,7 @@ function PaperCard({
 
       </div>
 
-      {/* ==========================================
-          PAPER TITLE
-      ========================================== */}
+      {/* PAPER TITLE */}
 
       <h3
         className="
@@ -260,9 +156,7 @@ function PaperCard({
         {paper.originalTitle}
       </p>
 
-      {/* ==========================================
-          RESEARCH DESCRIPTION
-      ========================================== */}
+      {/* RESEARCH DESCRIPTION */}
 
       <p
         className="
@@ -273,9 +167,7 @@ function PaperCard({
         {paper.description}
       </p>
 
-      {/* ==========================================
-          PUBLICATION INFORMATION
-      ========================================== */}
+      {/* PUBLICATION INFORMATION */}
 
       <div
         className="
@@ -296,7 +188,7 @@ function PaperCard({
               text-[#71867A]
             "
           >
-            作者
+            {card.authors}
           </span>
 
           <p
@@ -322,7 +214,7 @@ function PaperCard({
               text-[#71867A]
             "
           >
-            期刊
+            {card.journal}
           </span>
 
           <p
@@ -366,9 +258,7 @@ function PaperCard({
 
       </div>
 
-      {/* ==========================================
-          CARD FOOTER
-      ========================================== */}
+      {/* CARD FOOTER */}
 
       <div
         className="
@@ -380,7 +270,7 @@ function PaperCard({
       >
 
         <span className="text-sm font-semibold text-[#0C3028]">
-          閱讀原始文獻
+          {card.readMore}
         </span>
 
         <ArrowUpRightIcon
@@ -403,7 +293,7 @@ function PaperCard({
         href={paper.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`閱讀原始文獻：${paper.title}（另開視窗）`}
+        aria-label={`${card.readMore}：${paper.title}（${card.newWindow}）`}
         className="
           absolute inset-0 z-10
           cursor-pointer rounded-md
@@ -423,8 +313,20 @@ function PaperCard({
 // ==================================================
 
 export default function PapersPage() {
+  if (!RESOURCE_AVAILABILITY.papers) {
+    notFound();
+  }
+
+  const {
+    breadcrumb,
+    hero,
+    notice,
+    library,
+    explore,
+  } = PAPERS_CONTENT;
+
   return (
-    <main className="w-full bg-white font-sans text-[#33443D]">
+    <div className="w-full bg-white font-sans text-[#33443D]">
 
       {/* ==================================================
           01. PAGE HEADER
@@ -437,7 +339,7 @@ export default function PapersPage() {
           {/* Breadcrumb */}
 
           <nav
-            aria-label="目前頁面位置"
+            aria-label={breadcrumb.ariaLabel}
             className="
               mb-10 flex flex-wrap items-center
               gap-3 text-xs text-[#64736B]
@@ -448,7 +350,7 @@ export default function PapersPage() {
               href="/"
               className="transition-colors hover:text-[#0C3028]"
             >
-              首頁
+              {breadcrumb.home}
             </Link>
 
             <span aria-hidden="true">/</span>
@@ -457,7 +359,7 @@ export default function PapersPage() {
               aria-current="page"
               className="font-medium text-[#0C3028]"
             >
-              醫學文獻
+              {breadcrumb.current}
             </span>
 
           </nav>
@@ -477,10 +379,11 @@ export default function PapersPage() {
                 className="
                   text-[11px] font-semibold
                   uppercase tracking-[0.22em]
-                  text-[#557D6C] sm:text-xs
+                  text-[#557D6C]
+                  sm:text-xs
                 "
               >
-                Knowledge &amp; Resources
+                {hero.eyebrow}
               </p>
 
             </div>
@@ -493,7 +396,7 @@ export default function PapersPage() {
                 sm:text-[50px] lg:text-[58px]
               "
             >
-              醫學文獻
+              {hero.title}
             </h1>
 
             <p
@@ -503,7 +406,7 @@ export default function PapersPage() {
                 text-[#557D6C] sm:text-base
               "
             >
-              Medical Literature &amp; Research
+              {hero.subtitle}
             </p>
 
             <p
@@ -513,9 +416,7 @@ export default function PapersPage() {
                 sm:text-[18px]
               "
             >
-              彙整國際學術期刊及公開研究文獻，
-              從氧氣科學、組織修復、神經認知與睡眠研究等方向，
-              提供理解高壓氧相關研究的知識參考。
+              {hero.description}
             </p>
 
           </div>
@@ -532,7 +433,7 @@ export default function PapersPage() {
               />
 
               <span className="text-sm font-medium text-[#0C3028]">
-                {PAPERS.length} 篇精選文獻
+                {PAPERS.length} {hero.countLabel}
               </span>
 
             </div>
@@ -571,7 +472,7 @@ export default function PapersPage() {
             <div className="min-w-0">
 
               <h2 className="text-base font-semibold text-[#0C3028]">
-                學術與衛教資訊說明
+                {notice.title}
               </h2>
 
               <div
@@ -582,24 +483,11 @@ export default function PapersPage() {
                 "
               >
 
-                <p>
-                  本專區整理公開發表之學術研究，
-                  旨在協助讀者了解高壓氧相關科學原理、
-                  研究方法與臨床研究背景，
-                  不作為醫療診斷或治療建議。
-                </p>
-
-                <p>
-                  不同研究的設備規格、氧氣濃度、運行壓力、
-                  受試對象及研究條件可能有所差異。
-                  相關研究結果不得直接視為本公司產品之功能、
-                  適應症或療效證明。
-                </p>
-
-                <p>
-                  如涉及疾病、健康狀況或醫療處置，
-                  請諮詢合格醫師或相關專業醫療人員。
-                </p>
+                {notice.paragraphs.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph}
+                  </p>
+                ))}
 
               </div>
 
@@ -612,7 +500,8 @@ export default function PapersPage() {
                   transition-colors hover:text-[#0C3028]
                 "
               >
-                查看完整免責聲明
+
+                {notice.disclaimerButton}
 
                 <ArrowUpRightIcon
                   aria-hidden="true"
@@ -666,7 +555,7 @@ export default function PapersPage() {
                     text-[#557D6C] sm:text-xs
                   "
                 >
-                  Selected Research
+                  {library.eyebrow}
                 </p>
 
               </div>
@@ -679,7 +568,7 @@ export default function PapersPage() {
                   sm:text-[36px] lg:text-[40px]
                 "
               >
-                精選學術文獻
+                {library.title}
               </h2>
 
               <p
@@ -688,8 +577,7 @@ export default function PapersPage() {
                   text-[#64736B] sm:text-[17px]
                 "
               >
-                依發表年份排列，提供研究主題、作者、
-                期刊資訊及原始文獻連結。
+                {library.description}
               </p>
 
             </div>
@@ -713,7 +601,7 @@ export default function PapersPage() {
                   className="h-4 w-4"
                 />
 
-                {PAPERS.length} 篇文獻
+                {PAPERS.length} {library.countLabel}
 
               </span>
 
@@ -750,9 +638,7 @@ export default function PapersPage() {
               text-[#64736B]
             "
           >
-            註：文獻標題之中文內容為研究主題摘要，
-            正式研究名稱、研究方法及結論以原始出版文獻為準。
-            部分文獻全文可能需要透過出版社或學術機構取得。
+            {library.note}
           </p>
 
         </div>
@@ -791,7 +677,7 @@ export default function PapersPage() {
                     text-[#557D6C]
                   "
                 >
-                  Explore More
+                  {explore.eyebrow}
                 </p>
 
               </div>
@@ -803,7 +689,7 @@ export default function PapersPage() {
                   text-[#0C3028] sm:text-[34px]
                 "
               >
-                探索更多氧艙相關知識
+                {explore.title}
               </h2>
 
               <p
@@ -812,41 +698,42 @@ export default function PapersPage() {
                   text-[#64736B] sm:text-base
                 "
               >
-                除學術研究外，亦可透過科普影音與客戶服務中心，
-                了解氧艙原理、產品資訊及使用注意事項。
+                {explore.description}
               </p>
 
             </div>
 
             <div className="flex flex-wrap gap-3 lg:shrink-0">
 
-              <Link
-                href="/resources/videos"
-                className="
-                  group inline-flex items-center
-                  justify-center gap-5
-                  whitespace-nowrap rounded-sm
-                  bg-[#0C3028] px-6 py-3.5
-                  text-[15px] font-semibold
-                  text-white transition-colors
-                  hover:bg-[#245344]
-                "
-              >
-
-                科普影音
-
-                <ArrowUpRightIcon
-                  aria-hidden="true"
+              {RESOURCE_AVAILABILITY.videos && (
+                <Link
+                  href="/resources/videos"
                   className="
-                    h-4 w-4 shrink-0
-                    transition-transform duration-200
-                    group-hover:-translate-y-0.5
-                    group-hover:translate-x-0.5
-                    motion-reduce:transition-none
+                    group inline-flex items-center
+                    justify-center gap-5
+                    whitespace-nowrap rounded-sm
+                    bg-[#0C3028] px-6 py-3.5
+                    text-[15px] font-semibold
+                    text-white transition-colors
+                    hover:bg-[#245344]
                   "
-                />
+                >
 
-              </Link>
+                  {explore.videosButton}
+
+                  <ArrowUpRightIcon
+                    aria-hidden="true"
+                    className="
+                      h-4 w-4 shrink-0
+                      transition-transform duration-200
+                      group-hover:-translate-y-0.5
+                      group-hover:translate-x-0.5
+                      motion-reduce:transition-none
+                    "
+                  />
+
+                </Link>
+              )}
 
               <Link
                 href="/customer-service"
@@ -855,16 +742,13 @@ export default function PapersPage() {
                   justify-center gap-5
                   whitespace-nowrap rounded-sm
                   border border-[#0C3028]
-                  px-6 py-3.5
-                  text-[15px] font-medium
-                  text-[#0C3028]
-                  transition-colors
+                  px-6 py-3.5 text-[15px]
+                  font-medium text-[#0C3028]
+                  transition-colors duration-200
                   hover:bg-[#DCE8E1]
                 "
               >
-
-                客戶服務
-
+                {explore.serviceButton}
               </Link>
 
             </div>
@@ -875,6 +759,6 @@ export default function PapersPage() {
 
       </section>
 
-    </main>
+    </div>
   );
 }

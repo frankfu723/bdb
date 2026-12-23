@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -17,101 +16,22 @@ import {
   PlayCircleIcon,
 } from '@heroicons/react/24/outline';
 
+import type { PartnerRegion } from '@/types/locations';
+
+import {
+  NAV_CONTENT,
+  CHIP_LINKS,
+  OXY_LINKS,
+  LOCATION_LINKS,
+  RESOURCE_LINKS,
+  type NavLink,
+} from '@/data/regional/header';
+
 // ==================================================
 // TYPES
 // ==================================================
 
-type Region = {
-  region: string;
-  items: {
-    name: string;
-    url: string;
-  }[];
-};
-
 type MenuType = 'products' | 'locations' | 'resources';
-
-type NavLink = {
-  title: string;
-  description: string;
-  href: string;
-};
-
-// ==================================================
-// PRODUCT NAVIGATION
-// ==================================================
-
-const CHIP_LINKS: NavLink[] = [
-  {
-    title: '寵物晶片',
-    description: 'RFID 識別、溫感晶片與讀卡機',
-    href: '/products/chip-series/pet',
-  },
-  {
-    title: '汽車晶片',
-    description: '汽車相關晶片產品',
-    href: '/products/chip-series/auto',
-  },
-];
-
-const OXY_LINKS: NavLink[] = [
-  {
-    title: '寵物高壓氧艙',
-    description: '動物醫療與專業照護設備',
-    href: '/products/oxy-series/pet',
-  },
-  {
-    title: '人用微壓氧艙',
-    description: '日常保養與健康管理設備',
-    href: '/products/oxy-series/human/soft',
-  },
-];
-
-// ==================================================
-// LOCATION NAVIGATION
-// ==================================================
-
-const LOCATION_LINKS = [
-  {
-    Icon: MapPinIcon,
-    title: '寵物高壓氧艙據點',
-    description: '動物醫療與專業照護場域',
-    href: '/locations/pet',
-  },
-  {
-    Icon: MapPinIcon,
-    title: '人用微壓氧艙據點',
-    description: '運動恢復與健康管理場域',
-    href: '/locations/human',
-  },
-];
-
-// ==================================================
-// RESOURCE NAVIGATION
-// ==================================================
-
-const RESOURCE_LINKS = [
-  {
-    Icon: DocumentTextIcon,
-    title: '醫學文獻',
-    description: '相關研究與學術資料',
-    href: '/resources/papers',
-  },
-  {
-    Icon: NewspaperIcon,
-    title: '新聞報導',
-    description: '品牌消息與產業資訊',
-    href: '/resources/news',
-  },
-  {
-    Icon: PlayCircleIcon,
-    title: '影音科普',
-    description: '氧艙知識與科普短影片',
-    href: '/resources/videos',
-  },
-];
-
-const LINE_URL = 'https://lin.ee/99Ad6LH';
 
 // ==================================================
 // SHARED STYLES
@@ -133,8 +53,42 @@ const NAV_ITEM_CLASS = `
   xl:px-5 xl:text-base
 `;
 
+const MENU_PANEL_CLASS = `
+  overflow-hidden rounded-md
+  border border-[#DCE5DF]
+  bg-white
+  shadow-[0_12px_40px_rgba(12,48,40,0.10)]
+`;
+
 // ==================================================
-// SHARED COMPONENT — PRODUCT LINK
+// ACTIVE INDICATOR
+// ==================================================
+
+function ActiveIndicator({
+  active,
+}: {
+  active: boolean;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`
+        absolute bottom-0 left-3 right-3
+        h-[2px] origin-center
+        bg-[#0C3028]
+        transition-transform duration-200
+        ${
+          active
+            ? 'scale-x-100'
+            : 'scale-x-0 group-hover/nav:scale-x-100'
+        }
+      `}
+    />
+  );
+}
+
+// ==================================================
+// PRODUCT LINK
 // ==================================================
 
 function ProductLink({
@@ -156,15 +110,10 @@ function ProductLink({
         justify-between gap-4
         rounded-sm px-4 py-4
         transition-colors duration-200
-        ${
-          active
-            ? 'bg-[#EDF3EF]'
-            : 'hover:bg-[#F1F5F2]'
-        }
+        ${active ? 'bg-[#EDF3EF]' : 'hover:bg-[#F1F5F2]'}
       `}
     >
       <div className="min-w-0">
-
         <p className="text-[15px] font-semibold text-[#0C3028]">
           {item.title}
         </p>
@@ -172,7 +121,6 @@ function ProductLink({
         <p className="mt-1.5 text-[12px] font-normal leading-relaxed text-[#64736B]">
           {item.description}
         </p>
-
       </div>
 
       <ArrowUpRightIcon
@@ -195,7 +143,7 @@ function ProductLink({
 // ==================================================
 
 export default function DesktopNav(
-  _props: { partnerRegions: Region[] }
+  _props: { partnerRegions: PartnerRegion[] }
 ) {
   const pathname = usePathname() ?? '';
 
@@ -208,17 +156,16 @@ export default function DesktopNav(
     Partial<Record<MenuType, HTMLButtonElement | null>>
   >({});
 
-  const pointerOpenedMenu = useRef<MenuType | null>(null);
+  const pointerOpenedMenu =
+    useRef<MenuType | null>(null);
 
-  // Close dropdown when changing pages
-
+  // 切換頁面時關閉選單
   useEffect(() => {
     setOpenMenu(null);
     pointerOpenedMenu.current = null;
   }, [pathname]);
 
-  // Close dropdown when clicking outside or pressing ESC
-
+  // 點擊外部及 ESC 關閉選單
   useEffect(() => {
     function handlePointerDown(event: PointerEvent) {
       if (
@@ -240,23 +187,23 @@ export default function DesktopNav(
 
     document.addEventListener(
       'pointerdown',
-      handlePointerDown
+      handlePointerDown,
     );
 
     document.addEventListener(
       'keydown',
-      handleKeyDown
+      handleKeyDown,
     );
 
     return () => {
       document.removeEventListener(
         'pointerdown',
-        handlePointerDown
+        handlePointerDown,
       );
 
       document.removeEventListener(
         'keydown',
-        handleKeyDown
+        handleKeyDown,
       );
     };
   }, [openMenu]);
@@ -267,9 +214,6 @@ export default function DesktopNav(
   }
 
   function toggleMenu(menu: MenuType) {
-    // If already opened by mouse hover, keep it open
-    // on the first click. Touch and keyboard use toggle.
-
     if (pointerOpenedMenu.current === menu) {
       pointerOpenedMenu.current = null;
       setOpenMenu(menu);
@@ -277,13 +221,13 @@ export default function DesktopNav(
     }
 
     setOpenMenu((current) =>
-      current === menu ? null : menu
+      current === menu ? null : menu,
     );
   }
 
   function handleMouseEnter(
     menu: MenuType,
-    pointerType: string
+    pointerType: string,
   ) {
     if (pointerType !== 'mouse') return;
 
@@ -293,14 +237,14 @@ export default function DesktopNav(
 
   function handleMouseLeave(
     menu: MenuType,
-    pointerType: string
+    pointerType: string,
   ) {
     if (pointerType !== 'mouse') return;
 
     pointerOpenedMenu.current = null;
 
     setOpenMenu((current) =>
-      current === menu ? null : current
+      current === menu ? null : current,
     );
   }
 
@@ -329,30 +273,38 @@ export default function DesktopNav(
     }
   }
 
+  function menuVisibility(menu: MenuType) {
+    return openMenu === menu
+      ? 'visible translate-y-0 opacity-100'
+      : 'invisible translate-y-2 opacity-0 pointer-events-none';
+  }
+
   // ==================================================
-  // ACTIVE INDICATOR
+  // STANDARD NAV LINK
   // ==================================================
 
-  function ActiveIndicator({
-    active,
-  }: {
-    active: boolean;
-  }) {
+  function renderNavLink(
+    href: string,
+    label: string,
+  ) {
+    const active = isActive(href);
+
     return (
-      <span
-        aria-hidden="true"
-        className={`
-          absolute bottom-0 left-3 right-3
-          h-[2px] origin-center
-          bg-[#0C3028]
-          transition-transform duration-200
-          ${
-            active
-              ? 'scale-x-100'
-              : 'scale-x-0 group-hover/nav:scale-x-100'
-          }
-        `}
-      />
+      <li>
+        <Link
+          href={href}
+          onClick={closeMenu}
+          aria-current={active ? 'page' : undefined}
+          className={`
+            ${NAV_ITEM_CLASS}
+            group/nav
+            ${active ? 'text-[#0C3028]' : 'text-[#33443D]'}
+          `}
+        >
+          {label}
+          <ActiveIndicator active={active} />
+        </Link>
+      </li>
     );
   }
 
@@ -362,7 +314,7 @@ export default function DesktopNav(
 
   function renderMenuButton(
     menu: MenuType,
-    label: string
+    label: string,
   ) {
     const expanded = openMenu === menu;
     const active = expanded || isMenuActive(menu);
@@ -379,11 +331,7 @@ export default function DesktopNav(
         className={`
           ${NAV_ITEM_CLASS}
           group/nav cursor-pointer gap-1.5
-          ${
-            active
-              ? 'text-[#0C3028]'
-              : 'text-[#33443D]'
-          }
+          ${active ? 'text-[#0C3028]' : 'text-[#33443D]'}
         `}
       >
         {label}
@@ -405,102 +353,230 @@ export default function DesktopNav(
   }
 
   // ==================================================
+  // PRODUCT COLUMN
+  // ==================================================
+
+  function renderProductColumn(
+    title: string,
+    subtitle: string,
+    Icon: typeof CpuChipIcon,
+    links: NavLink[],
+  ) {
+    return (
+      <div className="min-w-0 p-4">
+
+        <div className="mb-2 flex items-center gap-3 px-4 pb-4 pt-2">
+
+          <span
+            className="
+              flex h-10 w-10 shrink-0
+              items-center justify-center
+              rounded-sm bg-[#EDF3EF]
+              text-[#557D6C]
+            "
+          >
+            <Icon
+              aria-hidden="true"
+              className="h-5 w-5"
+            />
+          </span>
+
+          <div>
+            <p className="text-[15px] font-semibold text-[#0C3028]">
+              {title}
+            </p>
+
+            <p className="mt-1 text-[10px] tracking-wide text-[#64736B]">
+              {subtitle}
+            </p>
+          </div>
+
+        </div>
+
+        <div className="space-y-1">
+          {links.map((item) => (
+            <ProductLink
+              key={item.href}
+              item={item}
+              active={isActive(item.href)}
+              onClose={closeMenu}
+            />
+          ))}
+        </div>
+
+      </div>
+    );
+  }
+
+  // ==================================================
+  // LOCATION & RESOURCE DROPDOWNS
+  // ==================================================
+
+  function renderSimpleMenu(
+    menu: 'locations' | 'resources',
+    label: string,
+    eyebrow: string,
+    heading: string,
+    links: NavLink[],
+  ) {
+    return (
+      <li
+        className="relative"
+        onPointerEnter={(event) =>
+          handleMouseEnter(menu, event.pointerType)
+        }
+        onPointerLeave={(event) =>
+          handleMouseLeave(menu, event.pointerType)
+        }
+      >
+        {renderMenuButton(menu, label)}
+
+        <div
+          id={`desktop-${menu}-menu`}
+          className={`
+            absolute right-0 top-full z-50
+            pt-3 transition-all duration-200
+            motion-reduce:transition-none
+            ${menu === 'locations' ? 'w-[290px]' : 'w-[280px]'}
+            ${menuVisibility(menu)}
+          `}
+        >
+          <div className={MENU_PANEL_CLASS}>
+
+            <div className="border-b border-[#E1E8E3] bg-[#F8FAF8] px-5 py-4">
+
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#557D6C]">
+                {eyebrow}
+              </p>
+
+              <p className="mt-2 text-base font-semibold text-[#0C3028]">
+                {heading}
+              </p>
+
+            </div>
+
+            <div className="space-y-1 p-2">
+
+              {links.map((item) => {
+                const Icon =
+                  menu === 'locations'
+                    ? MapPinIcon
+                    : item.href === '/resources/papers'
+                      ? DocumentTextIcon
+                      : item.href === '/resources/news'
+                        ? NewspaperIcon
+                        : PlayCircleIcon;
+
+                const active = isActive(item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={active ? 'page' : undefined}
+                    className={`
+                      group/item flex items-start
+                      gap-3 rounded-sm px-4 py-4
+                      transition-colors duration-200
+                      ${
+                        active
+                          ? 'bg-[#EDF3EF]'
+                          : 'hover:bg-[#F1F5F2]'
+                      }
+                    `}
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className="
+                        mt-0.5 h-5 w-5
+                        shrink-0 text-[#557D6C]
+                      "
+                    />
+
+                    <div className="min-w-0 flex-1">
+
+                      <p className="text-[14px] font-semibold text-[#0C3028]">
+                        {item.title}
+                      </p>
+
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#64736B]">
+                        {item.description}
+                      </p>
+
+                    </div>
+
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="
+                        mt-1 h-4 w-4 shrink-0
+                        text-[#557D6C]
+                        transition-transform duration-200
+                        group-hover/item:-translate-y-0.5
+                        group-hover/item:translate-x-0.5
+                        motion-reduce:transition-none
+                      "
+                    />
+
+                  </Link>
+                );
+              })}
+
+            </div>
+
+          </div>
+        </div>
+      </li>
+    );
+  }
+
+  // ==================================================
   // MAIN NAVIGATION
   // ==================================================
 
   return (
     <nav
       ref={navRef}
-      aria-label="主要網站導覽"
+      aria-label={NAV_CONTENT.ariaLabel}
       className="hidden flex-1 justify-end font-sans sm:flex"
       onBlur={(event) => {
         if (
           !event.currentTarget.contains(
-            event.relatedTarget as Node | null
+            event.relatedTarget as Node | null,
           )
         ) {
           closeMenu();
         }
       }}
     >
-
       <ul className="flex items-center">
 
-        {/* ==========================================
-            01. HOME
-        ========================================== */}
+        {/* 01. HOME */}
+        {renderNavLink('/', NAV_CONTENT.home)}
 
-        <li>
-          <Link
-            href="/"
-            onClick={closeMenu}
-            aria-current={isActive('/') ? 'page' : undefined}
-            className={`
-              ${NAV_ITEM_CLASS}
-              group/nav
-              ${
-                isActive('/')
-                  ? 'text-[#0C3028]'
-                  : 'text-[#33443D]'
-              }
-            `}
-          >
-            首頁
+        {/* 02. ABOUT */}
+        {renderNavLink('/about', NAV_CONTENT.about)}
 
-            <ActiveIndicator active={isActive('/')} />
-          </Link>
-        </li>
-
-        {/* ==========================================
-            02. ABOUT
-        ========================================== */}
-
-        <li>
-          <Link
-            href="/about"
-            onClick={closeMenu}
-            aria-current={
-              isActive('/about') ? 'page' : undefined
-            }
-            className={`
-              ${NAV_ITEM_CLASS}
-              group/nav
-              ${
-                isActive('/about')
-                  ? 'text-[#0C3028]'
-                  : 'text-[#33443D]'
-              }
-            `}
-          >
-            關於寶的寶
-
-            <ActiveIndicator
-              active={isActive('/about')}
-            />
-          </Link>
-        </li>
-
-        {/* ==========================================
-            03. PRODUCTS — MEGA MENU
-        ========================================== */}
-
+        {/* 03. PRODUCTS */}
         <li
           className="relative"
           onPointerEnter={(event) =>
             handleMouseEnter(
               'products',
-              event.pointerType
+              event.pointerType,
             )
           }
           onPointerLeave={(event) =>
             handleMouseLeave(
               'products',
-              event.pointerType
+              event.pointerType,
             )
           }
         >
-
-          {renderMenuButton('products', '產品介紹')}
+          {renderMenuButton(
+            'products',
+            NAV_CONTENT.products,
+          )}
 
           <div
             id="desktop-products-menu"
@@ -510,157 +586,44 @@ export default function DesktopNav(
               -translate-x-1/2 pt-3
               transition-all duration-200
               motion-reduce:transition-none
-              ${
-                openMenu === 'products'
-                  ? 'visible translate-y-0 opacity-100'
-                  : 'invisible translate-y-2 opacity-0 pointer-events-none'
-              }
+              ${menuVisibility('products')}
             `}
           >
-
-            <div
-              className="
-                overflow-hidden rounded-md
-                border border-[#DCE5DF]
-                bg-white
-                shadow-[0_12px_40px_rgba(12,48,40,0.10)]
-              "
-            >
+            <div className={MENU_PANEL_CLASS}>
 
               {/* Mega Menu Header */}
+              <div className="border-b border-[#E1E8E3] bg-[#F8FAF8] px-6 py-5">
 
-              <div
-                className="
-                  border-b border-[#E1E8E3]
-                  bg-[#F8FAF8] px-6 py-5
-                "
-              >
-                <p
-                  className="
-                    text-[10px] font-semibold uppercase
-                    tracking-[0.2em] text-[#557D6C]
-                  "
-                >
-                  BDB Product Solutions
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#557D6C]">
+                  {NAV_CONTENT.productEyebrow}
                 </p>
 
                 <p className="mt-2 text-lg font-semibold text-[#0C3028]">
-                  探索產品系列
+                  {NAV_CONTENT.exploreProducts}
                 </p>
+
               </div>
 
-              {/* Two Column Product Menu */}
-
+              {/* Product Columns */}
               <div className="grid grid-cols-2 divide-x divide-[#E1E8E3]">
 
-                {/* RFID Series */}
+                {renderProductColumn(
+                  NAV_CONTENT.chipSeries,
+                  'RFID Technology',
+                  CpuChipIcon,
+                  CHIP_LINKS,
+                )}
 
-                <div className="min-w-0 p-4">
-
-                  <div
-                    className="
-                      mb-2 flex items-center gap-3
-                      px-4 pb-4 pt-2
-                    "
-                  >
-
-                    <span
-                      className="
-                        flex h-10 w-10 shrink-0
-                        items-center justify-center
-                        rounded-sm bg-[#EDF3EF]
-                        text-[#557D6C]
-                      "
-                    >
-                      <CpuChipIcon
-                        aria-hidden="true"
-                        className="h-5 w-5"
-                      />
-                    </span>
-
-                    <div>
-
-                      <p className="text-[15px] font-semibold text-[#0C3028]">
-                        晶片系列
-                      </p>
-
-                      <p className="mt-1 text-[10px] tracking-wide text-[#64736B]">
-                        RFID Technology
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                  <div className="space-y-1">
-                    {CHIP_LINKS.map((item) => (
-                      <ProductLink
-                        key={item.href}
-                        item={item}
-                        active={isActive(item.href)}
-                        onClose={closeMenu}
-                      />
-                    ))}
-                  </div>
-
-                </div>
-
-                {/* Oxygen Series */}
-
-                <div className="min-w-0 p-4">
-
-                  <div
-                    className="
-                      mb-2 flex items-center gap-3
-                      px-4 pb-4 pt-2
-                    "
-                  >
-
-                    <span
-                      className="
-                        flex h-10 w-10 shrink-0
-                        items-center justify-center
-                        rounded-sm bg-[#EDF3EF]
-                        text-[#557D6C]
-                      "
-                    >
-                      <CubeIcon
-                        aria-hidden="true"
-                        className="h-5 w-5"
-                      />
-                    </span>
-
-                    <div>
-
-                      <p className="text-[15px] font-semibold text-[#0C3028]">
-                        氧艙系列
-                      </p>
-
-                      <p className="mt-1 text-[10px] tracking-wide text-[#64736B]">
-                        Oxygen Systems
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                  <div className="space-y-1">
-                    {OXY_LINKS.map((item) => (
-                      <ProductLink
-                        key={item.href}
-                        item={item}
-                        active={isActive(item.href)}
-                        onClose={closeMenu}
-                      />
-                    ))}
-                  </div>
-
-                </div>
+                {renderProductColumn(
+                  NAV_CONTENT.oxySeries,
+                  'Oxygen Systems',
+                  CubeIcon,
+                  OXY_LINKS,
+                )}
 
               </div>
 
               {/* Mega Menu Footer */}
-
               <div
                 className="
                   flex items-center justify-between
@@ -668,9 +631,8 @@ export default function DesktopNav(
                   bg-[#F8FAF8] px-6 py-4
                 "
               >
-
                 <p className="text-xs text-[#64736B]">
-                  產品選擇與商業合作
+                  {NAV_CONTENT.productCooperation}
                 </p>
 
                 <Link
@@ -685,7 +647,7 @@ export default function DesktopNav(
                     hover:text-[#557D6C]
                   "
                 >
-                  洽詢產品資訊
+                  {NAV_CONTENT.productInquiry}
 
                   <ArrowRightIcon
                     aria-hidden="true"
@@ -696,327 +658,55 @@ export default function DesktopNav(
                       motion-reduce:transition-none
                     "
                   />
-
                 </Link>
 
               </div>
 
             </div>
-
           </div>
 
         </li>
 
-        {/* ==========================================
-            04. SERVICE LOCATIONS
-        ========================================== */}
+        {/* 04. SERVICE LOCATIONS */}
+        {NAV_CONTENT.showLocations &&
+          renderSimpleMenu(
+            'locations',
+            NAV_CONTENT.locations,
+            'Service Locations',
+            NAV_CONTENT.findLocations,
+            LOCATION_LINKS,
+          )}
 
-        <li
-          className="relative"
-          onPointerEnter={(event) =>
-            handleMouseEnter(
-              'locations',
-              event.pointerType
-            )
-          }
-          onPointerLeave={(event) =>
-            handleMouseLeave(
-              'locations',
-              event.pointerType
-            )
-          }
-        >
+        {/* 05. KNOWLEDGE & RESOURCES */}
+        {renderSimpleMenu(
+          'resources',
+          NAV_CONTENT.resources,
+          'Knowledge & Resources',
+          NAV_CONTENT.resourceHeading,
+          RESOURCE_LINKS,
+        )}
 
-          {renderMenuButton('locations', '服務據點')}
+        {/* 06. CUSTOMER SERVICE */}
+        {renderNavLink(
+          '/customer-service',
+          NAV_CONTENT.customerService,
+        )}
 
-          <div
-            id="desktop-locations-menu"
-            className={`
-              absolute right-0 top-full z-50
-              w-[290px] pt-3
-              transition-all duration-200
-              motion-reduce:transition-none
-              ${
-                openMenu === 'locations'
-                  ? 'visible translate-y-0 opacity-100'
-                  : 'invisible translate-y-2 opacity-0 pointer-events-none'
-              }
-            `}
-          >
-
-            <div
-              className="
-                overflow-hidden rounded-md
-                border border-[#DCE5DF]
-                bg-white
-                shadow-[0_12px_40px_rgba(12,48,40,0.10)]
-              "
-            >
-
-              <div
-                className="
-                  border-b border-[#E1E8E3]
-                  bg-[#F8FAF8] px-5 py-4
-                "
-              >
-                <p
-                  className="
-                    text-[10px] font-semibold uppercase
-                    tracking-[0.18em] text-[#557D6C]
-                  "
-                >
-                  Service Locations
-                </p>
-
-                <p className="mt-2 text-base font-semibold text-[#0C3028]">
-                  尋找服務據點
-                </p>
-
-              </div>
-
-              <div className="space-y-1 p-2">
-
-                {LOCATION_LINKS.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMenu}
-                    aria-current={
-                      isActive(item.href) ? 'page' : undefined
-                    }
-                    className={`
-                      group/location flex items-start
-                      gap-3 rounded-sm px-4 py-4
-                      transition-colors duration-200
-                      ${
-                        isActive(item.href)
-                          ? 'bg-[#EDF3EF]'
-                          : 'hover:bg-[#F1F5F2]'
-                      }
-                    `}
-                  >
-
-                    <item.Icon
-                      aria-hidden="true"
-                      className="
-                        mt-0.5 h-5 w-5
-                        shrink-0 text-[#557D6C]
-                      "
-                    />
-
-                    <div className="min-w-0 flex-1">
-
-                      <p className="text-[14px] font-semibold text-[#0C3028]">
-                        {item.title}
-                      </p>
-
-                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#64736B]">
-                        {item.description}
-                      </p>
-
-                    </div>
-
-                    <ArrowUpRightIcon
-                      aria-hidden="true"
-                      className="
-                        mt-1 h-4 w-4 shrink-0
-                        text-[#557D6C]
-                        transition-transform duration-200
-                        group-hover/location:-translate-y-0.5
-                        group-hover/location:translate-x-0.5
-                        motion-reduce:transition-none
-                      "
-                    />
-
-                  </Link>
-                ))}
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </li>
-
-        {/* ==========================================
-            05. KNOWLEDGE & RESOURCES
-        ========================================== */}
-
-        <li
-          className="relative"
-          onPointerEnter={(event) =>
-            handleMouseEnter(
-              'resources',
-              event.pointerType
-            )
-          }
-          onPointerLeave={(event) =>
-            handleMouseLeave(
-              'resources',
-              event.pointerType
-            )
-          }
-        >
-
-          {renderMenuButton('resources', '相關資訊')}
-
-          <div
-            id="desktop-resources-menu"
-            className={`
-              absolute right-0 top-full z-50
-              w-[280px] pt-3
-              transition-all duration-200
-              motion-reduce:transition-none
-              ${
-                openMenu === 'resources'
-                  ? 'visible translate-y-0 opacity-100'
-                  : 'invisible translate-y-2 opacity-0 pointer-events-none'
-              }
-            `}
-          >
-
-            <div
-              className="
-                overflow-hidden rounded-md
-                border border-[#DCE5DF]
-                bg-white
-                shadow-[0_12px_40px_rgba(12,48,40,0.10)]
-              "
-            >
-
-              <div
-                className="
-                  border-b border-[#E1E8E3]
-                  bg-[#F8FAF8] px-5 py-4
-                "
-              >
-
-                <p
-                  className="
-                    text-[10px] font-semibold uppercase
-                    tracking-[0.18em] text-[#557D6C]
-                  "
-                >
-                  Knowledge &amp; Resources
-                </p>
-
-                <p className="mt-2 text-base font-semibold text-[#0C3028]">
-                  專業知識與資訊
-                </p>
-
-              </div>
-
-              <div className="space-y-1 p-2">
-
-                {RESOURCE_LINKS.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMenu}
-                    aria-current={
-                      isActive(item.href) ? 'page' : undefined
-                    }
-                    className={`
-                      group/resource flex items-start
-                      gap-3 rounded-sm px-4 py-4
-                      transition-colors duration-200
-                      ${
-                        isActive(item.href)
-                          ? 'bg-[#EDF3EF]'
-                          : 'hover:bg-[#F1F5F2]'
-                      }
-                    `}
-                  >
-
-                    <item.Icon
-                      aria-hidden="true"
-                      className="
-                        mt-0.5 h-5 w-5
-                        shrink-0 text-[#557D6C]
-                      "
-                    />
-
-                    <div className="min-w-0 flex-1">
-
-                      <p className="text-[14px] font-semibold text-[#0C3028]">
-                        {item.title}
-                      </p>
-
-                      <p className="mt-1.5 text-[12px] leading-relaxed text-[#64736B]">
-                        {item.description}
-                      </p>
-
-                    </div>
-
-                    <ArrowUpRightIcon
-                      aria-hidden="true"
-                      className="
-                        mt-1 h-4 w-4 shrink-0
-                        text-[#557D6C]
-                        transition-transform duration-200
-                        group-hover/resource:-translate-y-0.5
-                        group-hover/resource:translate-x-0.5
-                        motion-reduce:transition-none
-                      "
-                    />
-
-                  </Link>
-                ))}
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </li>
-
-        {/* ==========================================
-            06. CUSTOMER SERVICE
-        ========================================== */}
-
-        <li>
-
-          <Link
-            href="/customer-service"
-            onClick={closeMenu}
-            aria-current={
-              isActive('/customer-service')
-                ? 'page'
-                : undefined
-            }
-            className={`
-              ${NAV_ITEM_CLASS}
-              group/nav
-              ${
-                isActive('/customer-service')
-                  ? 'text-[#0C3028]'
-                  : 'text-[#33443D]'
-              }
-            `}
-          >
-
-            客戶服務
-
-            <ActiveIndicator
-              active={isActive('/customer-service')}
-            />
-
-          </Link>
-
-        </li>
-
-        {/* ==========================================
-            07. CONTACT CTA
-        ========================================== */}
-
+        {/* 07. CONTACT */}
         <li className="ml-2 lg:ml-4 xl:ml-6">
 
-          <a
-            href={LINE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={NAV_CONTENT.contactHref}
+            target={
+              NAV_CONTENT.contactExternal
+                ? '_blank'
+                : undefined
+            }
+            rel={
+              NAV_CONTENT.contactExternal
+                ? 'noopener noreferrer'
+                : undefined
+            }
             onClick={closeMenu}
             className="
               group/contact inline-flex shrink-0
@@ -1034,8 +724,7 @@ export default function DesktopNav(
               lg:text-[15px]
             "
           >
-
-            聯絡我們
+            {NAV_CONTENT.contact}
 
             <ArrowUpRightIcon
               aria-hidden="true"
@@ -1048,12 +737,11 @@ export default function DesktopNav(
               "
             />
 
-          </a>
+          </Link>
 
         </li>
 
       </ul>
-
     </nav>
   );
 }

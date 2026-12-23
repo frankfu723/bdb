@@ -1,6 +1,7 @@
-import type { PartnerRegion } from "@/types/locations";
+import { IS_CHINA } from '@/config/site';
+import type { PartnerRegion } from '@/types/locations';
 
-export const partnerRegions: PartnerRegion[] = [
+const TW_PARTNER_REGIONS: PartnerRegion[] = [
   { region: "北部", items: [
     { name: "安達寵物美容", url: "" },
   ] },
@@ -37,3 +38,9 @@ export const partnerRegions: PartnerRegion[] = [
     ],
   },
 ];
+
+const CN_PARTNER_REGIONS: PartnerRegion[] = [];
+
+export const partnerRegions = IS_CHINA
+  ? CN_PARTNER_REGIONS
+  : TW_PARTNER_REGIONS;

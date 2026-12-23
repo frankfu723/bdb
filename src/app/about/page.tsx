@@ -1,7 +1,7 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 
 import Certificates from '@/components/Certificates';
 
@@ -16,111 +16,38 @@ import {
   ArrowUpRightIcon,
 } from '@heroicons/react/24/outline';
 
+import {
+  ABOUT_CONTENT,
+  ABOUT_IMAGES,
+  ABOUT_ADVANTAGES,
+  ABOUT_BUSINESS_FOCUS,
+  ABOUT_CERTIFICATES,
+} from '@/data/regional/about';
+
 // ==================================================
 // SEO METADATA
 // ==================================================
 
-export const metadata: Metadata = {
-  title: '關於寶的寶｜BDB International',
-  description:
-    '寶的寶 BDB International 專注於 RFID 識別技術與專業氧艙設備，提供寵物晶片、溫感晶片、讀取設備及氧艙產品，結合品質管理、產業應用與在地技術服務。',
+export const metadata: Metadata =
+  ABOUT_CONTENT.metadata;
+
+// ==================================================
+// ICON MAPPING
+// ==================================================
+
+const ADVANTAGE_ICONS = {
+  quality: DocumentCheckIcon,
+
+  consultation: ChatBubbleBottomCenterTextIcon,
+
+  support: ClockIcon,
+
+  compliance: ShieldCheckIcon,
+
+  service: HandThumbUpIcon,
+
+  innovation: LightBulbIcon,
 };
-
-// ==================================================
-// CERTIFICATES
-// ==================================================
-
-const certs = [
-  {
-    src: '/images/certs/coc.jpg',
-    alt: '產品認證文件 COC',
-  },
-  {
-    src: '/images/certs/cqc.jpg',
-    alt: '產品認證文件 CQC',
-  },
-  {
-    src: '/images/certs/fda.png',
-    alt: '產品相關 FDA 文件',
-  },
-];
-
-// ==================================================
-// COMPANY ADVANTAGES
-// ==================================================
-
-const ADVANTAGES = [
-  {
-    number: '01',
-    Icon: DocumentCheckIcon,
-    title: '嚴謹把關',
-    en: 'Quality Management',
-    desc: '重視產品選擇、規格確認與品質管理，從供應端到產品交付，建立一致的品質要求。',
-  },
-  {
-    number: '02',
-    Icon: ChatBubbleBottomCenterTextIcon,
-    title: '專業諮詢',
-    en: 'Professional Consultation',
-    desc: '依據客戶的產業特性與實際使用需求，提供產品資訊、設備選擇及相關技術諮詢。',
-  },
-  {
-    number: '03',
-    Icon: ClockIcon,
-    title: '在地支援',
-    en: 'Local Support',
-    desc: '透過在地服務團隊與原廠技術資源，協助客戶處理設備導入、操作及使用問題。',
-  },
-  {
-    number: '04',
-    Icon: ShieldCheckIcon,
-    title: '品質與規範',
-    en: 'Quality & Compliance',
-    desc: '重視產品品質、安全性與適用規範，依不同產品類型提供相關規格與認證資訊。',
-  },
-  {
-    number: '05',
-    Icon: HandThumbUpIcon,
-    title: '售後服務',
-    en: 'After-Sales Service',
-    desc: '從產品交付、操作指引到後續維護，持續提供客戶所需的服務與技術協助。',
-  },
-  {
-    number: '06',
-    Icon: LightBulbIcon,
-    title: '持續創新',
-    en: 'Continuous Innovation',
-    desc: '持續關注 RFID 識別、感測技術及氧艙設備的發展，拓展產品應用與合作機會。',
-  },
-];
-
-// ==================================================
-// BUSINESS FOCUS
-// ==================================================
-
-const BUSINESS_FOCUS = [
-  {
-    number: '01',
-    title: 'RFID 識別技術',
-    en: 'RFID Technology',
-    desc: '涵蓋動物身分識別、溫度感測及相關晶片讀取設備。',
-    href: '/products/chip-series/pet',
-  },
-  {
-    number: '02',
-    title: '動物專業照護',
-    en: 'Veterinary Solutions',
-    desc: '提供寵物高壓氧艙設備，支援動物醫療及專業照護場域。',
-    href: '/products/oxy-series/pet',
-  },
-  {
-    number: '03',
-    title: '人體健康管理',
-    en: 'Human Wellness',
-    desc: '提供人用微壓氧艙設備，滿足健康管理及多元場域需求。',
-    href: '/products/oxy-series/human/soft',
-  },
-];
 
 // ==================================================
 // SHARED STYLES
@@ -140,11 +67,12 @@ function Eyebrow({
   children,
   light = false,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   light?: boolean;
 }) {
   return (
     <div className="flex items-center gap-3">
+
       <span
         aria-hidden="true"
         className={`h-px w-7 shrink-0 ${
@@ -161,6 +89,7 @@ function Eyebrow({
       >
         {children}
       </p>
+
     </div>
   );
 }
@@ -176,6 +105,7 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-3xl">
+
       <Eyebrow>{eyebrow}</Eyebrow>
 
       <h2
@@ -194,6 +124,7 @@ function SectionHeading({
           {description}
         </p>
       )}
+
     </div>
   );
 }
@@ -203,11 +134,23 @@ function SectionHeading({
 // ==================================================
 
 export default function AboutPage() {
+  const {
+    brand,
+    breadcrumb,
+    contact,
+    hero,
+    business,
+    quality,
+    technology,
+    advantages,
+    vision,
+  } = ABOUT_CONTENT;
+
   return (
-    <main className="w-full overflow-hidden bg-white font-sans text-[#33443D]">
+    <div className="w-full overflow-hidden bg-white font-sans text-[#33443D]">
 
       {/* ==================================================
-          01. PAGE HERO — ABOUT BDB
+          01. PAGE HERO
       ================================================== */}
 
       <section className="border-b border-[#E1E8E3] bg-[#F1F5F2]">
@@ -217,14 +160,15 @@ export default function AboutPage() {
           {/* Breadcrumb */}
 
           <nav
-            aria-label="目前頁面位置"
+            aria-label={breadcrumb.ariaLabel}
             className="mb-10 flex flex-wrap items-center gap-3 text-xs text-[#64736B]"
           >
+
             <Link
               href="/"
               className="transition-colors hover:text-[#0C3028]"
             >
-              首頁
+              {breadcrumb.home}
             </Link>
 
             <span aria-hidden="true">/</span>
@@ -233,8 +177,9 @@ export default function AboutPage() {
               aria-current="page"
               className="font-medium text-[#0C3028]"
             >
-              關於寶的寶
+              {breadcrumb.current}
             </span>
+
           </nav>
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
@@ -243,7 +188,7 @@ export default function AboutPage() {
 
             <div className="min-w-0">
 
-              <Eyebrow>About BDB International</Eyebrow>
+              <Eyebrow>{hero.eyebrow}</Eyebrow>
 
               <h1
                 className="
@@ -253,7 +198,7 @@ export default function AboutPage() {
                   sm:text-[50px] lg:text-[58px]
                 "
               >
-                關於寶的寶
+                {hero.title}
               </h1>
 
               <p
@@ -264,23 +209,18 @@ export default function AboutPage() {
                   sm:text-[25px]
                 "
               >
-                以科技為基礎，<br />
-                以專業服務連結更多可能。
+                {hero.subtitlePrimary}
+                <br />
+                {hero.subtitleSecondary}
               </p>
 
               <div className="mt-7 space-y-5 text-base leading-[1.95] text-[#64736B] sm:text-[17px]">
 
-                <p>
-                  寶的寶有限公司（BDB International）成立於 2025 年，
-                  專注於 RFID 識別技術與專業氧艙設備，
-                  提供動物識別、感測技術及健康管理相關產品。
-                </p>
-
-                <p>
-                  我們結合供應鏈資源、產品技術與在地服務，
-                  持續拓展不同產業的應用，
-                  為客戶與合作夥伴提供合適的產品及技術支援。
-                </p>
+                {hero.paragraphs.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph}
+                  </p>
+                ))}
 
               </div>
 
@@ -298,36 +238,50 @@ export default function AboutPage() {
                     hover:bg-[#245344]
                   "
                 >
-                  探索我們的業務
+
+                  {hero.exploreButton}
 
                   <ArrowRightIcon
                     aria-hidden="true"
                     className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
                   />
+
                 </Link>
 
-                <Link
-                  href="https://lin.ee/99Ad6LH"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    group inline-flex items-center
-                    justify-center gap-5
-                    whitespace-nowrap rounded-sm
-                    border border-[#0C3028]
-                    px-6 py-3.5 text-[15px]
-                    font-medium text-[#0C3028]
-                    transition-colors duration-200
-                    hover:bg-[#DCE8E1]
-                  "
-                >
-                  合作諮詢
+                {contact?.href && (
+                  <Link
+                    href={contact.href}
+                    target={
+                      contact.external
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      contact.external
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    className="
+                      group inline-flex items-center
+                      justify-center gap-5
+                      whitespace-nowrap rounded-sm
+                      border border-[#0C3028]
+                      px-6 py-3.5 text-[15px]
+                      font-medium text-[#0C3028]
+                      transition-colors duration-200
+                      hover:bg-[#DCE8E1]
+                    "
+                  >
 
-                  <ArrowUpRightIcon
-                    aria-hidden="true"
-                    className="h-4 w-4"
-                  />
-                </Link>
+                    {hero.contactButton}
+
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                    />
+
+                  </Link>
+                )}
 
               </div>
 
@@ -346,26 +300,30 @@ export default function AboutPage() {
                   sm:aspect-[4/3]
                 "
               >
+
                 <Image
-                  src="/images/about/seed.png"
-                  alt="寶的寶企業發展與品牌理念"
+                  src={ABOUT_IMAGES.hero}
+                  alt={hero.imageAlt}
                   fill
                   priority
                   quality={90}
                   sizes="(max-width: 1023px) 100vw, 50vw"
                   className="object-contain"
                 />
+
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
 
                 <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#71867A]">
-                  BDB International
+                  {brand.name}
                 </span>
 
-                <span className="text-xs font-medium tracking-wide text-[#71867A]">
-                  Established in 2025
-                </span>
+                {brand.established && (
+                  <span className="text-xs font-medium tracking-wide text-[#71867A]">
+                    {brand.established}
+                  </span>
+                )}
 
               </div>
 
@@ -385,12 +343,13 @@ export default function AboutPage() {
         id="business-focus"
         className={`scroll-mt-24 bg-white ${SECTION_SPACING}`}
       >
+
         <div className={CONTAINER}>
 
           <SectionHeading
-            eyebrow="01 / Our Business"
-            title="我們的核心業務"
-            description="以識別科技與氧艙設備為核心，連結不同產業的產品需求與專業應用。"
+            eyebrow={business.eyebrow}
+            title={business.title}
+            description={business.description}
           />
 
           <div
@@ -404,7 +363,7 @@ export default function AboutPage() {
             "
           >
 
-            {BUSINESS_FOCUS.map((item) => (
+            {ABOUT_BUSINESS_FOCUS.map((item) => (
               <Link
                 key={item.number}
                 href={item.href}
@@ -451,12 +410,14 @@ export default function AboutPage() {
                 <div className="mt-7 border-t border-[#E1E8E3] pt-5">
 
                   <span className="inline-flex items-center gap-3 text-sm font-semibold text-[#0C3028]">
-                    了解產品
+
+                    {business.learnMore}
 
                     <ArrowRightIcon
                       aria-hidden="true"
                       className="h-4 w-4"
                     />
+
                   </span>
 
                 </div>
@@ -467,6 +428,7 @@ export default function AboutPage() {
           </div>
 
         </div>
+
       </section>
 
       {/* ==================================================
@@ -474,6 +436,7 @@ export default function AboutPage() {
       ================================================== */}
 
       <section className={`bg-[#F1F5F2] ${SECTION_SPACING}`}>
+
         <div className={CONTAINER}>
 
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -481,28 +444,38 @@ export default function AboutPage() {
             {/* Image */}
 
             <div
-              className="
+              className={`
                 relative aspect-[4/3]
                 overflow-hidden rounded-md
-                bg-[#E1E8E3]
                 sm:aspect-[5/4]
-              "
+                ${
+                  ABOUT_IMAGES.productImageMode
+                    ? 'bg-white'
+                    : 'bg-[#E1E8E3]'
+                }
+              `}
             >
+
               <Image
-                src="/images/about/cooperation.png"
-                alt="企業合作與品質管理"
+                src={ABOUT_IMAGES.partnership}
+                alt={quality.imageAlt}
                 fill
                 quality={90}
                 sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover object-center"
+                className={
+                  ABOUT_IMAGES.productImageMode
+                    ? 'object-contain p-6'
+                    : 'object-cover object-center'
+                }
               />
+
             </div>
 
             {/* Content */}
 
             <div className="min-w-0 lg:py-8">
 
-              <Eyebrow>02 / Quality & Partnership</Eyebrow>
+              <Eyebrow>{quality.eyebrow}</Eyebrow>
 
               <h2
                 className="
@@ -512,37 +485,27 @@ export default function AboutPage() {
                   sm:text-[36px] lg:text-[40px]
                 "
               >
-                嚴謹踏實，專業為本
+                {quality.title}
               </h2>
 
               <div className="mt-6 space-y-5 text-base leading-[1.95] text-[#64736B] sm:text-[17px]">
 
-                <p>
-                  品質是建立長期合作關係的基礎。
-                  寶的寶重視產品規格、供應鏈管理及實際應用需求，
-                  並與原廠及合作夥伴保持密切的技術交流。
-                </p>
-
-                <p>
-                  從產品選擇、設備導入到後續維護，
-                  我們致力於建立清楚且可靠的服務流程，
-                  協助客戶選擇適合自身需求的產品。
-                </p>
+                {quality.paragraphs.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph}
+                  </p>
+                ))}
 
               </div>
 
               <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#DCE5DF] pt-7 sm:grid-cols-2">
 
-                {[
-                  '產品品質管理',
-                  '原廠技術合作',
-                  '專業應用諮詢',
-                  '在地服務支援',
-                ].map((item) => (
+                {quality.features.map((item) => (
                   <div
                     key={item}
                     className="flex items-center gap-3"
                   >
+
                     <ShieldCheckIcon
                       aria-hidden="true"
                       className="h-5 w-5 shrink-0 text-[#557D6C]"
@@ -551,6 +514,7 @@ export default function AboutPage() {
                     <span className="text-[15px] font-medium text-[#0C3028]">
                       {item}
                     </span>
+
                   </div>
                 ))}
 
@@ -561,6 +525,7 @@ export default function AboutPage() {
           </div>
 
         </div>
+
       </section>
 
       {/* ==================================================
@@ -568,6 +533,7 @@ export default function AboutPage() {
       ================================================== */}
 
       <section className={`bg-white ${SECTION_SPACING}`}>
+
         <div className={CONTAINER}>
 
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -576,7 +542,7 @@ export default function AboutPage() {
 
             <div className="order-2 min-w-0 lg:order-1 lg:py-8">
 
-              <Eyebrow>03 / Technology & Development</Eyebrow>
+              <Eyebrow>{technology.eyebrow}</Eyebrow>
 
               <h2
                 className="
@@ -586,39 +552,22 @@ export default function AboutPage() {
                   sm:text-[36px] lg:text-[40px]
                 "
               >
-                持續創新，拓展科技應用
+                {technology.title}
               </h2>
 
               <div className="mt-6 space-y-5 text-base leading-[1.95] text-[#64736B] sm:text-[17px]">
 
-                <p>
-                  隨著 RFID 識別、感測技術與智慧設備不斷發展，
-                  寶的寶持續關注新興技術及不同產業的應用需求，
-                  推動產品與服務的多元發展。
-                </p>
-
-                <p>
-                  從動物身分識別、溫度資訊讀取，
-                  到專業氧艙與設備管理，
-                  我們透過技術合作與資源整合，
-                  探索更多具實際應用價值的產品。
-                </p>
-
-                <p>
-                  以長期發展為目標，
-                  持續提升產品配置、服務能力與合作價值。
-                </p>
+                {technology.paragraphs.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph}
+                  </p>
+                ))}
 
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2.5">
 
-                {[
-                  'RFID Technology',
-                  'Temperature Sensing',
-                  'Oxygen Systems',
-                  'Device Management',
-                ].map((item) => (
+                {technology.tags.map((item) => (
                   <span
                     key={item}
                     className="
@@ -638,43 +587,55 @@ export default function AboutPage() {
             {/* Image */}
 
             <div
-              className="
+              className={`
                 relative order-1 aspect-[4/3]
                 overflow-hidden rounded-md
-                bg-[#F1F5F2]
                 sm:aspect-[5/4]
                 lg:order-2
-              "
+                ${
+                  ABOUT_IMAGES.productImageMode
+                    ? 'bg-white'
+                    : 'bg-[#F1F5F2]'
+                }
+              `}
             >
+
               <Image
-                src="/images/about/research.png"
-                alt="科技發展與產品技術應用"
+                src={ABOUT_IMAGES.technology}
+                alt={technology.imageAlt}
                 fill
                 quality={90}
                 sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover object-center"
+                className={
+                  ABOUT_IMAGES.productImageMode
+                    ? 'object-contain p-6'
+                    : 'object-cover object-center'
+                }
               />
+
             </div>
 
           </div>
 
         </div>
+
       </section>
 
       {/* ==================================================
-          05. WHY BDB — COMPANY ADVANTAGES
+          05. COMPANY ADVANTAGES
       ================================================== */}
 
-      <section className={`border-y border-[#E1E8E3] bg-[#F5F7F5] ${SECTION_SPACING}`}>
+      <section
+        className={`border-y border-[#E1E8E3] bg-[#F5F7F5] ${SECTION_SPACING}`}
+      >
+
         <div className={CONTAINER}>
 
           <SectionHeading
-            eyebrow="04 / Why BDB"
-            title="寶的寶的核心優勢"
-            description="從產品品質、專業諮詢到售後服務，以務實的態度建立長期且可靠的合作關係。"
+            eyebrow={advantages.eyebrow}
+            title={advantages.title}
+            description={advantages.description}
           />
-
-          {/* Advantages Grid */}
 
           <div
             className="
@@ -684,80 +645,87 @@ export default function AboutPage() {
             "
           >
 
-            {ADVANTAGES.map((item) => (
-              <article
-                key={item.number}
-                className="
-                  group flex h-full min-w-0
-                  flex-col rounded-md
-                  border border-[#DCE5DF]
-                  bg-white p-6
-                  transition-colors duration-300
-                  hover:border-[#91B6A7]
-                  sm:p-7 lg:p-8
-                "
-              >
+            {ABOUT_ADVANTAGES.map((item) => {
+              const Icon = ADVANTAGE_ICONS[item.icon];
 
-                {/* Icon & Index */}
+              return (
+                <article
+                  key={item.number}
+                  className="
+                    group flex h-full min-w-0
+                    flex-col rounded-md
+                    border border-[#DCE5DF]
+                    bg-white p-6
+                    transition-colors duration-300
+                    hover:border-[#91B6A7]
+                    sm:p-7 lg:p-8
+                  "
+                >
 
-                <div className="flex items-center justify-between gap-4">
+                  {/* Icon & Index */}
 
-                  <div
-                    className="
-                      flex h-14 w-14 shrink-0
-                      items-center justify-center
-                      rounded-md bg-[#F1F5F2]
-                      text-[#557D6C]
-                      transition-colors duration-300
-                      group-hover:bg-[#E1EBE5]
-                    "
-                  >
-                    <item.Icon
-                      aria-hidden="true"
-                      className="h-7 w-7"
-                    />
+                  <div className="flex items-center justify-between gap-4">
+
+                    <div
+                      className="
+                        flex h-14 w-14 shrink-0
+                        items-center justify-center
+                        rounded-md bg-[#F1F5F2]
+                        text-[#557D6C]
+                        transition-colors duration-300
+                        group-hover:bg-[#E1EBE5]
+                      "
+                    >
+
+                      <Icon
+                        aria-hidden="true"
+                        className="h-7 w-7"
+                      />
+
+                    </div>
+
+                    <span className="text-xs font-medium tabular-nums tracking-wider text-[#87978E]">
+                      / {item.number}
+                    </span>
+
                   </div>
 
-                  <span className="text-xs font-medium tabular-nums tracking-wider text-[#87978E]">
-                    / {item.number}
-                  </span>
+                  {/* Title */}
 
-                </div>
+                  <h3
+                    className="
+                      mt-7 text-[23px] font-semibold
+                      tracking-tight text-[#0C3028]
+                    "
+                  >
+                    {item.title}
+                  </h3>
 
-                {/* Title */}
+                  <p className="mt-2 text-[13px] font-medium text-[#74857A]">
+                    {item.en}
+                  </p>
 
-                <h3
-                  className="
-                    mt-7 text-[23px] font-semibold
-                    tracking-tight text-[#0C3028]
-                  "
-                >
-                  {item.title}
-                </h3>
+                  <div className="mt-5 h-px w-8 bg-[#91B6A7]" />
 
-                <p className="mt-2 text-[13px] font-medium text-[#74857A]">
-                  {item.en}
-                </p>
+                  {/* Description */}
 
-                <div className="mt-5 h-px w-8 bg-[#91B6A7]" />
+                  <p
+                    className="
+                      mt-5 flex-1 text-[15px]
+                      leading-[1.95] text-[#64736B]
+                    "
+                  >
+                    {item.desc}
+                  </p>
 
-                {/* Description */}
-
-                <p
-                  className="
-                    mt-5 flex-1 text-[15px]
-                    leading-[1.95] text-[#64736B]
-                  "
-                >
-                  {item.desc}
-                </p>
-
-              </article>
-            ))}
+                </article>
+              );
+            })}
 
           </div>
 
         </div>
+
       </section>
 
       {/* ==================================================
@@ -768,14 +736,16 @@ export default function AboutPage() {
 
         {/* Background Image */}
 
-        <Image
-          src="/images/about/skyline.png"
-          alt=""
-          fill
-          quality={90}
-          sizes="100vw"
-          className="object-cover object-center opacity-20"
-        />
+        {ABOUT_IMAGES.vision && (
+          <Image
+            src={ABOUT_IMAGES.vision}
+            alt=""
+            fill
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-center opacity-20"
+          />
+        )}
 
         {/* Overlay */}
 
@@ -793,7 +763,9 @@ export default function AboutPage() {
 
           <div className="max-w-3xl">
 
-            <Eyebrow light>05 / Our Vision</Eyebrow>
+            <Eyebrow light>
+              {vision.eyebrow}
+            </Eyebrow>
 
             <h2
               className="
@@ -803,10 +775,13 @@ export default function AboutPage() {
                 sm:text-[40px] lg:text-[48px]
               "
             >
-              以科技連結產業，
+
+              {vision.titlePrimary}
+
               <span className="mt-1 block text-[#C5D8D0]">
-                以專業創造長期價值。
+                {vision.titleSecondary}
               </span>
+
             </h2>
 
             <p
@@ -817,45 +792,53 @@ export default function AboutPage() {
                 sm:text-[17px]
               "
             >
-              我們相信，真正具有價值的科技，
-              來自對實際需求的理解，以及對產品品質與服務的堅持。
-              寶的寶將持續拓展識別科技與專業設備的應用，
-              與客戶及合作夥伴共同成長。
+              {vision.description}
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            {contact?.href && (
+              <div className="mt-10 flex flex-wrap gap-3">
 
-              <Link
-                href="https://lin.ee/99Ad6LH"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  group inline-flex items-center
-                  justify-center gap-6
-                  rounded-sm border border-white
-                  bg-white px-6 py-3.5
-                  text-[15px] font-semibold
-                  text-[#0C3028]
-                  transition-colors duration-300
-                  hover:bg-transparent hover:text-white
-                "
-              >
-                洽詢合作機會
-
-                <ArrowUpRightIcon
-                  aria-hidden="true"
+                <Link
+                  href={contact.href}
+                  target={
+                    contact.external
+                      ? '_blank'
+                      : undefined
+                  }
+                  rel={
+                    contact.external
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
                   className="
-                    h-4 w-4
-                    transition-transform duration-200
-                    group-hover:-translate-y-0.5
-                    group-hover:translate-x-0.5
-                    motion-reduce:transition-none
+                    group inline-flex items-center
+                    justify-center gap-6
+                    rounded-sm border border-white
+                    bg-white px-6 py-3.5
+                    text-[15px] font-semibold
+                    text-[#0C3028]
+                    transition-colors duration-300
+                    hover:bg-transparent hover:text-white
                   "
-                />
+                >
 
-              </Link>
+                  {vision.contactButton}
 
-            </div>
+                  <ArrowUpRightIcon
+                    aria-hidden="true"
+                    className="
+                      h-4 w-4
+                      transition-transform duration-200
+                      group-hover:-translate-y-0.5
+                      group-hover:translate-x-0.5
+                      motion-reduce:transition-none
+                    "
+                  />
+
+                </Link>
+
+              </div>
+            )}
 
           </div>
 
@@ -867,12 +850,14 @@ export default function AboutPage() {
           07. CERTIFICATES
       ================================================== */}
 
-      <section className="bg-white">
+      {ABOUT_CERTIFICATES.length > 0 && (
+        <section className="bg-white">
 
-        <Certificates certs={certs} />
+          <Certificates certs={ABOUT_CERTIFICATES} />
 
-      </section>
+        </section>
+      )}
 
-    </main>
+    </div>
   );
 }

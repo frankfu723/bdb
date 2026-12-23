@@ -2,100 +2,26 @@
 
 import { useState } from 'react';
 
-type SpecRow = {
-  label: string;
-  value: string;
-  highlight?: boolean;
-};
+import {
+  PET_OXY_CONTENT,
+  PET_OXY_SPEC_GROUPS,
+  PET_OXY_SPEC_CATEGORIES,
+  type SpecGroup,
+} from '@/data/regional/products/pet-oxy';
 
-type SpecGroup = {
-  title: string;
-  en: string;
-  items: SpecRow[];
-};
+// ==================================================
+// REGIONAL DATA
+// ==================================================
 
-const SPEC_GROUPS: SpecGroup[] = [
-  {
-    title: '設備基本規格',
-    en: 'General Specifications',
-    items: [
-      {
-        label: '主機尺寸',
-        value: 'L 120 × W 79 × H 162 cm',
-      },
-      {
-        label: '電源',
-        value: '110V AC',
-      },
-      {
-        label: '功率',
-        value: '最高 2000W，正常 1200W',
-      },
-    ],
-  },
-  {
-    title: '壓力與製氧系統',
-    en: 'Pressure & Oxygen System',
-    items: [
-      {
-        label: '艙體結構耐壓',
-        value: '最大保壓 8 ATA',
-      },
-      {
-        label: '艙內工作壓力',
-        value: '1.1–2.0 ATA（可設定）',
-        highlight: true,
-      },
-      {
-        label: '製氧方式',
-        value: '2 組 10L 鋰離子製氧分離篩',
-      },
-      {
-        label: '出氧濃度',
-        value: '96%',
-        highlight: true,
-      },
-      {
-        label: '艙體內氧濃度',
-        value: '≥ 50%',
-        highlight: true,
-      },
-    ],
-  },
-  {
-    title: '整合功能與環境控制',
-    en: 'Integrated Functions & Environment',
-    items: [
-      {
-        label: '光療系統',
-        value: '藍光、紅光、紅外線光療',
-      },
-      {
-        label: '恆溫空調系統',
-        value: '20°C–35°C（艙內溫度，可設定）',
-        highlight: true,
-      },
-      {
-        label: '抗菌自潔',
-        value: '負離子、紫外線滅菌',
-      },
-    ],
-  },
-  {
-    title: '安全與操作設計',
-    en: 'Safety & Operation',
-    items: [
-      {
-        label: '應急系統',
-        value: '主機上緊急按鈕',
-      },
-      {
-        label: '下艙滑軌',
-        value: '抽屜式滑軌設計，方便進出',
-      },
-    ],
-  },
-];
+const SPEC_GROUPS = PET_OXY_SPEC_GROUPS;
+
+const CATEGORY_LABELS = PET_OXY_SPEC_CATEGORIES;
+
+const CONTENT = PET_OXY_CONTENT.specifications;
+
+// ==================================================
+// SHARED STYLES
+// ==================================================
 
 const CONTAINER =
   'mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12';
@@ -104,13 +30,6 @@ const CONTAINER =
 const COLUMNS = [
   [0, 2],
   [1, 3],
-];
-
-const CATEGORY_LABELS = [
-  '基本規格',
-  '壓力與製氧',
-  '整合功能',
-  '安全操作',
 ];
 
 // ==================================================
@@ -136,6 +55,7 @@ function SpecificationGroup({
           sm:px-5
         "
       >
+
         <h3
           id={`spec-heading-${index}`}
           className="
@@ -149,6 +69,7 @@ function SpecificationGroup({
         <p className="mt-1 text-xs text-[#64736B]">
           {group.en}
         </p>
+
       </div>
 
       {/* Specification Table */}
@@ -160,12 +81,14 @@ function SpecificationGroup({
           border-collapse text-left
         "
       >
+
         <colgroup>
           <col className="w-[39%]" />
           <col />
         </colgroup>
 
         <tbody>
+
           {group.items.map((item) => (
             <tr
               key={item.label}
@@ -176,6 +99,7 @@ function SpecificationGroup({
                 hover:bg-[#F5F8F6]
               "
             >
+
               <th
                 scope="row"
                 className="
@@ -206,10 +130,14 @@ function SpecificationGroup({
               >
                 {item.value}
               </td>
+
             </tr>
           ))}
+
         </tbody>
+
       </table>
+
     </div>
   );
 }
@@ -231,11 +159,13 @@ export default function SpecsTable() {
         font-sans sm:py-14 lg:py-16
       "
     >
+
       <div className={CONTAINER}>
 
         {/* Section Heading */}
 
         <div className="flex items-center gap-3">
+
           <span
             aria-hidden="true"
             className="h-px w-7 shrink-0 bg-[#557D6C]"
@@ -250,6 +180,7 @@ export default function SpecsTable() {
           >
             Technical Specifications
           </p>
+
         </div>
 
         <h2
@@ -260,7 +191,7 @@ export default function SpecsTable() {
             sm:text-[36px] lg:text-[40px]
           "
         >
-          規格說明
+          {CONTENT.title}
         </h2>
 
         {/* ==========================================
@@ -269,12 +200,13 @@ export default function SpecsTable() {
 
         <div
           role="group"
-          aria-label="規格分類"
+          aria-label={CONTENT.categoryLabel}
           className="
             mt-6 grid grid-cols-2 gap-2
             sm:grid-cols-4 lg:hidden
           "
         >
+
           {CATEGORY_LABELS.map((label, index) => (
             <button
               key={label}
@@ -300,6 +232,7 @@ export default function SpecsTable() {
               {label}
             </button>
           ))}
+
         </div>
 
         {/* ==========================================
@@ -313,6 +246,7 @@ export default function SpecsTable() {
             lg:mt-8 lg:grid lg:grid-cols-2
           "
         >
+
           {COLUMNS.map((column, columnIndex) => (
             <div
               key={columnIndex}
@@ -330,6 +264,7 @@ export default function SpecsTable() {
                 }
               `}
             >
+
               {column.map((index, position) => (
                 <div
                   key={index}
@@ -347,16 +282,22 @@ export default function SpecsTable() {
                     }
                   `}
                 >
+
                   <SpecificationGroup
                     group={SPEC_GROUPS[index]}
                     index={index}
                   />
+
                 </div>
               ))}
+
             </div>
           ))}
+
         </div>
+
       </div>
+
     </section>
   );
 }

@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 
+import { IS_CHINA } from '@/config/site';
+
 interface ProductCarouselProps {
   images: string[];
   title: string;
@@ -10,6 +12,22 @@ interface ProductCarouselProps {
   sizes?: string;
   priority?: boolean;
 }
+
+const TEXT = IS_CHINA
+  ? {
+      carousel: '轮播',
+      productImage: '产品图片',
+      previous: '上一张图片',
+      next: '下一张图片',
+      goTo: (index: number) => `切换至第 ${index} 张图片`,
+    }
+  : {
+      carousel: '輪播',
+      productImage: '產品圖片',
+      previous: '上一張圖片',
+      next: '下一張圖片',
+      goTo: (index: number) => `切換至第 ${index} 張圖片`,
+    };
 
 export default function ProductCarousel({
   images,
@@ -19,6 +37,7 @@ export default function ProductCarousel({
   priority = false,
 }: ProductCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+
   const touchStart = useRef<number | null>(null);
 
   const prevSlide = () => {
@@ -55,8 +74,8 @@ export default function ProductCarousel({
     <div
       className="relative w-full"
       role="region"
-      aria-roledescription="carousel"
-      aria-label={`${title}產品圖片`}
+      aria-roledescription={TEXT.carousel}
+      aria-label={`${title}${TEXT.productImage}`}
       tabIndex={0}
       onKeyDown={(e) => {
         if (images.length <= 1) return;
@@ -72,7 +91,8 @@ export default function ProductCarousel({
         }
       }}
     >
-      {/* Product Images */}
+
+      {/* PRODUCT IMAGES */}
       <div
         className={`relative w-full overflow-hidden rounded-2xl border border-gray-100 bg-white ${className}`}
         style={{ touchAction: 'pan-y' }}
@@ -83,7 +103,8 @@ export default function ProductCarousel({
           if (touchStart.current === null) return;
 
           const distance =
-            touchStart.current - e.changedTouches[0].clientX;
+            touchStart.current -
+            e.changedTouches[0].clientX;
 
           if (images.length > 1) {
             if (distance > 45) nextSlide();
@@ -96,6 +117,7 @@ export default function ProductCarousel({
           touchStart.current = null;
         }}
       >
+
         {images.map((image, index) => (
           <div
             key={image}
@@ -106,9 +128,10 @@ export default function ProductCarousel({
                 : 'pointer-events-none opacity-0'
             }`}
           >
+
             <Image
               src={image}
-              alt={`${title} - 產品圖片 ${index + 1}`}
+              alt={`${title} - ${TEXT.productImage} ${index + 1}`}
               fill
               quality={90}
               sizes={sizes}
@@ -120,16 +143,18 @@ export default function ProductCarousel({
               }}
               draggable={false}
             />
+
           </div>
         ))}
 
         {images.length > 1 && (
           <>
-            {/* Previous Button */}
+
+            {/* PREVIOUS BUTTON */}
             <button
               type="button"
               onClick={prevSlide}
-              aria-label="上一張圖片"
+              aria-label={TEXT.previous}
               className="absolute left-0 top-1/2 z-10 flex h-11 w-8 -translate-y-1/2 items-center justify-center text-gray-400 transition-colors hover:text-green-900"
             >
               <svg
@@ -147,11 +172,11 @@ export default function ProductCarousel({
               </svg>
             </button>
 
-            {/* Next Button */}
+            {/* NEXT BUTTON */}
             <button
               type="button"
               onClick={nextSlide}
-              aria-label="下一張圖片"
+              aria-label={TEXT.next}
               className="absolute right-0 top-1/2 z-10 flex h-11 w-8 -translate-y-1/2 items-center justify-center text-gray-400 transition-colors hover:text-green-900"
             >
               <svg
@@ -169,26 +194,29 @@ export default function ProductCarousel({
               </svg>
             </button>
 
-            {/* Image Counter */}
+            {/* IMAGE COUNTER */}
             <div
               aria-live="polite"
               className="absolute right-3 top-3 text-[11px] font-medium tabular-nums text-gray-400"
             >
               {currentIndex + 1} / {images.length}
             </div>
+
           </>
         )}
+
       </div>
 
-      {/* Pagination Dots */}
+      {/* PAGINATION DOTS */}
       {images.length > 1 && (
         <div className="mt-3 flex items-center justify-center gap-1">
+
           {images.map((_, index) => (
             <button
               key={index}
               type="button"
               onClick={() => setCurrentIndex(index)}
-              aria-label={`切換至第 ${index + 1} 張圖片`}
+              aria-label={TEXT.goTo(index + 1)}
               aria-current={currentIndex === index}
               className="flex h-6 items-center justify-center px-1"
             >
@@ -201,8 +229,10 @@ export default function ProductCarousel({
               />
             </button>
           ))}
+
         </div>
       )}
+
     </div>
   );
 }

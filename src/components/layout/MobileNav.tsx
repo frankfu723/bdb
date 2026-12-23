@@ -1,191 +1,190 @@
-// /src/components/MobileNav.tsx
 'use client';
 
 import Link from 'next/link';
 import { FaChevronDown } from 'react-icons/fa';
+import type { PartnerRegion } from '@/types/locations';
 
-type Region = { region: string; items: { name: string; url: string }[] };
+import {
+  NAV_CONTENT,
+  CHIP_LINKS,
+  OXY_LINKS,
+  LOCATION_LINKS,
+  RESOURCE_LINKS,
+  type NavLink,
+} from '@/data/regional/header';
+
+type Props = {
+  partnerRegions: PartnerRegion[];
+  toggleRegion: (region: string) => void;
+  mobileRegionOpen: Record<string, boolean>;
+  closeMenu: () => void;
+};
 
 export default function MobileNav({
   partnerRegions,
   toggleRegion,
   mobileRegionOpen,
   closeMenu,
-}: {
-  partnerRegions: Region[];
-  toggleRegion: (region: string) => void;
-  mobileRegionOpen: Record<string, boolean>;
-  closeMenu: () => void;
-}) {
-  const isProductsOpen = !!mobileRegionOpen['產品介紹'];
-  const isLocationsOpen = !!mobileRegionOpen['服務據點'];
-  const isResourcesOpen = !!mobileRegionOpen['相關資訊'];
+}: Props) {
+  const isProductsOpen = !!mobileRegionOpen.products;
+  const isLocationsOpen = !!mobileRegionOpen.locations;
+  const isResourcesOpen = !!mobileRegionOpen.resources;
 
   const caretCls = (open: boolean) =>
-    `shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`;
+    `shrink-0 transition-transform duration-200 ${
+      open ? 'rotate-180' : ''
+    }`;
+
+  const renderLinks = (links: NavLink[]) =>
+    links.map((item) => (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={closeMenu}
+        className="block text-gray-700 hover:text-green-700"
+      >
+        {item.title}
+      </Link>
+    ));
 
   return (
-    <nav className="sm:hidden bg-white border-t font-serif font-semibold">
+    <nav
+      aria-label={NAV_CONTENT.ariaLabel}
+      className="sm:hidden bg-white border-t font-serif font-semibold"
+    >
       <ul className="flex flex-col items-start p-4 space-y-4 text-base text-green-900">
+
+        {/* 首頁 */}
         <li>
-          <Link href="/" onClick={closeMenu} className="hover:text-green-700">
-            首頁
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="hover:text-green-700"
+          >
+            {NAV_CONTENT.home}
           </Link>
         </li>
 
+        {/* 關於我們 */}
         <li>
-          <Link href="/about" onClick={closeMenu} className="hover:text-green-700">
-            關於寶的寶
+          <Link
+            href="/about"
+            onClick={closeMenu}
+            className="hover:text-green-700"
+          >
+            {NAV_CONTENT.about}
           </Link>
         </li>
 
         {/* 產品介紹 */}
         <li className="w-full">
+
           <button
-            onClick={() => toggleRegion('產品介紹')}
+            type="button"
+            onClick={() => toggleRegion('products')}
             className="w-full flex items-center justify-between hover:text-green-700"
             aria-expanded={isProductsOpen}
             aria-controls="mobile-products-panel"
           >
-            <span>產品介紹</span>
-            <FaChevronDown className={caretCls(isProductsOpen)} aria-hidden />
+            <span>{NAV_CONTENT.products}</span>
+
+            <FaChevronDown
+              className={caretCls(isProductsOpen)}
+              aria-hidden
+            />
           </button>
 
           {isProductsOpen && (
-            <div id="mobile-products-panel" className="pl-4 mt-2 space-y-2">
-              {/* 氧艙系列 */}
+            <div
+              id="mobile-products-panel"
+              className="pl-4 mt-2 space-y-2"
+            >
+
+              {/* RFID 晶片系列 */}
               <div className="tracking-wide text-green-800/80 select-none">
-                氧艙系列
+                {NAV_CONTENT.chipSeries}
               </div>
-              <Link
-                href="/products/oxy-series/pet"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                寵物高壓氧艙
-              </Link>
-              <Link
-                href="/products/oxy-series/human/soft"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                人用微壓氧艙
-              </Link>
-              <Link
-                href="/products/oxy-series/human/premium"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                豪華高壓氧艙
-              </Link>
+
+              {renderLinks(CHIP_LINKS)}
+
               <hr className="my-3 border-green-100" />
 
-              芯片系列
+              {/* 氧艙系列 */}
               <div className="tracking-wide text-green-800/80 select-none">
-                芯片系列
+                {NAV_CONTENT.oxySeries}
               </div>
-              <Link
-                href="/products/chip-series/pet"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                寵物芯片
-              </Link>
-              <Link
-                href="/products/chip-series/auto"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                汽車芯片
-              </Link>
-              <Link
-                href="/products/chip-series/semiconductor"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                半導體芯片
-              </Link>
+
+              {renderLinks(OXY_LINKS)}
+
             </div>
           )}
+
         </li>
 
         {/* 服務據點 */}
-        <li className="w-full">
-          <button
-            onClick={() => toggleRegion('服務據點')}
-            className="w-full flex items-center justify-between hover:text-green-700"
-            aria-expanded={isLocationsOpen}
-            aria-controls="mobile-locations-panel"
-          >
-            <span>服務據點</span>
-            <FaChevronDown className={caretCls(isLocationsOpen)} aria-hidden />
-          </button>
+        {NAV_CONTENT.showLocations && (
+          <li className="w-full">
 
-          {isLocationsOpen && (
-            <div id="mobile-locations-panel" className="pl-4 mt-2 space-y-2">
-              {/* 分類捷徑 */}
-              <Link
-                href="/locations/pet"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
+            <button
+              type="button"
+              onClick={() => toggleRegion('locations')}
+              className="w-full flex items-center justify-between hover:text-green-700"
+              aria-expanded={isLocationsOpen}
+              aria-controls="mobile-locations-panel"
+            >
+              <span>{NAV_CONTENT.locations}</span>
+
+              <FaChevronDown
+                className={caretCls(isLocationsOpen)}
+                aria-hidden
+              />
+            </button>
+
+            {isLocationsOpen && (
+              <div
+                id="mobile-locations-panel"
+                className="pl-4 mt-2 space-y-2"
               >
-                寵物照護場域
-              </Link>
-              <Link
-                href="/locations/human"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                運動恢復場域
-              </Link>
-              
-              {/* 區域夥伴（預留） */}
-              {partnerRegions.length > 0 && (
-                <div className="my-2">
-                  <hr className="border-green-100" />
-                </div>
-              )}
-            </div>
-          )}
-        </li>
+                {renderLinks(LOCATION_LINKS)}
+
+                {partnerRegions.length > 0 && (
+                  <div className="my-2">
+                    <hr className="border-green-100" />
+                  </div>
+                )}
+              </div>
+            )}
+
+          </li>
+        )}
 
         {/* 相關資訊 */}
         <li className="w-full">
+
           <button
-            onClick={() => toggleRegion('相關資訊')}
+            type="button"
+            onClick={() => toggleRegion('resources')}
             className="w-full flex items-center justify-between hover:text-green-700"
             aria-expanded={isResourcesOpen}
             aria-controls="mobile-resources-panel"
           >
-            <span>相關資訊</span>
-            <FaChevronDown className={caretCls(isResourcesOpen)} aria-hidden />
+            <span>{NAV_CONTENT.resources}</span>
+
+            <FaChevronDown
+              className={caretCls(isResourcesOpen)}
+              aria-hidden
+            />
           </button>
 
           {isResourcesOpen && (
-            <div id="mobile-resources-panel" className="pl-4 mt-2 space-y-2">
-              <Link
-                href="/resources/papers"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                醫學文獻
-              </Link>
-              <Link
-                href="/resources/news"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                新聞報導
-              </Link>
-              <Link
-                href="/resources/videos"
-                onClick={closeMenu}
-                className="block text-gray-700 hover:text-green-700"
-              >
-                影音科普
-              </Link>
+            <div
+              id="mobile-resources-panel"
+              className="pl-4 mt-2 space-y-2"
+            >
+              {renderLinks(RESOURCE_LINKS)}
             </div>
           )}
+
         </li>
 
         {/* 客戶服務 */}
@@ -195,22 +194,29 @@ export default function MobileNav({
             onClick={closeMenu}
             className="hover:text-green-700"
           >
-            客戶服務
+            {NAV_CONTENT.customerService}
           </Link>
         </li>
 
-        {/* 聯絡我們（LINE） */}
+        {/* 聯絡我們 */}
         <li>
-          <a
-            href="https://lin.ee/99Ad6LH"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={NAV_CONTENT.contactHref}
+            target={
+              NAV_CONTENT.contactExternal ? '_blank' : undefined
+            }
+            rel={
+              NAV_CONTENT.contactExternal
+                ? 'noopener noreferrer'
+                : undefined
+            }
             onClick={closeMenu}
             className="hover:text-green-700"
           >
-            聯絡我們
-          </a>
+            {NAV_CONTENT.contact}
+          </Link>
         </li>
+
       </ul>
     </nav>
   );
