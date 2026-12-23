@@ -53,6 +53,7 @@ export const metadata: Metadata = {
 
   icons: {
     icon: SITE_FAVICON,
+    shortcut: SITE_FAVICON,
     apple: SITE_APPLE_ICON,
   },
 

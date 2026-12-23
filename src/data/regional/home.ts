@@ -1,12 +1,28 @@
 import {
   RESOURCE_AVAILABILITY,
 } from '@/data/regional/resources';
+
 import { IS_CHINA, COMPANY_NAME } from '@/config/site';
 import { COMPANY_CONTENT } from '@/data/regional/company';
 import { PET_CHIP_IMAGES } from '@/data/regional/products/pet-chip';
 
 const t = (tw: string, cn: string): string =>
   IS_CHINA ? cn : tw;
+
+// ==================================================
+// HERO IMAGE
+// ==================================================
+
+export const HOME_HERO_IMAGE: {
+  src: string;
+  alt: string;
+} | null = IS_CHINA
+  ? {
+      src: '/images/cn/soartech-pet-hero.webp',
+
+      alt: '宠物健康管理与专业动物护理',
+    }
+  : null;
 
 // ==================================================
 // HOME CONTENT
@@ -16,30 +32,26 @@ export const HOME_CONTENT = {
   metadata: {
     title: t(
       'BDB International 寶的寶｜寵物晶片與氧艙設備',
-      `${COMPANY_NAME}｜宠物芯片与氧舱设备`,
+      `硕电 Soartech｜RFID识别技术与专业设备`,
     ),
 
     description: t(
       '寶的寶 BDB International 提供 RFID 寵物識別晶片、溫感晶片注射器、手持式讀卡機、寵物高壓氧艙及人用微壓氧艙，整合動物識別、專業照護與健康管理設備。',
-      `${COMPANY_NAME}提供 RFID 宠物识别芯片、温感芯片注射器、手持式读卡器、宠物高压氧舱及人用微压氧舱，整合动物识别、专业护理与健康管理设备。`,
+      `${COMPANY_NAME}成立于2005年，专注于 RFID 技术研发、产品制造及行业应用，提供半导体识别产品、动物识别芯片、读取设备及专业氧舱设备。`,
     ),
   },
 
-  // ==================================================
   // BRAND
-  // ==================================================
 
   brand: {
     short: COMPANY_CONTENT.brandShort,
 
     name: IS_CHINA
-      ? COMPANY_NAME
+      ? `${COMPANY_CONTENT.brandShort} ${COMPANY_CONTENT.brandSubtitle}`
       : COMPANY_CONTENT.brandSubtitle,
   },
 
-  // ==================================================
   // HERO
-  // ==================================================
 
   hero: {
     titlePrimary: t(
@@ -54,7 +66,7 @@ export const HOME_CONTENT = {
 
     description: t(
       '專注於 RFID 動物身分識別與氧艙設備，整合產品技術、應用需求與專業服務，為合作夥伴提供多元設備選擇。',
-      '专注于 RFID 动物身份识别与氧舱设备，整合产品技术、应用需求与专业服务，为合作伙伴提供多元化设备选择。',
+      '深耕 RFID 技术研发与产品制造，面向半导体、动物识别及专业设备领域，为客户提供可靠的产品与技术解决方案。',
     ),
 
     exploreButton: t(
@@ -69,19 +81,23 @@ export const HOME_CONTENT = {
 
     features: [
       {
-        en: 'IDENTIFICATION',
+        en: IS_CHINA
+          ? 'RFID TECHNOLOGY'
+          : 'IDENTIFICATION',
 
         zh: t(
           '動物身分識別',
-          '动物身份识别',
+          '射频识别技术',
         ),
       },
       {
-        en: 'VETERINARY SOLUTIONS',
+        en: IS_CHINA
+          ? 'ANIMAL IDENTIFICATION'
+          : 'VETERINARY SOLUTIONS',
 
         zh: t(
           '動物醫療與專業照護',
-          '动物医疗与专业护理',
+          '动物身份识别',
         ),
       },
       {
@@ -95,9 +111,7 @@ export const HOME_CONTENT = {
     ],
   },
 
-  // ==================================================
   // RFID SECTION
-  // ==================================================
 
   chipSection: {
     title: t(
@@ -107,7 +121,7 @@ export const HOME_CONTENT = {
 
     description: t(
       '整合 RFID 身分識別、溫度感測與手持式讀取設備，提供完整的動物識別產品系列。',
-      '整合 RFID 身份识别、温度传感与手持式读取设备，提供完整的动物识别产品系列。',
+      '整合 RFID 身份识别、温度传感及手持式读取设备，提供完整的动物识别产品系列。',
     ),
 
     viewAll: t(
@@ -121,9 +135,7 @@ export const HOME_CONTENT = {
     ),
   },
 
-  // ==================================================
   // OXYGEN SECTION
-  // ==================================================
 
   oxySection: {
     title: t(
@@ -142,24 +154,22 @@ export const HOME_CONTENT = {
     ),
   },
 
-  // ==================================================
   // ABOUT SECTION
-  // ==================================================
 
   aboutSection: {
     eyebrow: t(
       '03 / Why BDB',
-      '03 / Why Us',
+      '03 / Why Soartech',
     ),
 
     title: t(
       '專業產品，可靠合作',
-      '专业产品，可靠合作',
+      '技术积累，精密制造',
     ),
 
     description: t(
       '從產品選擇、場域應用到技術支援，協助合作夥伴導入合適的設備與解決方案。',
-      '从产品选型、场景应用到技术支持，协助合作伙伴引入合适的设备与解决方案。',
+      '自2005年成立以来，硕电持续深耕 RFID 技术领域，依托二十余年的行业经验及集团自动化制造能力，推动产品研发、精密封装及行业应用的发展。',
     ),
 
     learnMore: t(
@@ -168,7 +178,6 @@ export const HOME_CONTENT = {
     ),
   },
 
-  // 中國版影片內容確認後再開放
   showFeaturedVideos: RESOURCE_AVAILABILITY.videos,
 };
 
@@ -338,56 +347,74 @@ export const TECHNICAL_SUMMARY = [
 // COMPANY STRENGTHS
 // ==================================================
 
-export const HOME_STRENGTHS = [
-  {
-    number: '01',
+export const HOME_STRENGTHS = IS_CHINA
+  ? [
+      {
+        number: '01',
 
-    icon: 'products' as const,
+        icon: 'products' as const,
 
-    title: t(
-      '多元產品配置',
-      '多元产品配置',
-    ),
+        title: '技术研发与产品创新',
 
-    en: 'Product Solutions',
+        en: 'Technology & Innovation',
 
-    desc: t(
-      '整合 RFID 晶片、讀取設備及氧艙產品，依不同應用需求提供合適的設備選擇。',
-      '整合 RFID 芯片、读取设备及氧舱产品，根据不同应用需求提供合适的设备选择。',
-    ),
-  },
-  {
-    number: '02',
+        desc: '依托二十余年的 RFID 技术积累及行业经验，持续推进识别芯片、封装技术与产品应用的创新发展。',
+      },
+      {
+        number: '02',
 
-    icon: 'applications' as const,
+        icon: 'applications' as const,
 
-    title: t(
-      '實際場域應用',
-      '实际场景应用',
-    ),
+        title: '精密制造与质量管理',
 
-    en: 'Industry Applications',
+        en: 'Manufacturing & Quality',
 
-    desc: t(
-      '結合動物識別、動物照護與健康管理需求，持續推動產品在不同場域的應用。',
-      '结合动物识别、动物护理与健康管理需求，持续推动产品在不同场景的应用。',
-    ),
-  },
-  {
-    number: '03',
+        desc: '结合集团自动化装备研发资源、精密封装工艺及质量管理体系，持续提升产品一致性与可靠性。',
+      },
+      {
+        number: '03',
 
-    icon: 'support' as const,
+        icon: 'support' as const,
 
-    title: t(
-      '技術與售後支援',
-      '技术与售后支持',
-    ),
+        title: '多领域产业应用',
 
-    en: 'Technical Support',
+        en: 'Industry Solutions',
 
-    desc: t(
-      '提供產品資訊、操作指引及相關技術協助，支援客戶導入與後續使用。',
-      '提供产品信息、操作指南及相关技术支持，协助客户完成设备引入与后续使用。',
-    ),
-  },
-];
+        desc: '面向半导体晶圆管理、动物身份识别及汽车电子等领域提供产品与技术支持，并持续拓展专业设备的应用。',
+      },
+    ]
+  : [
+      {
+        number: '01',
+
+        icon: 'products' as const,
+
+        title: '多元產品配置',
+
+        en: 'Product Solutions',
+
+        desc: '整合 RFID 晶片、讀取設備及氧艙產品，依不同應用需求提供合適的設備選擇。',
+      },
+      {
+        number: '02',
+
+        icon: 'applications' as const,
+
+        title: '實際場域應用',
+
+        en: 'Industry Applications',
+
+        desc: '結合動物識別、動物照護與健康管理需求，持續推動產品在不同場域的應用。',
+      },
+      {
+        number: '03',
+
+        icon: 'support' as const,
+
+        title: '技術與售後支援',
+
+        en: 'Technical Support',
+
+        desc: '提供產品資訊、操作指引及相關技術協助，支援客戶導入與後續使用。',
+      },
+    ];

@@ -53,10 +53,12 @@ export const SITE_DESCRIPTION = IS_CHINA
 // BRAND ASSETS
 // ==================================================
 
-export const SITE_FAVICON =
-  process.env.NEXT_PUBLIC_SITE_FAVICON ||
-  '/favicon.ico';
+export const SITE_FAVICON = IS_CHINA
+  ? '/images/cn/soartech-favicon.png'
+  : process.env.NEXT_PUBLIC_SITE_FAVICON ||
+    '/favicon.ico';
 
-export const SITE_APPLE_ICON =
-  process.env.NEXT_PUBLIC_SITE_APPLE_ICON ||
-  '/apple-touch-icon.png';
+export const SITE_APPLE_ICON = IS_CHINA
+  ? '/images/cn/soartech-apple-touch-icon.png'
+  : process.env.NEXT_PUBLIC_SITE_APPLE_ICON ||
+    '/apple-touch-icon.png';

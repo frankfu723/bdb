@@ -85,11 +85,11 @@ const TW_COMPANY: CompanyContent = {
 const CN_COMPANY: CompanyContent = {
   brandShort: '硕电',
 
-  brandSubtitle: '',
+  brandSubtitle: 'Soartech',
 
   copyrightName: COMPANY_NAME,
 
-  logo: '/images/logo_removebg.png', // 暫用
+  logo: '/images/cn/soartech-logo.png',
 
   phone: '',
 

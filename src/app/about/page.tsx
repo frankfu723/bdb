@@ -308,7 +308,11 @@ export default function AboutPage() {
                   priority
                   quality={90}
                   sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="object-contain"
+                  className={
+                    ABOUT_IMAGES.heroCover
+                      ? 'object-cover object-center'
+                      : 'object-contain'
+                  }
                 />
 
               </div>
