@@ -18,6 +18,10 @@ import {
   COMPANY_CONTENT,
 } from '@/data/regional/company';
 
+// ==================================================
+// HEADER
+// ==================================================
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] =
     useState(false);
@@ -60,8 +64,9 @@ export default function Header() {
           }
         `}
       >
+
         {/* ==========================================
-            BRAND LOGO
+            BRAND IDENTITY
         ========================================== */}
 
         <Link
@@ -71,12 +76,15 @@ export default function Header() {
             IS_CHINA
               ? `
                 flex shrink-0 items-center gap-2
-                sm:flex-col sm:gap-0
-                xl:flex-row xl:gap-3
+                sm:flex-col sm:gap-1
+                xl:flex-row xl:gap-4
               `
               : 'flex shrink-0 items-center'
           }
         >
+
+          {/* OFFICIAL LOGO */}
+
           <Image
             src={HEADER_CONTENT.logo}
             alt={HEADER_CONTENT.logoAlt}
@@ -104,20 +112,38 @@ export default function Header() {
           {/* CHINA COMPANY LEGAL NAME */}
 
           {IS_CHINA && (
-            <span
-              className="
-                max-w-[10em]
-                text-xs font-semibold
-                leading-[1.5] tracking-normal
-                text-[#0C3028]
-                sm:max-w-none
-                sm:whitespace-nowrap
-                sm:text-[13px]
-                xl:text-[15px]
-              "
-            >
-              {COMPANY_CONTENT.name}
-            </span>
+            <>
+
+              {/* DESKTOP DIVIDER */}
+
+              <span
+                aria-hidden="true"
+                className="
+                  hidden h-8 w-px shrink-0
+                  bg-[#91B6A7]
+                  xl:block
+                "
+              />
+
+              {/* COMPANY NAME */}
+
+              <span
+                className="
+                  max-w-[10em]
+                  text-xs font-semibold
+                  leading-[1.5]
+                  tracking-normal
+                  text-[#0C3028]
+                  sm:max-w-none
+                  sm:whitespace-nowrap
+                  sm:text-[13px]
+                  xl:text-[15px]
+                "
+              >
+                {COMPANY_CONTENT.name}
+              </span>
+
+            </>
           )}
 
         </Link>

@@ -89,7 +89,7 @@ const CN_COMPANY: CompanyContent = {
 
   copyrightName: COMPANY_NAME,
 
-  logo: '/images/cn/soartech-logo.png',
+  logo: '/images/cn/soartech-logo-green.png',
 
   phone: '021-67626784',
 
