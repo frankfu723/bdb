@@ -3,8 +3,15 @@
 import Image from 'next/image';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { IS_CHINA } from '@/config/site';
-import { MSG, fetchJsonWithTimeout } from '@/lib/contact';
+import {
+  IS_CHINA,
+  CONTACT_FORM_ENABLED,
+} from '@/config/site';
+
+import {
+  MSG,
+  fetchJsonWithTimeout,
+} from '@/lib/contact';
 
 // ==================================================
 // REGIONAL CONTENT
@@ -13,8 +20,7 @@ import { MSG, fetchJsonWithTimeout } from '@/lib/contact';
 const t = (tw: string, cn: string): string =>
   IS_CHINA ? cn : tw;
 
-// 中國版 SMTP 尚未設定完成
-const FORM_ENABLED = !IS_CHINA;
+const FORM_ENABLED = CONTACT_FORM_ENABLED;
 
 const TEXT = {
   title: t('聯絡我們', '联系我们'),
@@ -71,6 +77,11 @@ const TEXT = {
   unavailableMessage: t(
     '線上諮詢功能暫未開放。',
     '在线咨询功能暂未开放。',
+  ),
+
+  serviceUnavailable: t(
+    '服務暫時無法使用，請稍後再試。',
+    '服务暂时无法使用，请稍后再试。',
   ),
 };
 
@@ -157,7 +168,6 @@ export default function ContactSection() {
   ) {
     e.preventDefault();
 
-    // 中國版暫停表單提交
     if (!FORM_ENABLED || sending) return;
 
     setSending(true);
@@ -188,6 +198,7 @@ export default function ContactSection() {
 
     try {
       // 蜜罐防機器人
+
       if (website) {
         el.reset();
         showNote(MSG.ok);
@@ -226,6 +237,12 @@ export default function ContactSection() {
       } else if (r?.error === 'NETWORK') {
         showNote(MSG.net);
 
+      } else if (
+        IS_CHINA &&
+        r?.code === 'CONTACT_UNAVAILABLE'
+      ) {
+        showNote(TEXT.serviceUnavailable);
+
       } else {
         showNote(MSG.fail);
       }
@@ -252,7 +269,10 @@ export default function ContactSection() {
       "
     >
 
-      {/* 滿版背景圖片 */}
+      {/* ==========================================
+          BACKGROUND
+      ========================================== */}
+
       <Image
         src="/images/customer-service/city.png"
         alt={TEXT.backgroundAlt}
@@ -264,7 +284,10 @@ export default function ContactSection() {
 
       <div className="absolute inset-0 bg-black/20" />
 
-      {/* 標題 */}
+      {/* ==========================================
+          SECTION HEADING
+      ========================================== */}
+
       <div className="relative mx-auto max-w-6xl px-6 text-center">
 
         <h2
@@ -291,7 +314,10 @@ export default function ContactSection() {
 
       </div>
 
-      {/* 聯絡表單 */}
+      {/* ==========================================
+          CONTACT FORM
+      ========================================== */}
+
       <div className="relative mx-auto mt-10 max-w-4xl px-6">
 
         <form
@@ -300,13 +326,13 @@ export default function ContactSection() {
           className="space-y-5"
         >
 
-          {/* 中國版尚未開放時，停用整個表單 */}
           <fieldset
             disabled={!FORM_ENABLED}
             className="min-w-0 space-y-5 border-0 p-0"
           >
 
-            {/* 蜜罐欄位 */}
+            {/* HONEYPOT */}
+
             <input
               type="text"
               name="website"
@@ -317,8 +343,10 @@ export default function ContactSection() {
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 
-              {/* 姓名 */}
+              {/* NAME */}
+
               <div>
+
                 <label
                   htmlFor={`${formId}-name`}
                   className="block text-[15px] font-medium text-white"
@@ -336,10 +364,13 @@ export default function ContactSection() {
                   placeholder={TEXT.namePlaceholder}
                   className={INPUT_CLASS}
                 />
+
               </div>
 
-              {/* 電話 */}
+              {/* PHONE */}
+
               <div>
+
                 <label
                   htmlFor={`${formId}-phone`}
                   className="block text-[15px] font-medium text-white"
@@ -360,12 +391,15 @@ export default function ContactSection() {
                   title={TEXT.phoneValidation}
                   className={INPUT_CLASS}
                 />
+
               </div>
 
             </div>
 
-            {/* 電子信箱 */}
+            {/* EMAIL */}
+
             <div>
+
               <label
                 htmlFor={`${formId}-email`}
                 className="block text-[15px] font-medium text-white"
@@ -384,10 +418,13 @@ export default function ContactSection() {
                 placeholder={TEXT.emailPlaceholder}
                 className={INPUT_CLASS}
               />
+
             </div>
 
-            {/* 內容 */}
+            {/* MESSAGE */}
+
             <div>
+
               <label
                 htmlFor={`${formId}-message`}
                 className="block text-[15px] font-medium text-white"
@@ -405,9 +442,13 @@ export default function ContactSection() {
                 placeholder={TEXT.messagePlaceholder}
                 className={INPUT_CLASS}
               />
+
             </div>
 
-            {/* 送出按鈕 */}
+            {/* ==========================================
+                SUBMIT BUTTON
+            ========================================== */}
+
             <div className="pt-2 text-center">
 
               <button
@@ -435,7 +476,6 @@ export default function ContactSection() {
                     : TEXT.submit}
               </button>
 
-              {/* 中國版服務提示 */}
               {!FORM_ENABLED && (
                 <p className="mt-3 text-sm text-white/90">
                   {TEXT.unavailableMessage}

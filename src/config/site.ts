@@ -33,6 +33,14 @@ export const SITE_URL = configuredUrl
   : undefined;
 
 // ==================================================
+// CONTACT FORM
+// ==================================================
+
+export const CONTACT_FORM_ENABLED = IS_CHINA
+  ? process.env.NEXT_PUBLIC_CN_CONTACT_ENABLED === 'true'
+  : true;
+
+// ==================================================
 // SEO
 // ==================================================
 
