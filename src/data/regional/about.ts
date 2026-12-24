@@ -10,11 +10,11 @@ const t = (tw: string, cn: string): string =>
 
 export const ABOUT_IMAGES = IS_CHINA
   ? {
-      hero: '/images/cn/about/factory.jpg',
+      hero: '/images/cn/about/factory-exterior.webp',
 
-      partnership: '/images/cn/about/factory-line.jpg',
+      partnership: '/images/cn/about/precision-manufacturing.webp',
 
-      technology: '/images/cn/about/precision-equipment.jpg',
+      technology: '/images/cn/about/precision-technology.png',
 
       vision: '/images/cn/about/factory-overview.jpg',
 
