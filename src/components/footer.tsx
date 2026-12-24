@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 import {
   PhoneIcon,
@@ -43,12 +44,12 @@ const TEXT = {
 
   brandDescription1: t(
     '整合識別科技與氧艙設備，',
-    '整合动物识别技术与氧舱设备，',
+    '专注于 RFID 技术研发、精密制造与行业应用，',
   ),
 
   brandDescription2: t(
     '提供專業產品與服務。',
-    '提供专业产品与服务。',
+    '提供专业的产品及技术解决方案。',
   ),
 
   products: t('產品系列', '产品系列'),
@@ -162,6 +163,148 @@ function ColumnTitle({
     <h3 className="mb-6 text-[16px] font-semibold tracking-wide text-white">
       {children}
     </h3>
+  );
+}
+
+// ==================================================
+// BRAND IDENTITY
+// ==================================================
+
+function FooterBrand() {
+  const {
+    name,
+    logo,
+    brandShort,
+    brandSubtitle,
+  } = COMPANY_CONTENT;
+
+  return (
+    <div className="min-w-0">
+
+      {/* ==========================================
+          CHINA BRAND
+      ========================================== */}
+
+      {IS_CHINA ? (
+        <>
+          {/* OFFICIAL SOARTECH LOGO */}
+
+          <Link
+            href="/"
+            aria-label={`${name} ${NAV_CONTENT.home}`}
+            className="inline-block"
+          >
+            <Image
+              src={logo}
+              alt={`${name} Logo`}
+              width={1050}
+              height={425}
+              sizes="180px"
+              className="
+                block h-auto w-[160px]
+                object-contain object-left
+                brightness-0 invert
+                sm:w-[180px]
+              "
+            />
+          </Link>
+
+          {/* COMPANY LEGAL NAME */}
+
+          <h3
+            className="
+              mt-4 text-base font-semibold
+              leading-relaxed tracking-normal
+              text-white
+            "
+          >
+            {name}
+          </h3>
+
+          {/* COMPANY DESCRIPTION */}
+
+          <p
+            className="
+              mt-4 max-w-[320px]
+              text-[14px] leading-[1.95]
+              text-[#C5D8D0]
+            "
+          >
+            {TEXT.brandDescription1}
+            {TEXT.brandDescription2}
+          </p>
+        </>
+      ) : (
+
+        /* ==========================================
+           TAIWAN BRAND — ORIGINAL DESIGN
+        ========================================== */
+
+        <>
+          <Link
+            href="/"
+            aria-label={`${brandSubtitle || brandShort} ${NAV_CONTENT.home}`}
+            className="inline-block"
+          >
+            <div
+              className="
+                text-[48px] font-bold leading-none
+                tracking-[-0.06em] text-white
+                sm:text-[54px]
+              "
+            >
+              {brandShort}
+              <span className="text-[#91B6A7]">.</span>
+            </div>
+
+            {brandSubtitle && (
+              <div
+                className="
+                  mt-3 text-[11px] font-medium
+                  uppercase tracking-[0.24em]
+                  text-[#91B6A7]
+                "
+              >
+                {brandSubtitle}
+              </div>
+            )}
+          </Link>
+
+          <h3 className="mt-7 text-base font-semibold tracking-wide">
+            {name}
+          </h3>
+
+          <p
+            className="
+              mt-3 max-w-[280px]
+              text-[14px] leading-[1.9]
+              text-[#C5D8D0]
+            "
+          >
+            {TEXT.brandDescription1}
+
+            <br className="hidden lg:block" />
+
+            {TEXT.brandDescription2}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+
+            <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
+              RFID Technology
+            </span>
+
+            <span className="h-1 w-1 rounded-full bg-[#91B6A7]" />
+
+            <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
+              Oxygen Systems
+            </span>
+
+          </div>
+        </>
+      )}
+
+    </div>
   );
 }
 
@@ -295,6 +438,7 @@ function ContactInfo() {
       <ul className="space-y-5 text-[14px] leading-relaxed text-[#C5D8D0]">
 
         {/* 電話 */}
+
         {phone && (
           <ContactItem
             Icon={PhoneIcon}
@@ -308,6 +452,7 @@ function ContactInfo() {
         )}
 
         {/* 電子信箱 */}
+
         {email && (
           <ContactItem
             Icon={EnvelopeIcon}
@@ -321,6 +466,7 @@ function ContactInfo() {
         )}
 
         {/* 公司地址 */}
+
         {addressLines.length > 0 && (
           <ContactItem
             Icon={MapPinIcon}
@@ -340,6 +486,7 @@ function ContactInfo() {
         )}
 
         {/* 服務時間 */}
+
         {businessHours && (
           <ContactItem
             Icon={ClockIcon}
@@ -415,8 +562,6 @@ export default function Footer() {
 
   const {
     name,
-    brandShort,
-    brandSubtitle,
     copyrightName,
     contactHref,
     contactExternal,
@@ -526,67 +671,11 @@ export default function Footer() {
         >
 
           {/* 第一欄：品牌識別 */}
-          <div className="min-w-0">
 
-            <Link
-              href="/"
-              aria-label={`${brandSubtitle || brandShort} ${NAV_CONTENT.home}`}
-              className="inline-block"
-            >
-              <div
-                className="
-                  text-[48px] font-bold leading-none
-                  tracking-[-0.06em] text-white
-                  sm:text-[54px]
-                "
-              >
-                {brandShort}
-                <span className="text-[#91B6A7]">.</span>
-              </div>
-
-              {brandSubtitle && (
-                <div className="mt-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#91B6A7]">
-                  {brandSubtitle}
-                </div>
-              )}
-
-            </Link>
-
-            <h3 className="mt-7 text-base font-semibold tracking-wide">
-              {name}
-            </h3>
-
-            <p
-              className="
-                mt-3 max-w-[280px]
-                text-[14px] leading-[1.9]
-                text-[#C5D8D0]
-              "
-            >
-              {TEXT.brandDescription1}
-
-              <br className="hidden lg:block" />
-
-              {TEXT.brandDescription2}
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-
-              <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
-                RFID Technology
-              </span>
-
-              <span className="h-1 w-1 rounded-full bg-[#91B6A7]" />
-
-              <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
-                Oxygen Systems
-              </span>
-
-            </div>
-
-          </div>
+          <FooterBrand />
 
           {/* 第二欄：產品系列 */}
+
           <nav
             aria-label={TEXT.products}
             className="hidden md:block"
@@ -599,6 +688,7 @@ export default function Footer() {
           </nav>
 
           {/* 第三欄：公司導覽 */}
+
           <nav
             aria-label={TEXT.navigation}
             className="hidden md:block"
@@ -611,6 +701,7 @@ export default function Footer() {
           </nav>
 
           {/* 第四欄：聯絡資訊 */}
+
           {hasContactInfo && (
             <div className="hidden md:block">
 
@@ -624,6 +715,7 @@ export default function Footer() {
           )}
 
           {/* 手機版 Accordion */}
+
           <div className="border-t border-white/15 md:hidden">
 
             <MobileAccordion title={TEXT.products}>
@@ -670,6 +762,7 @@ export default function Footer() {
             </p>
 
             {/* 中國 ICP 備案資訊 */}
+
             {IS_CHINA && icpNumber && (
               <a
                 href="https://beian.miit.gov.cn/"

@@ -50,19 +50,32 @@ export default function Header() {
       <TopBar />
 
       <div
-        className="
+        className={`
           mx-auto flex h-[100px]
-          max-w-[1200px]
           items-center justify-between
-          px-4 sm:px-10
-        "
+          ${
+            IS_CHINA
+              ? 'max-w-[1320px] px-4 sm:px-5 xl:px-10'
+              : 'max-w-[1200px] px-4 sm:px-10'
+          }
+        `}
       >
-        {/* Brand Logo */}
+        {/* ==========================================
+            BRAND LOGO
+        ========================================== */}
 
         <Link
           href="/"
           aria-label={HEADER_CONTENT.homeLabel}
-          className="flex shrink-0 items-center"
+          className={
+            IS_CHINA
+              ? `
+                flex shrink-0 items-center gap-2
+                sm:flex-col sm:gap-0
+                xl:flex-row xl:gap-3
+              `
+              : 'flex shrink-0 items-center'
+          }
         >
           <Image
             src={HEADER_CONTENT.logo}
@@ -73,11 +86,12 @@ export default function Header() {
             className={
               IS_CHINA
                 ? `
-                  h-auto w-[145px]
+                  h-auto w-[110px]
                   max-h-[75px]
                   object-contain object-left
-                  sm:w-[180px]
-                  lg:w-[205px]
+                  sm:w-[130px]
+                  lg:w-[155px]
+                  xl:w-[185px]
                 `
                 : `
                   h-[176px] w-[220px]
@@ -87,27 +101,38 @@ export default function Header() {
             }
           />
 
+          {/* CHINA COMPANY LEGAL NAME */}
+
           {IS_CHINA && (
             <span
               className="
-                ml-2 whitespace-nowrap
-                text-lg font-semibold
-                tracking-wide text-[#0C3028]
-                sm:ml-3 sm:text-xl
+                max-w-[10em]
+                text-xs font-semibold
+                leading-[1.5] tracking-normal
+                text-[#0C3028]
+                sm:max-w-none
+                sm:whitespace-nowrap
+                sm:text-[13px]
+                xl:text-[15px]
               "
             >
-              {COMPANY_CONTENT.brandShort}
+              {COMPANY_CONTENT.name}
             </span>
           )}
+
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* ==========================================
+            DESKTOP NAVIGATION
+        ========================================== */}
 
         <DesktopNav
           partnerRegions={HEADER_CONTENT.partnerRegions}
         />
 
-        {/* Mobile Menu Button */}
+        {/* ==========================================
+            MOBILE MENU BUTTON
+        ========================================== */}
 
         <button
           type="button"
@@ -141,9 +166,12 @@ export default function Header() {
             />
           </svg>
         </button>
+
       </div>
 
-      {/* Mobile Navigation */}
+      {/* ==========================================
+          MOBILE NAVIGATION
+      ========================================== */}
 
       {mobileMenuOpen && (
         <MobileNav
@@ -153,6 +181,7 @@ export default function Header() {
           closeMenu={() => setMobileMenuOpen(false)}
         />
       )}
+
     </header>
   );
 }

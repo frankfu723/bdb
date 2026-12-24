@@ -18,9 +18,8 @@ export const HOME_HERO_IMAGE: {
   alt: string;
 } | null = IS_CHINA
   ? {
-      src: '/images/cn/soartech-pet-hero.webp',
-
-      alt: '宠物健康管理与专业动物护理',
+      src: '/images/cn/soartech-hero-banner.png',
+      alt: 'RFID 动物身份识别与现代宠物健康管理',
     }
   : null;
 
@@ -32,7 +31,7 @@ export const HOME_CONTENT = {
   metadata: {
     title: t(
       'BDB International 寶的寶｜寵物晶片與氧艙設備',
-      `硕电 Soartech｜RFID识别技术与专业设备`,
+      COMPANY_NAME,
     ),
 
     description: t(
@@ -41,17 +40,21 @@ export const HOME_CONTENT = {
     ),
   },
 
+  // ==================================================
   // BRAND
+  // ==================================================
 
   brand: {
     short: COMPANY_CONTENT.brandShort,
 
     name: IS_CHINA
-      ? `${COMPANY_CONTENT.brandShort} ${COMPANY_CONTENT.brandSubtitle}`
+      ? COMPANY_NAME
       : COMPANY_CONTENT.brandSubtitle,
   },
 
+  // ==================================================
   // HERO
+  // ==================================================
 
   hero: {
     titlePrimary: t(
@@ -111,7 +114,9 @@ export const HOME_CONTENT = {
     ],
   },
 
+  // ==================================================
   // RFID SECTION
+  // ==================================================
 
   chipSection: {
     title: t(
@@ -135,7 +140,9 @@ export const HOME_CONTENT = {
     ),
   },
 
+  // ==================================================
   // OXYGEN SECTION
+  // ==================================================
 
   oxySection: {
     title: t(
@@ -154,7 +161,9 @@ export const HOME_CONTENT = {
     ),
   },
 
+  // ==================================================
   // ABOUT SECTION
+  // ==================================================
 
   aboutSection: {
     eyebrow: t(
