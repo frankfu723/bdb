@@ -91,11 +91,14 @@ const CN_COMPANY: CompanyContent = {
 
   logo: '/images/cn/soartech-logo.png',
 
-  phone: '',
+  phone: '021-67626784',
 
-  email: '',
+  email: 'lisa@soartechco.com',
 
-  addressLines: [],
+  addressLines: [
+    '上海市青浦区练塘工业园区',
+    '蒸夏路361号',
+  ],
 
   mapHref: '',
 
@@ -121,6 +124,10 @@ export const COMPANY_CONTENT = {
 
   name: COMPANY_NAME,
 };
+
+// ==================================================
+// PHONE LINK
+// ==================================================
 
 export const COMPANY_PHONE_HREF =
   COMPANY_CONTENT.phone
