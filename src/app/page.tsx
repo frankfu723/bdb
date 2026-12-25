@@ -3,6 +3,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import { IS_CHINA } from '@/config/site';
+
 import FeaturedVideos from '@/components/FeaturedVideos';
 import ContactSection from '@/components/ContactSection';
 import ProductCarousel from '@/components/ProductCarousel';
@@ -22,6 +24,7 @@ import {
   Squares2X2Icon,
   BuildingOffice2Icon,
   WrenchScrewdriverIcon,
+  TagIcon,
 } from '@heroicons/react/24/outline';
 
 // ==================================================
@@ -586,10 +589,10 @@ function ChinaHeroBanner() {
 
               <p
                 className="
-                  text-[12px] font-medium
-                  tracking-[0.15em]
-                  text-[#C5D8D0]
-                  sm:text-[13px]
+                  text-[16px] font-semibold
+                  leading-relaxed tracking-[0.04em]
+                  text-[#E2EDE7]
+                  sm:text-[18px] lg:text-[20px]
                 "
               >
                 {HOME_CONTENT.brand.name}
@@ -602,20 +605,17 @@ function ChinaHeroBanner() {
             <h1
               id="china-hero-title"
               className="
-                mt-7 break-keep
-                text-[36px] font-semibold
-                leading-[1.3] tracking-[-0.04em]
-                text-white
-                sm:text-[48px]
-                lg:text-[clamp(42px,4.2vw,62px)]
+                mt-7 font-semibold
+                leading-[1.25] tracking-[-0.035em]
+                text-white sm:break-keep
               "
             >
 
-              <span className="block">
+              <span className="block text-[clamp(27px,6.5vw,40px)] sm:text-[46px] lg:text-[clamp(40px,4vw,60px)]">
                 {HOME_CONTENT.hero.titlePrimary}
               </span>
 
-              <span className="mt-1 block text-[#C5D8D0]">
+              <span className="mt-3 block text-[24px] text-[#C5D8D0] sm:text-[34px] lg:text-[clamp(28px,2.8vw,42px)]">
                 {HOME_CONTENT.hero.titleSecondary}
               </span>
 
@@ -906,7 +906,13 @@ export default function HomePage() {
 
           {/* RFID PRODUCT CARDS */}
 
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-8 md:grid-cols-3 md:gap-6 lg:mt-12 lg:gap-8">
+          <div
+            className={`mt-10 grid grid-cols-1 items-stretch gap-8 md:gap-6 lg:mt-12 lg:gap-8 ${
+              IS_CHINA
+                ? 'md:grid-cols-2 xl:grid-cols-4'
+                : 'md:grid-cols-3'
+            }`}
+          >
 
             {CHIP_PRODUCTS.map((product) => (
 
@@ -926,17 +932,41 @@ export default function HomePage() {
 
                 <div className="min-w-0 bg-white">
 
-                  <ProductCarousel
-                    images={product.images}
-                    title={product.title}
-                  />
+                  {product.images.length > 0 ? (
+                    <ProductCarousel
+                      images={product.images}
+                      title={product.title}
+                      sizes={
+                        IS_CHINA
+                          ? '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw'
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <div className="flex aspect-[5/4] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-gray-100 bg-[#F5F8F6] text-[#557D6C]">
+                      <TagIcon
+                        aria-hidden="true"
+                        className="h-12 w-12"
+                      />
+                      <span className="text-sm">
+                        产品图片待更新
+                      </span>
+                    </div>
+                  )}
+
+                  {IS_CHINA && product.images.length <= 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="mt-3 h-6"
+                    />
+                  )}
 
                 </div>
 
                 {/* PRODUCT INFORMATION */}
 
                 <Link
-                  href="/products/chip-series/pet"
+                  href={product.href}
                   className="
                     group flex flex-1 flex-col
                     border-t border-[#E8EDE9]

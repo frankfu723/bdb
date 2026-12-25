@@ -5,6 +5,7 @@ import {
 import { IS_CHINA, COMPANY_NAME } from '@/config/site';
 import { COMPANY_CONTENT } from '@/data/regional/company';
 import { PET_CHIP_IMAGES } from '@/data/regional/products/pet-chip';
+import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
 
 const t = (tw: string, cn: string): string =>
   IS_CHINA ? cn : tw;
@@ -36,7 +37,7 @@ export const HOME_CONTENT = {
 
     description: t(
       '寶的寶 BDB International 提供 RFID 寵物識別晶片、溫感晶片注射器、手持式讀卡機、寵物高壓氧艙及人用微壓氧艙，整合動物識別、專業照護與健康管理設備。',
-      `${COMPANY_NAME}成立于2005年，专注于 RFID 技术研发、产品制造及行业应用，提供半导体识别产品、动物识别芯片、读取设备及专业氧舱设备。`,
+      `${COMPANY_NAME}成立于2005年，专注于 RFID 技术研发、产品制造及行业应用，提供半导体识别产品、动物识别芯片、畜牧业电子耳标、读取设备及专业氧舱设备。`,
     ),
   },
 
@@ -59,7 +60,7 @@ export const HOME_CONTENT = {
   hero: {
     titlePrimary: t(
       '精準識別科技',
-      '精准识别科技',
+      '精准RFID识别科技',
     ),
 
     titleSecondary: t(
@@ -69,7 +70,7 @@ export const HOME_CONTENT = {
 
     description: t(
       '專注於 RFID 動物身分識別與氧艙設備，整合產品技術、應用需求與專業服務，為合作夥伴提供多元設備選擇。',
-      '深耕 RFID 技术研发与产品制造，面向半导体、动物识别及专业设备领域，为客户提供可靠的产品与技术解决方案。',
+      '深耕 RFID 技术研发与产品制造，面向半导体、动物识别、畜牧业电子耳标及专业设备领域，为客户提供可靠的产品与技术解决方案。',
     ),
 
     exploreButton: t(
@@ -100,7 +101,7 @@ export const HOME_CONTENT = {
 
         zh: t(
           '動物醫療與專業照護',
-          '动物身份识别',
+          '宠物与畜牧业识别',
         ),
       },
       {
@@ -121,17 +122,17 @@ export const HOME_CONTENT = {
   chipSection: {
     title: t(
       '寵物晶片與讀取設備',
-      '宠物芯片与读取设备',
+      '动物识别产品与读取设备',
     ),
 
     description: t(
       '整合 RFID 身分識別、溫度感測與手持式讀取設備，提供完整的動物識別產品系列。',
-      '整合 RFID 身份识别、温度传感及手持式读取设备，提供完整的动物识别产品系列。',
+      '涵盖宠物识别芯片、畜牧业电子耳标及手持式读取设备，提供多元化的 RFID 动物识别产品选择。',
     ),
 
     viewAll: t(
       '查看完整產品系列',
-      '查看完整产品系列',
+      '查看宠物芯片系列',
     ),
 
     learnMore: t(
@@ -207,6 +208,8 @@ export const CHIP_PRODUCTS = [
 
     images: PET_CHIP_IMAGES.standard,
 
+    href: '/products/chip-series/pet',
+
     desc: t(
       '透過 RFID 技術建立動物專屬識別資訊，適用於寵物登記與個體管理。',
       '通过 RFID 技术建立动物专属识别信息，适用于宠物登记与个体管理。',
@@ -228,6 +231,8 @@ export const CHIP_PRODUCTS = [
     en: 'Temperature Sensing Microchip',
 
     images: PET_CHIP_IMAGES.temperature,
+
+    href: '/products/chip-series/pet',
 
     desc: t(
       '整合身分識別與溫度感測功能，搭配相容讀卡設備取得晶片溫度資訊。',
@@ -251,6 +256,8 @@ export const CHIP_PRODUCTS = [
 
     images: PET_CHIP_IMAGES.reader,
 
+    href: '/products/chip-series/pet',
+
     desc: t(
       '提供識別碼與溫度讀取、單獨溫度讀取兩種功能規格，支援 USB 充電及資料傳輸。',
       '提供识别码与温度读取、单独温度读取两种功能规格，支持 USB 充电及数据传输。',
@@ -261,6 +268,14 @@ export const CHIP_PRODUCTS = [
       '识别与数据读取',
     ),
   },
+  ...(LIVESTOCK_EAR_TAG
+    ? [
+        {
+          number: '04',
+          ...LIVESTOCK_EAR_TAG,
+        },
+      ]
+    : []),
 ];
 
 // ==================================================

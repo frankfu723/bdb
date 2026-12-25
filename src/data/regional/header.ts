@@ -1,4 +1,5 @@
 import { IS_CHINA } from '@/config/site';
+import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
 import { partnerRegions } from '@/data/partnerRegions';
 
 import {
@@ -98,6 +99,15 @@ export const CHIP_LINKS: NavLink[] = [
 
     href: '/products/chip-series/pet',
   },
+  ...(LIVESTOCK_EAR_TAG
+    ? [
+        {
+          title: LIVESTOCK_EAR_TAG.title,
+          description: 'RFID 电子耳标与牲畜身份识别',
+          href: LIVESTOCK_EAR_TAG.href,
+        },
+      ]
+    : []),
   {
     title: t(
       '汽車晶片',
