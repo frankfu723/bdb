@@ -6,6 +6,8 @@ import { IS_CHINA, COMPANY_NAME } from '@/config/site';
 import { COMPANY_CONTENT } from '@/data/regional/company';
 import { PET_CHIP_IMAGES } from '@/data/regional/products/pet-chip';
 import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
+import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
+import { PET_OXY_PRODUCT_IMAGES } from '@/data/regional/products/pet-oxy';
 
 const t = (tw: string, cn: string): string =>
   IS_CHINA ? cn : tw;
@@ -293,7 +295,7 @@ export const OXY_PRODUCTS = [
 
     en: 'Pet Hyperbaric Oxygen Chamber',
 
-    image: '/images/products/pet/main.jpg',
+    image: PET_OXY_PRODUCT_IMAGES.cover,
 
     desc: t(
       '為動物醫療與專業照護場域提供高壓氧艙設備，結合設備控制與使用管理需求。',
@@ -305,10 +307,27 @@ export const OXY_PRODUCTS = [
       '动物医疗与专业护理',
     ),
 
-    href: '/products/oxy-series/pet',
+    href: PET_HOME_OXY
+      ? '/products/oxy-series/pet#professional-oxygen'
+      : '/products/oxy-series/pet',
   },
+
+  ...(PET_HOME_OXY
+    ? [
+        {
+          number: '02',
+          title: PET_HOME_OXY.name,
+          en: PET_HOME_OXY.en,
+          image: PET_HOME_OXY.images[0].src,
+          desc: PET_HOME_OXY.description,
+          category: '家庭宠物照护',
+          href: PET_HOME_OXY.href,
+        },
+      ]
+    : []),
+
   {
-    number: '02',
+    number: PET_HOME_OXY ? '03' : '02',
 
     title: t(
       '人用微壓氧艙',

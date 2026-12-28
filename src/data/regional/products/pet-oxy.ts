@@ -547,3 +547,20 @@ export const PET_OXY_SPEC_CATEGORIES = [
   t('整合功能', '集成功能'),
   t('安全操作', '安全操作'),
 ];
+
+const PET_OXY_IMAGE_ROOT = '/images/products/pet/oxygen';
+
+export const PET_OXY_PRODUCT_IMAGES = {
+  cover: `${PET_OXY_IMAGE_ROOT}/hero.png`,
+
+  gallery: [
+    `${PET_OXY_IMAGE_ROOT}/hero.png`,
+    `${PET_OXY_IMAGE_ROOT}/front.png`,
+    `${PET_OXY_IMAGE_ROOT}/side.png`,
+  ],
+
+  control: t(
+    `${PET_OXY_IMAGE_ROOT}/control.png`,
+    `${PET_OXY_IMAGE_ROOT}/control-cn.png`,
+  ),
+};

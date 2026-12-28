@@ -4,6 +4,7 @@ import SpecsTable from '@/components/pet/SpecsTable';
 import ContactSection from '@/components/ContactSection';
 
 import HomeOxygenProduct from './HomeOxygenProduct';
+import ProductGallery from '@/components/pet/ProductGallery';
 
 import {
   PET_OXY_CONTENT,
@@ -120,6 +121,8 @@ export default function Page() {
           id="professional-oxygen"
           className="mt-16 mb-16 scroll-mt-36"
         >
+          <ProductGallery />
+          
           <MainContent />
         </section>
 
