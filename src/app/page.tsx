@@ -909,7 +909,7 @@ export default function HomePage() {
           <div
             className={`mt-10 grid grid-cols-1 items-stretch gap-8 md:gap-6 lg:mt-12 lg:gap-8 ${
               IS_CHINA
-                ? 'md:grid-cols-2 xl:grid-cols-4'
+                ? 'md:grid-cols-2'
                 : 'md:grid-cols-3'
             }`}
           >
@@ -936,14 +936,28 @@ export default function HomePage() {
                     <ProductCarousel
                       images={product.images}
                       title={product.title}
+                      className={
+                        IS_CHINA
+                          ? 'aspect-square lg:aspect-[4/3]'
+                          : 'aspect-square'
+                      }
                       sizes={
                         IS_CHINA
-                          ? '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw'
-                          : undefined
+                          ? '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 580px'
+                          : '(max-width: 767px) 100vw, (max-width: 1279px) 33vw, 380px'
                       }
                     />
                   ) : (
-                    <div className="flex aspect-[5/4] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-gray-100 bg-[#F5F8F6] text-[#557D6C]">
+                    <div className={`
+                      flex w-full flex-col items-center justify-center
+                      gap-3 rounded-2xl border border-gray-100
+                      bg-[#F5F8F6] text-[#557D6C]
+                      ${
+                        IS_CHINA
+                          ? 'aspect-square lg:aspect-[4/3]'
+                          : 'aspect-square'
+                      }
+                    `}>
                       <TagIcon
                         aria-hidden="true"
                         className="h-12 w-12"
@@ -975,7 +989,7 @@ export default function HomePage() {
                   "
                 >
 
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
 
                     <div className="flex min-w-0 items-center gap-2.5">
 
@@ -990,9 +1004,6 @@ export default function HomePage() {
 
                     </div>
 
-                    <span className="shrink-0 text-xs font-medium tabular-nums text-[#87978E]">
-                      / {product.number}
-                    </span>
 
                   </div>
 
@@ -1090,7 +1101,9 @@ export default function HomePage() {
             description={HOME_CONTENT.oxySection.description}
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6 lg:mt-12 lg:gap-8">
+          <div className={`mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6 lg:mt-12 lg:gap-8 ${
+              IS_CHINA ? 'lg:grid-cols-3' : ''
+            }`}>
 
             {OXY_PRODUCTS.map((product) => (
 
@@ -1109,7 +1122,11 @@ export default function HomePage() {
 
                 {/* PRODUCT IMAGE */}
 
-                <div className="relative aspect-[5/4] w-full overflow-hidden bg-white sm:aspect-[16/11]">
+                <div className={`
+                  relative aspect-square w-full
+                  overflow-hidden bg-white
+                  ${IS_CHINA ? '' : 'md:aspect-[4/3]'}
+                `}>
 
                   <Image
                     src={product.image}
@@ -1117,19 +1134,19 @@ export default function HomePage() {
                     fill
                     quality={90}
                     className="
-                      object-contain p-5
+                      object-contain p-2
                       transition-transform duration-500
                       group-hover:scale-[1.025]
-                      sm:p-7
+                      sm:p-3
                       motion-reduce:transform-none
                       motion-reduce:transition-none
                     "
-                    sizes="(max-width: 767px) 100vw, (max-width: 1280px) 50vw, 600px"
+                    sizes={
+                      IS_CHINA
+                        ? '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 400px'
+                        : '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 580px'
+                    }
                   />
-
-                  <span className="absolute left-5 top-5 text-[11px] font-medium tracking-[0.15em] text-[#87978E] sm:left-7 sm:top-7">
-                    OXY / {product.number}
-                  </span>
 
                 </div>
 
@@ -1137,9 +1154,14 @@ export default function HomePage() {
 
                 <div className="flex flex-1 flex-col border-t border-[#E8EDE9] px-6 pb-7 pt-6 sm:px-8 sm:pb-8">
 
-                  <p className="text-xs font-medium text-[#557D6C]">
-                    {product.category}
-                  </p>
+                  <div className="flex items-center">
+
+                    <p className="text-xs font-medium text-[#557D6C]">
+                      {product.category}
+                    </p>
+
+
+                  </div>
 
                   <h3 className="mt-3 break-keep text-[27px] font-semibold leading-snug tracking-tight text-[#0C3028] sm:text-[30px]">
                     {product.title}

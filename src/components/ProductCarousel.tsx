@@ -194,41 +194,66 @@ export default function ProductCarousel({
               </svg>
             </button>
 
-            {/* IMAGE COUNTER */}
-            <div
-              aria-live="polite"
-              className="absolute right-3 top-3 text-[11px] font-medium tabular-nums text-gray-400"
-            >
-              {currentIndex + 1} / {images.length}
-            </div>
-
           </>
         )}
 
       </div>
 
-      {/* PAGINATION DOTS */}
+      {/* PAGINATION & IMAGE COUNTER */}
       {images.length > 1 && (
-        <div className="mt-3 flex items-center justify-center gap-1">
+        <div
+          className="
+            mt-3 grid
+            grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+            items-center gap-2
+          "
+        >
 
-          {images.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => setCurrentIndex(index)}
-              aria-label={TEXT.goTo(index + 1)}
-              aria-current={currentIndex === index}
-              className="flex h-6 items-center justify-center px-1"
-            >
-              <span
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  currentIndex === index
-                    ? 'w-6 bg-green-900'
-                    : 'w-1.5 bg-gray-300 hover:bg-gray-400'
-                }`}
-              />
-            </button>
-          ))}
+          {/* PAGINATION DOTS */}
+
+          <div className="col-start-2 flex items-center justify-center gap-1">
+
+            {images.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setCurrentIndex(index)}
+                aria-label={TEXT.goTo(index + 1)}
+                aria-current={currentIndex === index}
+                className="flex h-6 items-center justify-center px-1"
+              >
+                <span
+                  className={`
+                    h-1.5 rounded-full
+                    transition-all duration-300
+                    ${
+                      currentIndex === index
+                        ? 'w-6 bg-[#0C3028]'
+                        : 'w-1.5 bg-gray-300 hover:bg-gray-400'
+                    }
+                  `}
+                />
+              </button>
+            ))}
+
+          </div>
+
+          {/* IMAGE COUNTER */}
+
+          <div
+            aria-live="polite"
+            className="
+              justify-self-end pr-1
+              whitespace-nowrap
+              text-[11px] font-medium
+              tracking-wider tabular-nums
+              text-[#87978E]
+            "
+          >
+            {String(currentIndex + 1).padStart(2, '0')}
+            {' / '}
+            {String(images.length).padStart(2, '0')}
+          </div>
 
         </div>
       )}

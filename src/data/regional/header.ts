@@ -1,5 +1,6 @@
 import { IS_CHINA } from '@/config/site';
 import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
+import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
 import { partnerRegions } from '@/data/partnerRegions';
 
 import {
@@ -135,8 +136,21 @@ export const OXY_LINKS: NavLink[] = [
       '动物医疗与专业护理设备',
     ),
 
-    href: '/products/oxy-series/pet',
+    href: PET_HOME_OXY
+      ? '/products/oxy-series/pet#professional-oxygen'
+      : '/products/oxy-series/pet',
   },
+
+  ...(PET_HOME_OXY
+    ? [
+        {
+          title: PET_HOME_OXY.name,
+          description: '常压制氧与家庭宠物护理设备',
+          href: PET_HOME_OXY.href,
+        },
+      ]
+    : []),
+
   {
     title: t(
       '人用微壓氧艙',
