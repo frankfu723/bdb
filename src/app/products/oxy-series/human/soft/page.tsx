@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 
 import PageHeader from '@/components/PageHeader';
-import MainContent from '@/components/human/soft/MainContent';
+import MainContent, {
+  UsageSection,
+} from '@/components/human/soft/MainContent';
+
+import TaiwanHumanHero from '@/components/human/soft/TaiwanHumanHero';
+import { IS_CHINA } from '@/config/site';
 import SpecsTable from '@/components/human/soft/SpecsTable';
 
 import {
@@ -11,7 +16,43 @@ import {
 export const metadata: Metadata =
   HUMAN_SOFT_CONTENT.metadata;
 
+function TaiwanHumanOxygenPage() {
+  return (
+    <div className="w-full bg-white font-sans">
+
+      <div className="
+        mx-auto w-full max-w-[1440px]
+        px-5 sm:px-8 lg:px-12
+      ">
+
+        <TaiwanHumanHero />
+
+        <div className="mt-16 md:mt-20">
+          <MainContent
+            showIntroduction={false}
+            showUsage={false}
+          />
+        </div>
+
+        <div className="mt-6 md:mt-10">
+          <SpecsTable wide />
+        </div>
+
+        <div className="mb-16 mt-5 md:mb-20">
+          <UsageSection />
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
 export default function Page() {
+  if (!IS_CHINA) {
+    return <TaiwanHumanOxygenPage />;
+  }
+
   return (
     <div className="w-full">
       <div className="max-w-6xl mx-auto px-6">

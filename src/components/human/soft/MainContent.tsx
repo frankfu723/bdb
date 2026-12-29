@@ -120,7 +120,7 @@ function ProductFeatures() {
   const isControl = feature.id === 'SMART CONTROL';
 
   return (
-    <section>
+    <section id="product-design" className="scroll-mt-36">
 
       {/* SECTION TITLE */}
 
@@ -364,7 +364,7 @@ function ProductFeatures() {
 // USAGE & SAFETY COMPONENT
 // ==================================================
 
-function UsageSection() {
+export function UsageSection() {
   return (
     <section
       className="
@@ -462,7 +462,13 @@ function UsageSection() {
 // MAIN CONTENT
 // ==================================================
 
-export default function MainContent() {
+export default function MainContent({
+  showIntroduction = true,
+  showUsage = true,
+}: {
+  showIntroduction?: boolean;
+  showUsage?: boolean;
+} = {}) {
 
   const {
     hero,
@@ -473,6 +479,9 @@ export default function MainContent() {
 
   return (
     <div className="space-y-16 font-sans md:space-y-20">
+
+      {showIntroduction && (
+        <>
 
       {/* ==========================================
           HERO
@@ -616,6 +625,9 @@ export default function MainContent() {
 
       </section>
 
+        </>
+      )}
+
       {/* ==========================================
           PRODUCT FEATURES
       ========================================== */}
@@ -731,7 +743,7 @@ export default function MainContent() {
           USAGE & SAFETY GUIDELINES
       ========================================== */}
 
-      <UsageSection />
+      {showUsage && <UsageSection />}
 
     </div>
   );

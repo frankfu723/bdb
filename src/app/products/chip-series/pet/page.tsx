@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 
+import { IS_CHINA } from '@/config/site';
+
 import ContactSection from '@/components/ContactSection';
 import ProductCarousel from '@/components/ProductCarousel';
 
 import ProductImage from './ProductImage';
 import GlassTubeVisual from './GlassTubeVisual';
+import TaiwanPetChipPage from './TaiwanPetChipPage';
 
 import {
   PET_CHIP_CONTENT,
@@ -58,6 +61,10 @@ function SectionHeading({
 // ==================================================
 
 export default function PetChipPage() {
+  if (!IS_CHINA) {
+    return <TaiwanPetChipPage />;
+  }
+
   return (
     <main className="w-full overflow-hidden bg-white font-sans">
 

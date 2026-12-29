@@ -136,7 +136,7 @@ export const OXY_LINKS: NavLink[] = [
       '动物医疗与专业护理设备',
     ),
 
-    href: PET_HOME_OXY
+    href: IS_CHINA && PET_HOME_OXY
       ? '/products/oxy-series/pet#professional-oxygen'
       : '/products/oxy-series/pet',
   },
@@ -145,7 +145,7 @@ export const OXY_LINKS: NavLink[] = [
     ? [
         {
           title: PET_HOME_OXY.name,
-          description: '常压制氧与家庭宠物护理设备',
+          description: t('常壓氧艙與居家寵物照護設備', '常压制氧与家庭宠物护理设备'),
           href: PET_HOME_OXY.href,
         },
       ]

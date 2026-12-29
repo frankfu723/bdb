@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { IS_CHINA } from '@/config/site';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -249,6 +250,11 @@ export default function DesktopNav(
   }
 
   function isActive(href: string) {
+    // 專業寵物氧艙與家用寵物氧艙為獨立產品頁
+    if (href === '/products/oxy-series/pet') {
+      return pathname === href;
+    }
+
     if (href === '/') return pathname === '/';
 
     return (
@@ -538,7 +544,10 @@ export default function DesktopNav(
     <nav
       ref={navRef}
       aria-label={NAV_CONTENT.ariaLabel}
-      className="hidden flex-1 justify-end font-sans sm:flex"
+      className={`
+        hidden flex-1 justify-end font-sans
+        ${IS_CHINA ? 'sm:flex' : 'xl:flex'}
+      `}
       onBlur={(event) => {
         if (
           !event.currentTarget.contains(

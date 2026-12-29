@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { IS_CHINA } from '@/config/site';
 import ControlInterface from '@/components/pet/ControlInterface';
 
 import {
@@ -68,8 +69,9 @@ const VENUES = PET_OXY_VENUES.map((item) => ({
 // SHARED STYLES
 // ==================================================
 
-const CONTAINER =
-  'mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12';
+const CONTAINER = IS_CHINA
+  ? 'mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12'
+  : 'mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12';
 
 const SECTION_SPACING =
   'py-12 sm:py-14 lg:py-16';
@@ -144,7 +146,11 @@ function SectionHeading({
 // MAIN CONTENT
 // ==================================================
 
-export default function MainContent() {
+export default function MainContent({
+  showIntroduction = true,
+}: {
+  showIntroduction?: boolean;
+}) {
   return (
     <div className="w-full bg-white font-sans text-[#33443D]">
 
@@ -152,6 +158,7 @@ export default function MainContent() {
           PRODUCT INTRODUCTION
       ================================================== */}
 
+      {showIntroduction && (
       <section className="border-y border-[#E1E8E3] bg-[#F1F5F2]">
 
         <div className={`${CONTAINER} ${SECTION_SPACING}`}>
@@ -345,6 +352,7 @@ export default function MainContent() {
         </div>
 
       </section>
+      )}
 
       {/* ==================================================
           INTEGRATED CARE & CORE FEATURES

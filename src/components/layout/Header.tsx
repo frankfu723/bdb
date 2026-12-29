@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import TopBar from './TopBar';
+import TaiwanHeader from './TaiwanHeader';
 import DesktopNav from './DesktopNav';
 import MobileNav from './MobileNav';
 
@@ -23,6 +24,10 @@ import {
 // ==================================================
 
 export default function Header() {
+  return IS_CHINA ? <ChinaHeader /> : <TaiwanHeader />;
+}
+
+function ChinaHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] =
     useState(false);
 

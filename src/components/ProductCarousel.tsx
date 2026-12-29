@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -12,6 +13,7 @@ interface ProductCarouselProps {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  variant?: 'default' | 'embedded';
 }
 
 const TEXT = IS_CHINA
@@ -30,6 +32,47 @@ const TEXT = IS_CHINA
       goTo: (index: number) => `切換至第 ${index} 張圖片`,
     };
 
+// ==================================================
+// IMAGE SCALE
+// ==================================================
+
+function getImageScale(image: string): number {
+  const filename = image.split('/').pop();
+
+  switch (filename) {
+    case 'standard.png':
+    case 'temperature.png':
+      return 1.25;
+
+    case 'package_back.png':
+      return 1.2;
+
+    default:
+      return 1;
+  }
+}
+
+// ==================================================
+// NAVIGATION STYLE
+// ==================================================
+
+const ARROW_CLASS = `
+  absolute top-1/2 z-10
+  flex h-11 w-8 -translate-y-1/2
+  items-center justify-center
+  text-gray-400
+  transition-colors duration-200
+  hover:text-[#0C3028]
+  focus-visible:outline
+  focus-visible:outline-2
+  focus-visible:outline-offset-2
+  focus-visible:outline-[#557D6C]
+`;
+
+// ==================================================
+// PRODUCT CAROUSEL
+// ==================================================
+
 export default function ProductCarousel({
   images,
   title,
@@ -37,50 +80,70 @@ export default function ProductCarousel({
   className = 'aspect-[5/4]',
   sizes = '(max-width: 767px) 100vw, (max-width: 1400px) 33vw, 420px',
   priority = false,
+  variant = 'default',
 }: ProductCarouselProps) {
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const touchStart = useRef<number | null>(null);
+  const touchStart = useRef<{
+    x: number;
+    y: number;
+  } | null>(null);
+
+  const embedded = variant === 'embedded';
+
+  const activeIndex = Math.min(
+    currentIndex,
+    Math.max(0, images.length - 1),
+  );
+
+  const hasMultipleImages = images.length > 1;
+
+  // ==================================================
+  // NAVIGATION
+  // ==================================================
 
   const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? images.length - 1 : prev - 1
-    );
+    if (!hasMultipleImages) return;
+
+    setCurrentIndex((prev) => {
+      const safeIndex = Math.min(prev, images.length - 1);
+
+      return safeIndex === 0
+        ? images.length - 1
+        : safeIndex - 1;
+    });
   };
 
   const nextSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === images.length - 1 ? 0 : prev + 1
-    );
-  };
+    if (!hasMultipleImages) return;
 
-  const getImageScale = (image: string) => {
-    const filename = image.split('/').pop();
+    setCurrentIndex((prev) => {
+      const safeIndex = Math.min(prev, images.length - 1);
 
-    switch (filename) {
-      case 'standard.png':
-      case 'temperature.png':
-        return 1.25;
-
-      case 'package_back.png':
-        return 1.2;
-
-      default:
-        return 1;
-    }
+      return safeIndex === images.length - 1
+        ? 0
+        : safeIndex + 1;
+    });
   };
 
   if (images.length === 0) return null;
 
   return (
     <div
-      className="relative w-full"
+      className="
+        relative w-full
+        focus-visible:outline
+        focus-visible:outline-2
+        focus-visible:outline-offset-2
+        focus-visible:outline-[#557D6C]
+      "
       role="region"
       aria-roledescription={TEXT.carousel}
       aria-label={`${title}${TEXT.productImage}`}
-      tabIndex={0}
+      tabIndex={hasMultipleImages ? 0 : undefined}
       onKeyDown={(e) => {
-        if (images.length <= 1) return;
+        if (!hasMultipleImages) return;
 
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
@@ -94,53 +157,105 @@ export default function ProductCarousel({
       }}
     >
 
-      {/* PRODUCT IMAGES */}
+      {/* ==========================================
+          IMAGE VIEWPORT
+      ========================================== */}
+
       <div
-        className={`relative w-full overflow-hidden rounded-2xl border border-gray-100 bg-white ${className}`}
-        style={{ touchAction: 'pan-y' }}
-        onTouchStart={(e) => {
-          touchStart.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (touchStart.current === null) return;
-
-          const distance =
-            touchStart.current -
-            e.changedTouches[0].clientX;
-
-          if (images.length > 1) {
-            if (distance > 45) nextSlide();
-            if (distance < -45) prevSlide();
+        className={`
+          relative w-full overflow-hidden bg-white
+          ${
+            embedded
+              ? ''
+              : 'rounded-2xl border border-gray-100'
           }
+          ${className}
+        `}
+
+        style={{ touchAction: 'pan-y' }}
+
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+
+          if (!touch || e.touches.length !== 1) return;
+
+          touchStart.current = {
+            x: touch.clientX,
+            y: touch.clientY,
+          };
+        }}
+
+        onTouchEnd={(e) => {
+          const start = touchStart.current;
+          const touch = e.changedTouches[0];
 
           touchStart.current = null;
+
+          if (!start || !touch || !hasMultipleImages) return;
+
+          const distanceX = start.x - touch.clientX;
+          const distanceY = start.y - touch.clientY;
+
+          if (
+            Math.abs(distanceX) <= 45 ||
+            Math.abs(distanceX) <= Math.abs(distanceY)
+          ) {
+            return;
+          }
+
+          if (distanceX > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
         }}
+
         onTouchCancel={() => {
           touchStart.current = null;
         }}
       >
 
+        {/* PRODUCT IMAGES */}
+
         {images.map((image, index) => (
           <div
-            key={image}
-            aria-hidden={index !== currentIndex}
-            className={`absolute inset-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-              index === currentIndex
-                ? 'opacity-100'
-                : 'pointer-events-none opacity-0'
-            }`}
+            key={`${image}-${index}`}
+            aria-hidden={index !== activeIndex}
+            className={`
+              absolute inset-0
+              transition-opacity duration-300
+              ease-in-out
+              motion-reduce:transition-none
+              ${
+                index === activeIndex
+                  ? 'opacity-100'
+                  : 'pointer-events-none opacity-0'
+              }
+            `}
           >
 
             <Image
               src={image}
-              alt={`${title} - ${TEXT.productImage} ${index + 1}`}
+              alt={`${title} - ${
+                labels?.[index] ||
+                `${TEXT.productImage} ${index + 1}`
+              }`}
               fill
               quality={90}
               sizes={sizes}
               priority={priority && index === 0}
-              className="object-contain p-3 sm:p-4"
+              className={`
+                object-contain
+                ${
+                  embedded
+                    ? 'p-2 sm:p-3'
+                    : 'p-3 sm:p-4'
+                }
+              `}
               style={{
-                transform: `scale(${getImageScale(image)})`,
+                transform: `scale(${
+                  embedded ? 1 : getImageScale(image)
+                })`,
                 transformOrigin: 'center',
               }}
               draggable={false}
@@ -149,15 +264,20 @@ export default function ProductCarousel({
           </div>
         ))}
 
-        {images.length > 1 && (
+        {/* ==========================================
+            MINIMAL NAVIGATION ARROWS
+        ========================================== */}
+
+        {hasMultipleImages && (
           <>
 
-            {/* PREVIOUS BUTTON */}
+            {/* PREVIOUS */}
+
             <button
               type="button"
               onClick={prevSlide}
               aria-label={TEXT.previous}
-              className="absolute left-0 top-1/2 z-10 flex h-11 w-8 -translate-y-1/2 items-center justify-center text-gray-400 transition-colors hover:text-green-900"
+              className={`${ARROW_CLASS} left-0`}
             >
               <svg
                 width="14"
@@ -174,12 +294,13 @@ export default function ProductCarousel({
               </svg>
             </button>
 
-            {/* NEXT BUTTON */}
+            {/* NEXT */}
+
             <button
               type="button"
               onClick={nextSlide}
               aria-label={TEXT.next}
-              className="absolute right-0 top-1/2 z-10 flex h-11 w-8 -translate-y-1/2 items-center justify-center text-gray-400 transition-colors hover:text-green-900"
+              className={`${ARROW_CLASS} right-0`}
             >
               <svg
                 width="14"
@@ -201,55 +322,72 @@ export default function ProductCarousel({
 
       </div>
 
-      {/* PAGINATION & IMAGE COUNTER */}
-      {images.length > 1 && (
-        <div
-          className="
-            mt-3 grid
-            grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
-            items-center gap-2
-          "
-        >
+      {/* ==========================================
+          PAGINATION & IMAGE COUNTER
+      ========================================== */}
 
-          {labels?.[currentIndex] && (
-            <div
-              aria-live="polite"
-              className="
-                col-start-1
-                text-xs font-medium
-                text-[#0C3028]
-                sm:text-sm
-              "
-            >
-              {labels[currentIndex]}
-            </div>
-          )}
+      {hasMultipleImages && (
+        <div className={`
+          grid
+          grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+          items-center gap-2
+          ${
+            embedded
+              ? 'px-4 pb-3 pt-1 sm:px-5'
+              : 'mt-3'
+          }
+        `}>
+
+          {/* IMAGE LABEL */}
+
+          <div className="
+            col-start-1 row-start-1
+            min-w-0
+            text-xs font-medium text-[#0C3028]
+            sm:text-sm
+          ">
+            {labels?.[activeIndex]}
+          </div>
 
           {/* PAGINATION DOTS */}
 
-          <div className="col-start-2 flex items-center justify-center gap-1">
+          <div className="
+            col-start-2 row-start-1
+            flex items-center justify-center gap-1
+          ">
 
             {images.map((_, index) => (
+
               <button
                 key={index}
                 type="button"
                 onClick={() => setCurrentIndex(index)}
                 aria-label={TEXT.goTo(index + 1)}
-                aria-current={currentIndex === index}
-                className="flex h-6 items-center justify-center px-1"
+                aria-current={
+                  activeIndex === index ? true : undefined
+                }
+                className="
+                  flex h-8 items-center justify-center
+                  rounded-full px-1
+                  focus-visible:outline
+                  focus-visible:outline-2
+                  focus-visible:outline-[#557D6C]
+                "
               >
-                <span
-                  className={`
-                    h-1.5 rounded-full
-                    transition-all duration-300
-                    ${
-                      currentIndex === index
-                        ? 'w-6 bg-[#0C3028]'
-                        : 'w-1.5 bg-gray-300 hover:bg-gray-400'
-                    }
-                  `}
-                />
+
+                <span className={`
+                  h-1.5 rounded-full
+                  transition-all duration-200
+                  motion-reduce:transition-none
+                  ${
+                    activeIndex === index
+                      ? 'w-6 bg-[#0C3028]'
+                      : 'w-1.5 bg-gray-300 hover:bg-gray-400'
+                  }
+                `} />
+
               </button>
+
             ))}
 
           </div>
@@ -259,14 +397,15 @@ export default function ProductCarousel({
           <div
             aria-live="polite"
             className="
-              justify-self-end pr-1
+              col-start-3 row-start-1
+              justify-self-end
               whitespace-nowrap
               text-[11px] font-medium
               tracking-wider tabular-nums
-              text-[#87978E]
+              text-[#64736B]
             "
           >
-            {String(currentIndex + 1).padStart(2, '0')}
+            {String(activeIndex + 1).padStart(2, '0')}
             {' / '}
             {String(images.length).padStart(2, '0')}
           </div>

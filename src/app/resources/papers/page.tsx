@@ -1,4 +1,7 @@
 import Link from 'next/link';
+
+import { IS_CHINA } from '@/config/site';
+import TaiwanPapersPage from '@/components/resources/TaiwanPapersPage';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -315,6 +318,10 @@ function PaperCard({
 export default function PapersPage() {
   if (!RESOURCE_AVAILABILITY.papers) {
     notFound();
+  }
+
+  if (!IS_CHINA) {
+    return <TaiwanPapersPage />;
   }
 
   const {

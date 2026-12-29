@@ -1,6 +1,8 @@
 'use client';
 
 import Image from 'next/image';
+
+import TaiwanContactSection from './TaiwanContactSection';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import {
@@ -10,6 +12,7 @@ import {
 
 import {
   MSG,
+  isEmail,
   fetchJsonWithTimeout,
 } from '@/lib/contact';
 
@@ -122,7 +125,7 @@ export default function ContactSection() {
 
   function showNote(
     msg: string,
-    autoClearMs = 5000,
+    autoClearMs = IS_CHINA ? 5000 : 0,
   ) {
     setNote(msg);
 
@@ -205,11 +208,34 @@ export default function ContactSection() {
         return;
       }
 
+      if (!IS_CHINA) {
+        if (!name || !phone || !email || !message) {
+          showNote(MSG.fill);
+          return;
+        }
+
+        if (!isEmail(email)) {
+          showNote(MSG.email);
+          return;
+        }
+
+        if (phone.replace(/\D/g, '').length < 6) {
+          showNote(TEXT.phoneValidation);
+          return;
+        }
+      }
+
+      const topic = IS_CHINA
+        ? ''
+        : String(fd.get('topic') ?? '').trim().slice(0, 100);
+
       const payload = {
         name,
         phone,
         email,
-        message,
+        message: topic
+          ? `諮詢類型：${topic}\n\n${message}`
+          : message,
         website,
       };
 
@@ -238,7 +264,6 @@ export default function ContactSection() {
         showNote(MSG.net);
 
       } else if (
-        IS_CHINA &&
         r?.code === 'CONTACT_UNAVAILABLE'
       ) {
         showNote(TEXT.serviceUnavailable);
@@ -256,7 +281,24 @@ export default function ContactSection() {
   }
 
   // ==================================================
-  // UI
+  // TAIWAN UI
+  // ==================================================
+
+  if (!IS_CHINA) {
+    return (
+      <TaiwanContactSection
+        formId={formId}
+        sending={sending}
+        enabled={FORM_ENABLED}
+        note={note}
+        onSubmit={onSubmit}
+        onInput={handleAnyInput}
+      />
+    );
+  }
+
+  // ==================================================
+  // CHINA UI
   // ==================================================
 
   return (

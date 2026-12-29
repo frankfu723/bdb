@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
+import { IS_CHINA } from '@/config/site';
+import TaiwanCustomerServicePage from './TaiwanCustomerServicePage';
+
 import {
   QuestionMarkCircleIcon,
   ShieldCheckIcon,
@@ -122,6 +125,10 @@ function SectionHeading({
 // ==================================================
 
 export default function CustomerServicePage() {
+  if (!IS_CHINA) {
+    return <TaiwanCustomerServicePage />;
+  }
+
   const {
     breadcrumb,
     contact,

@@ -21,6 +21,7 @@ import {
   CHIP_LINKS,
   OXY_LINKS,
   LOCATION_LINKS,
+  RESOURCE_LINKS,
   NAV_CONTENT,
 } from '@/data/regional/header';
 
@@ -174,8 +175,7 @@ function FooterBrand() {
   const {
     name,
     logo,
-    brandShort,
-    brandSubtitle,
+
   } = COMPANY_CONTENT;
 
   return (
@@ -243,34 +243,28 @@ function FooterBrand() {
         <>
           <Link
             href="/"
-            aria-label={`${brandSubtitle || brandShort} ${NAV_CONTENT.home}`}
-            className="inline-block"
+            aria-label={`${name} ${NAV_CONTENT.home}`}
+            className="
+              flex h-[84px] w-[275px] max-w-full
+              items-center overflow-hidden
+            "
           >
-            <div
+            <Image
+              src={logo}
+              alt={`${name} Logo`}
+              width={400}
+              height={400}
+              quality={90}
+              sizes="275px"
               className="
-                text-[48px] font-bold leading-none
-                tracking-[-0.06em] text-white
-                sm:text-[54px]
+                block h-[116px] w-full shrink-0
+                object-contain object-left
+                brightness-0 invert
               "
-            >
-              {brandShort}
-              <span className="text-[#91B6A7]">.</span>
-            </div>
-
-            {brandSubtitle && (
-              <div
-                className="
-                  mt-3 text-[11px] font-medium
-                  uppercase tracking-[0.24em]
-                  text-[#91B6A7]
-                "
-              >
-                {brandSubtitle}
-              </div>
-            )}
+            />
           </Link>
 
-          <h3 className="mt-7 text-base font-semibold tracking-wide">
+          <h3 className="mt-4 text-base font-semibold tracking-wide">
             {name}
           </h3>
 
@@ -288,17 +282,22 @@ function FooterBrand() {
             {TEXT.brandDescription2}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
 
-            <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
-              RFID Technology
-            </span>
-
-            <span className="h-1 w-1 rounded-full bg-[#91B6A7]" />
-
-            <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#91B6A7]">
-              Oxygen Systems
-            </span>
+            {COMPANY_CONTENT.socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-xs font-medium text-[#C5D8D0]
+                  transition-colors hover:text-white
+                "
+              >
+                {social.name}
+              </a>
+            ))}
 
           </div>
         </>
@@ -345,6 +344,16 @@ function NavigationLinks() {
     <div className="space-y-6">
 
       <FooterLinks links={COMPANY_LINKS} />
+
+      {!IS_CHINA && RESOURCE_LINKS.length > 0 && (
+        <div>
+          <CategoryTitle>
+            {NAV_CONTENT.resources}
+          </CategoryTitle>
+
+          <FooterLinks links={RESOURCE_LINKS} />
+        </div>
+      )}
 
       {NAV_CONTENT.showLocations && (
         <div>
@@ -578,20 +587,29 @@ export default function Footer() {
   return (
     <footer className="bg-[#0C3028] text-white">
 
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <div
+        className={
+          IS_CHINA
+            ? 'mx-auto max-w-7xl px-6 sm:px-8 lg:px-12'
+            : 'mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12'
+        }
+      >
 
         {/* ==================================================
             CTA / 品牌洽詢區
         ================================================== */}
 
         <section
-          className="
+          className={`
             flex flex-col items-start justify-between
-            gap-8 border-b border-white/15
-            py-12 sm:py-14
+            gap-6 border-b border-white/15
             md:flex-row md:items-center
-            lg:py-16
-          "
+            ${
+              IS_CHINA
+                ? 'gap-8 py-12 sm:py-14 lg:py-16'
+                : 'py-8 sm:py-10'
+            }
+          `}
         >
           <div>
 
@@ -600,13 +618,17 @@ export default function Footer() {
             </span>
 
             <h2
-              className="
-                text-4xl font-semibold leading-tight
+              className={`
+                font-semibold leading-tight
                 tracking-tight text-white
-                sm:text-5xl
-              "
+                ${
+                  IS_CHINA
+                    ? 'text-4xl sm:text-5xl'
+                    : 'text-2xl sm:text-3xl'
+                }
+              `}
             >
-              Let&apos;s connect.
+              {IS_CHINA ? "Let's connect." : '產品諮詢與合作'}
             </h2>
 
             <p className="mt-4 text-[15px] leading-relaxed text-[#C5D8D0] sm:text-base">

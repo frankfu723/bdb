@@ -8,10 +8,15 @@ import {
 // HUMAN SOFT OXYGEN SPECIFICATIONS
 // ==================================================
 
-export default function SpecsTable() {
+export default function SpecsTable({
+  wide = false,
+}: {
+  wide?: boolean;
+}) {
   return (
     <TechnicalSpecifications
       groups={HUMAN_SOFT_UNIFIED_SPECS}
+      className={wide ? '!max-w-none' : ''}
     />
   );
 }

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
+import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
 
 import {
   SITE_URL,
@@ -33,10 +34,12 @@ const MAIN_PAGES = [
 
 const PRODUCT_PAGES = [
   '/products/chip-series/pet',
+  '/products/chip-series/pet/glass-tube',
   '/products/chip-series/auto',
   '/products/chip-series/semiconductor',
   '/products/oxy-series/pet',
   '/products/oxy-series/human/soft',
+  PET_HOME_OXY.href,
 ];
 
 // ==================================================
@@ -77,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
-  return pages.map((path) => ({
+  return [...new Set(pages)].map((path) => ({
     url: new URL(path, SITE_URL).href,
   }));
 }

@@ -2,6 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { IS_CHINA, SITE_INDEXABLE } from '@/config/site';
+
+const t = (tw: string, cn: string) =>
+  IS_CHINA ? cn : tw;
 
 import {
   ArrowLeftIcon,
@@ -31,13 +35,13 @@ import {
 // ==================================================
 
 export const metadata: Metadata = {
-  title: '家用宠物氧舱｜上海硕电电子科技有限公司',
+  title: t('家用寵物氧艙｜BDB International', '家用宠物氧舱｜上海硕电电子科技有限公司'),
 
   description:
-    '上海硕电家用宠物氧舱，集成分子筛制氧、双路雾化及石墨烯远红外功能，为家庭宠物照护提供多功能设备选择。',
+    t('寶的寶家用寵物氧艙，結合常壓艙體、分子篩製氧、雙路霧化及石墨烯遠紅外模組，提供居家寵物照護設備選擇。', '上海硕电家用宠物氧舱，集成分子筛制氧、双路雾化及石墨烯远红外功能，为家庭宠物照护提供多功能设备选择。'),
 
   robots: {
-    index: false,
+    index: IS_CHINA ? false : SITE_INDEXABLE,
     follow: true,
   },
 };
@@ -48,28 +52,28 @@ export const metadata: Metadata = {
 
 const CONTROLS = [
   {
-    title: '制氧',
+    title: t('製氧', '制氧'),
     en: 'Oxygen Generation',
     description:
-      '控制分子筛制氧模块，为舱内提供富氧环境。',
+      t('控制分子篩製氧模組，提供艙內氧氣供應功能。', '控制分子筛制氧模块，为舱内提供富氧环境。'),
   },
   {
-    title: '左雾化',
+    title: t('左霧化', '左雾化'),
     en: 'Left Nebulization',
     description:
-      '控制左侧雾化模块，实现对应的雾化功能。',
+      t('控制左側霧化模組。', '控制左侧雾化模块，实现对应的雾化功能。'),
   },
   {
-    title: '右雾化',
+    title: t('右霧化', '右雾化'),
     en: 'Right Nebulization',
     description:
-      '控制右侧雾化模块，实现对应的雾化功能。',
+      t('控制右側霧化模組。', '控制右侧雾化模块，实现对应的雾化功能。'),
   },
   {
-    title: '红外',
+    title: t('遠紅外', '红外'),
     en: 'Far-Infrared',
     description:
-      '控制石墨烯远红外功能模块。',
+      t('控制石墨烯遠紅外功能模組。', '控制石墨烯远红外功能模块。'),
   },
 ];
 
@@ -92,20 +96,20 @@ const FEATURE_ICONS = [
 
 const KEY_PARAMETERS = [
   {
-    value: '常压',
-    label: '运行方式',
+    value: t('常壓', '常压'),
+    label: t('運行方式', '运行方式'),
   },
   {
     value: '80 W',
-    label: '设备功率',
+    label: t('設備功率', '设备功率'),
   },
   {
-    value: '双路',
-    label: '雾化系统',
+    value: t('雙路', '双路'),
+    label: t('霧化系統', '雾化系统'),
   },
   {
     value: '石墨烯',
-    label: '远红外模块',
+    label: t('遠紅外模組', '远红外模块'),
   },
 ];
 
@@ -160,8 +164,6 @@ function SectionHeading({
 export default function HomePetOxygenPage() {
   const product = PET_HOME_OXY;
 
-  // 中国版限定
-
   if (!product) {
     notFound();
   }
@@ -180,14 +182,14 @@ export default function HomePetOxygenPage() {
         ========================================== */}
 
         <nav
-          aria-label="当前位置"
+          aria-label={t('目前位置', '当前位置')}
           className="
             flex flex-wrap items-center gap-3
             pt-8 text-[13px] text-[#64736B]
           "
         >
           <Link href="/" className="hover:text-[#0C3028]">
-            首页
+            {t('首頁', '首页')}
           </Link>
 
           <span aria-hidden="true">/</span>
@@ -196,7 +198,7 @@ export default function HomePetOxygenPage() {
             href="/products/oxy-series/pet"
             className="hover:text-[#0C3028]"
           >
-            宠物氧舱
+            {t('寵物高壓氧艙', '宠物氧舱')}
           </Link>
 
           <span aria-hidden="true">/</span>
@@ -247,7 +249,7 @@ export default function HomePetOxygenPage() {
                 sm:text-xs
               "
             >
-              SOARTECH / PET OXYGEN SYSTEMS
+              {t('BDB INTERNATIONAL / PET OXYGEN SYSTEMS', 'SOARTECH / PET OXYGEN SYSTEMS')}
             </p>
 
             <h1
@@ -272,7 +274,7 @@ export default function HomePetOxygenPage() {
                 sm:text-[25px]
               "
             >
-              多功能宠物健康护理设备
+              {t('多功能居家寵物照護設備', '多功能宠物健康护理设备')}
             </h2>
 
             <p className="mt-5 text-base leading-[1.95] text-[#64736B]">
@@ -282,7 +284,7 @@ export default function HomePetOxygenPage() {
             <div className="mt-8 flex flex-wrap gap-3">
 
               <Link
-                href={COMPANY_CONTENT.contactHref}
+                href={IS_CHINA ? COMPANY_CONTENT.contactHref : "/customer-service#contact"}
                 className="
                   inline-flex min-h-12 items-center
                   justify-between gap-6 rounded-sm
@@ -291,8 +293,7 @@ export default function HomePetOxygenPage() {
                   transition-colors hover:bg-[#285344]
                 "
               >
-                咨询产品信息
-
+                {t('產品諮詢', '咨询产品信息')}
                 <ArrowUpRightIcon
                   className="h-4 w-4"
                   aria-hidden="true"
@@ -310,8 +311,7 @@ export default function HomePetOxygenPage() {
                   hover:bg-[#EFF4F0]
                 "
               >
-                查看技术规格
-
+                {t('查看技術規格', '查看技术规格')}
                 <ArrowRightIcon
                   className="h-4 w-4"
                   aria-hidden="true"
@@ -328,7 +328,7 @@ export default function HomePetOxygenPage() {
         ========================================== */}
 
         <section
-          aria-label="产品主要参数"
+          aria-label={t('產品主要規格', '产品主要参数')}
           className="
             grid grid-cols-2 gap-px
             overflow-hidden border
@@ -417,7 +417,7 @@ export default function HomePetOxygenPage() {
           <SectionHeading
             title="功能控制面板"
             en="Control Interface"
-            description="四键式集成控制设计，清晰区分制氧、左右雾化及红外功能，配合状态指示灯，便于识别各功能模块。"
+            description={t('四鍵式整合控制設計，清楚區分製氧、左右霧化及遠紅外功能，搭配狀態指示燈，便於辨識各功能模組。', '四键式集成控制设计，清晰区分制氧、左右雾化及红外功能，配合状态指示灯，便于识别各功能模块。')}
           />
 
           <div
@@ -505,7 +505,7 @@ export default function HomePetOxygenPage() {
         <section className="py-16 md:py-20">
 
           <SectionHeading
-            title="应用领域"
+            title={t('應用領域', '应用领域')}
             en="Applications"
           />
 
@@ -551,7 +551,7 @@ export default function HomePetOxygenPage() {
         <div className="flex justify-center">
 
           <Link
-            href="/products/oxy-series/pet#home-oxygen"
+            href={IS_CHINA ? "/products/oxy-series/pet#home-oxygen" : "/products/oxy-series/pet#professional-oxygen"}
             className="
               group inline-flex items-center gap-3
               text-sm font-semibold text-[#557D6C]
@@ -567,7 +567,7 @@ export default function HomePetOxygenPage() {
               "
             />
 
-            返回宠物氧舱产品系列
+            {t('探索寵物高壓氧艙', '返回宠物氧舱产品系列')}
           </Link>
 
         </div>

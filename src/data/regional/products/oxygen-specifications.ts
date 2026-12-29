@@ -170,7 +170,7 @@ export function getHomeOxygenSpecGroups(
 ): SpecificationGroup[] {
   return groupSpecifications(
     specifications.map((item) => {
-      let value =
+      const value =
         item.value == null
           ? t('待確認', '待确认')
           : String(item.value);
@@ -178,18 +178,6 @@ export function getHomeOxygenSpecGroups(
       const isOxygenConcentration =
         /艙內氧濃度|舱内氧浓度/.test(item.label);
 
-      if (
-        isOxygenConcentration &&
-        item.value != null &&
-        !/不作為治療目標|不作为治疗目标/.test(value)
-      ) {
-        value +=
-          '\n' +
-          t(
-            '實際濃度受測試條件、使用環境及設備配置影響，不作為治療目標。',
-            '实际浓度受测试条件、使用环境及设备配置影响，不作为治疗目标。',
-          );
-      }
 
       return {
         label: item.label,

@@ -55,7 +55,7 @@ export const SITE_OG_LOCALE = IS_CHINA
 
 export const SITE_DESCRIPTION = IS_CHINA
   ? `${COMPANY_NAME}专注于 RFID 动物识别技术，提供宠物电子芯片、温感芯片及手持式读卡器，同时提供宠物高压氧舱与人用微压氧舱等专业设备。`
-  : `${COMPANY_NAME}專注於 RFID 動物識別技術，提供寵物晶片、溫感晶片及手持式讀卡機，同時提供寵物高壓氧艙與人用微壓氧艙等專業設備。`;
+  : `${COMPANY_NAME}專注於 RFID 動物識別技術，提供寵物晶片、溫感晶片及手持式讀卡機，同時提供寵物高壓氧艙、家用寵物氧艙及人用微壓氧艙等設備。`;
 
 // ==================================================
 // BRAND ASSETS

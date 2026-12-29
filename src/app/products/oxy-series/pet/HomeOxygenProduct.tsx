@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { IS_CHINA } from '@/config/site';
+
 import {
   ArrowRightIcon,
   PhotoIcon,
@@ -69,7 +71,7 @@ export function HomeOxygenVisual({
               tracking-wide text-[#64736B]
             "
           >
-            产品图片待更新
+            {IS_CHINA ? '产品图片待更新' : '產品圖片待更新'}
           </p>
         </div>
       )}
@@ -184,7 +186,7 @@ export default function HomeOxygenProduct({
               hover:text-white
             "
           >
-            查看产品详情
+            {IS_CHINA ? '查看产品详情' : '查看產品詳情'}
 
             <ArrowRightIcon
               aria-hidden="true"

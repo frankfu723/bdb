@@ -107,12 +107,12 @@ export const ABOUT_CONTENT = {
     ),
 
     subtitlePrimary: t(
-      '以科技為基礎，',
+      '專業科技，',
       '深耕射频识别技术，',
     ),
 
     subtitleSecondary: t(
-      '以專業服務連結更多可能。',
+      '從產品到在地服務。',
       '赋能产业智能化发展。',
     ),
 
@@ -123,9 +123,9 @@ export const ABOUT_CONTENT = {
           '依托二十余年的技术积累及集团自动化制造资源，硕电具备芯片设计协作、封装测试、产品检测及生产制造能力。业务覆盖半导体晶圆管理、宠物身份识别、畜牧管理及汽车电子等领域，为客户提供可靠的产品与技术解决方案。',
         ]
       : [
-          '寶的寶有限公司（BDB International）成立於 2025 年，專注於 RFID 識別技術與專業氧艙設備，提供動物識別、感測技術及健康管理相關產品。',
+          '寶的寶有限公司（BDB International）成立於 2025 年，專注於 RFID 動物身分識別與專業氧艙設備，提供寵物晶片、讀取設備及氧艙相關產品。',
 
-          '我們結合供應鏈資源、產品技術與在地服務，持續拓展不同產業的應用，為客戶與合作夥伴提供合適的產品及技術支援。',
+          '我們整合產品技術、原廠資源與台灣在地服務，協助客戶完成產品選擇、設備導入及後續技術支援。',
         ],
 
     exploreButton: t(
@@ -179,7 +179,7 @@ export const ABOUT_CONTENT = {
     ),
 
     title: t(
-      '嚴謹踏實，專業為本',
+      '從產品選擇，到在地服務',
       '精密制造，品质为本',
     ),
 
@@ -190,7 +190,7 @@ export const ABOUT_CONTENT = {
           '通过生产流程管理、自动化设备应用及质量检测，持续提升产品一致性、可靠性与生产效率，并以 ISO 9001 质量管理体系为基础，完善产品质量管理及制造流程。',
         ]
       : [
-          '品質是建立長期合作關係的基礎。寶的寶重視產品規格、供應鏈管理及實際應用需求，並與原廠及合作夥伴保持密切的技術交流。',
+          '從產品資訊與規格確認，到實際場域的設備導入，寶的寶結合原廠技術資源與在地服務，提供持續且可靠的合作支援。',
 
           '從產品選擇、設備導入到後續維護，我們致力於建立清楚且可靠的服務流程，協助客戶選擇適合自身需求的產品。',
         ],
@@ -367,7 +367,7 @@ export const ABOUT_BUSINESS_FOCUS = IS_CHINA
       {
         number: '01',
 
-        title: 'RFID 識別技術',
+        title: 'RFID 寵物晶片',
 
         en: 'RFID Technology',
 
@@ -378,7 +378,7 @@ export const ABOUT_BUSINESS_FOCUS = IS_CHINA
       {
         number: '02',
 
-        title: '動物專業照護',
+        title: '寵物高壓氧艙',
 
         en: 'Veterinary Solutions',
 
@@ -389,7 +389,7 @@ export const ABOUT_BUSINESS_FOCUS = IS_CHINA
       {
         number: '03',
 
-        title: '人體健康管理',
+        title: '人用微壓氧艙',
 
         en: 'Human Wellness',
 
@@ -475,69 +475,24 @@ export const ABOUT_ADVANTAGES = IS_CHINA
   : [
       {
         number: '01',
-
         icon: 'quality' as const,
-
-        title: '嚴謹把關',
-
+        title: '產品品質與規格管理',
         en: 'Quality Management',
-
-        desc: '重視產品選擇、規格確認與品質管理，從供應端到產品交付，建立一致的品質要求。',
+        desc: '重視產品選擇、規格確認與原廠品質要求，依產品類型提供相關技術及文件資訊。',
       },
       {
         number: '02',
-
         icon: 'consultation' as const,
-
-        title: '專業諮詢',
-
+        title: '專業諮詢與設備導入',
         en: 'Professional Consultation',
-
-        desc: '依據客戶的產業特性與實際使用需求，提供產品資訊、設備選擇及相關技術諮詢。',
+        desc: '依據客戶使用需求及場域條件，提供設備選擇、配置規劃與操作指引。',
       },
       {
         number: '03',
-
         icon: 'support' as const,
-
-        title: '在地支援',
-
-        en: 'Local Support',
-
-        desc: '透過在地服務團隊與原廠技術資源，協助客戶處理設備導入、操作及使用問題。',
-      },
-      {
-        number: '04',
-
-        icon: 'compliance' as const,
-
-        title: '品質與規範',
-
-        en: 'Quality & Compliance',
-
-        desc: '重視產品品質、安全性與適用規範，依不同產品類型提供相關規格與認證資訊。',
-      },
-      {
-        number: '05',
-
-        icon: 'service' as const,
-
-        title: '售後服務',
-
-        en: 'After-Sales Service',
-
-        desc: '從產品交付、操作指引到後續維護，持續提供客戶所需的服務與技術協助。',
-      },
-      {
-        number: '06',
-
-        icon: 'innovation' as const,
-
-        title: '持續創新',
-
-        en: 'Continuous Innovation',
-
-        desc: '持續關注 RFID 識別、感測技術及氧艙設備的發展，拓展產品應用與合作機會。',
+        title: '在地技術與售後支援',
+        en: 'Local Technical Support',
+        desc: '結合台灣在地服務與原廠技術資源，協助客戶處理設備操作、使用問題及後續維護。',
       },
     ];
 

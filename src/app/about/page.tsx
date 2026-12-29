@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { IS_CHINA, COMPANY_NAME } from '@/config/site';
 import Certificates from '@/components/Certificates';
+import TaiwanAboutPage from './TaiwanAboutPage';
 
 import {
   DocumentCheckIcon,
@@ -391,127 +392,6 @@ function ChinaHero() {
             </figcaption>
 
           </figure>
-
-        </div>
-
-      </div>
-
-    </section>
-  );
-}
-
-// ==================================================
-// TAIWAN HERO
-// 台灣版維持原有設計
-// ==================================================
-
-function TaiwanHero() {
-  const { hero, brand } = ABOUT_CONTENT;
-
-  return (
-    <section className="border-b border-[#E1E8E3] bg-[#F1F5F2]">
-
-      <div className={`${CONTAINER} py-14 sm:py-20 lg:py-24`}>
-
-        <Breadcrumb className="mb-10" />
-
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-
-          {/* Brand Introduction */}
-
-          <div className="min-w-0">
-
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-
-            <h1
-              className="
-                mt-6 text-[40px] font-semibold
-                leading-[1.3] tracking-tight
-                text-[#0C3028]
-                sm:text-[50px] lg:text-[58px]
-              "
-            >
-              {hero.title}
-            </h1>
-
-            <p
-              className="
-                mt-5 text-xl font-medium
-                leading-[1.7] tracking-tight
-                text-[#557D6C]
-                sm:text-[25px]
-              "
-            >
-              {hero.subtitlePrimary}
-              <br />
-              {hero.subtitleSecondary}
-            </p>
-
-            <div
-              className="
-                mt-7 space-y-5 text-base
-                leading-[1.95] text-[#64736B]
-                sm:text-[17px]
-              "
-            >
-              {hero.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-
-            <HeroActions className="mt-8" />
-
-          </div>
-
-          {/* Brand Image */}
-
-          <div className="relative min-w-0">
-
-            <div
-              className="
-                relative aspect-[5/4]
-                overflow-hidden rounded-md
-                border border-[#DCE5DF]
-                bg-white sm:aspect-[4/3]
-              "
-            >
-
-              <Image
-                src={ABOUT_IMAGES.hero}
-                alt={hero.imageAlt}
-                fill
-                priority
-                quality={90}
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                className={
-                  ABOUT_IMAGES.heroCover
-                    ? 'object-cover object-center'
-                    : 'object-contain'
-                }
-              />
-
-            </div>
-
-            <div
-              className="
-                mt-4 flex flex-wrap items-center
-                justify-between gap-3
-              "
-            >
-
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#71867A]">
-                {brand.name}
-              </span>
-
-              {brand.established && (
-                <span className="text-xs font-medium tracking-wide text-[#71867A]">
-                  {brand.established}
-                </span>
-              )}
-
-            </div>
-
-          </div>
 
         </div>
 
@@ -1133,12 +1013,16 @@ function VisionSection() {
 // ==================================================
 
 export default function AboutPage() {
+  if (!IS_CHINA) {
+    return <TaiwanAboutPage />;
+  }
+
   return (
     <div className="w-full overflow-hidden bg-white font-sans text-[#33443D]">
 
       {/* 01. HERO */}
 
-      {IS_CHINA ? <ChinaHero /> : <TaiwanHero />}
+      <ChinaHero />
 
       {/* 02. BUSINESS FOCUS */}
 

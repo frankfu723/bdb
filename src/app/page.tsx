@@ -8,6 +8,7 @@ import { IS_CHINA } from '@/config/site';
 import FeaturedVideos from '@/components/FeaturedVideos';
 import ContactSection from '@/components/ContactSection';
 import ProductCarousel from '@/components/ProductCarousel';
+import TaiwanHomePage from '@/components/home/TaiwanHomePage';
 
 import {
   HOME_CONTENT,
@@ -862,6 +863,10 @@ function ChinaHeroBanner() {
 // ==================================================
 
 export default function HomePage() {
+  if (!IS_CHINA) {
+    return <TaiwanHomePage />;
+  }
+
   return (
     <main className="w-full overflow-hidden bg-white font-sans text-[#33443D]">
 
