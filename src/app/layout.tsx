@@ -9,7 +9,6 @@ import '@fontsource-variable/noto-sans-tc/wght.css';
 import '@fontsource-variable/noto-serif-tc/wght.css';
 
 import {
-  IS_CHINA,
   SITE_LOCALE,
   SITE_URL,
   SITE_INDEXABLE,
@@ -84,11 +83,7 @@ export default function RootLayout({
         <Header />
 
         <main
-          className={
-            IS_CHINA
-              ? 'container mx-auto px-4 sm:px-6 pt-[140px]'
-              : 'container mx-auto min-w-0 px-4 sm:px-6'
-          }
+          className="container mx-auto min-w-0 px-4 sm:px-6"
         >
           {children}
         </main>

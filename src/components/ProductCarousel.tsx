@@ -14,6 +14,7 @@ interface ProductCarouselProps {
   sizes?: string;
   priority?: boolean;
   variant?: 'default' | 'embedded';
+  scaleImages?: boolean;
 }
 
 const TEXT = IS_CHINA
@@ -81,6 +82,7 @@ export default function ProductCarousel({
   sizes = '(max-width: 767px) 100vw, (max-width: 1400px) 33vw, 420px',
   priority = false,
   variant = 'default',
+  scaleImages = false,
 }: ProductCarouselProps) {
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -254,7 +256,7 @@ export default function ProductCarousel({
               `}
               style={{
                 transform: `scale(${
-                  embedded ? 1 : getImageScale(image)
+                  embedded && !scaleImages ? 1 : getImageScale(image)
                 })`,
                 transformOrigin: 'center',
               }}

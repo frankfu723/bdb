@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 
 import { IS_CHINA } from '@/config/site';
+import { CN_PET_GLASS } from '@/data/regional/products/cn-rfid';
 
 import ContactSection from '@/components/ContactSection';
 import ProductCarousel from '@/components/ProductCarousel';
@@ -301,6 +302,7 @@ export default function PetChipPage() {
                 <GlassTubeVisual
                   images={PET_GLASS_TUBE.images}
                   title={PET_GLASS_TUBE.name}
+                  labels={CN_PET_GLASS.photos.map((photo) => photo.alt)}
                   className="aspect-[5/4] sm:aspect-[6/4] lg:aspect-[5/4]"
                 />
               </div>

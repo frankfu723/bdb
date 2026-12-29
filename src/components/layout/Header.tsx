@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -24,7 +24,44 @@ import {
 // ==================================================
 
 export default function Header() {
-  return IS_CHINA ? <ChinaHeader /> : <TaiwanHeader />;
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    // Read the actual header height; the header itself remains in document flow.
+    // The first two bars exclude a temporarily expanded mobile navigation menu.
+    const updateHeaderHeight = () => {
+      const innerHeader = header.querySelector('header');
+      if (!innerHeader) return;
+
+      const bars = Array.from(innerHeader.children).slice(0, 2);
+      const height = bars.reduce(
+        (total, bar) => total + bar.getBoundingClientRect().height,
+        0,
+      );
+      const border = Number.parseFloat(getComputedStyle(innerHeader).borderBottomWidth) || 0;
+      document.documentElement.style.setProperty(
+        '--site-header-height',
+        `${Math.ceil(height + border)}px`,
+      );
+    };
+
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty('--site-header-height');
+    };
+  }, []);
+
+  return (
+    <div ref={headerRef} className="sticky top-0 z-50 w-full">
+      {IS_CHINA ? <ChinaHeader /> : <TaiwanHeader />}
+    </div>
+  );
 }
 
 function ChinaHeader() {
@@ -50,7 +87,7 @@ function ChinaHeader() {
   return (
     <header
       className="
-        fixed left-0 top-0 z-50 w-full
+        relative w-full
         border-b border-gray-200
         bg-white font-sans font-semibold
         shadow-md

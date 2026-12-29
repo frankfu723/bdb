@@ -6,6 +6,23 @@
 /* 🔷 讓點擊 Navbar 時滾動更流暢 */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-height, 116px) + 12px);
+}
+
+/* Initial offset before the measured header height is available. */
+html[lang="zh-CN"] {
+  --site-header-height: 148px;
+}
+
+@media (min-width: 640px) {
+  html[lang="zh-CN"] {
+    --site-header-height: 166px;
+  }
+}
+
+/* Use the single measured-header offset for URL fragment navigation. */
+html :target {
+  scroll-margin-top: 0;
 }
 
 /* Self-hosted fonts */

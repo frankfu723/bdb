@@ -180,7 +180,7 @@ export default function TaiwanHeader() {
 
   return (
     <header className="
-      sticky top-0 z-50 w-full
+      relative w-full
       border-b border-[#DCE5DF]
       bg-white font-sans
       shadow-[0_2px_12px_rgba(12,48,40,0.035)]

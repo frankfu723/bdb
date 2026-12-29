@@ -110,7 +110,7 @@ function TaiwanHeroBanner() {
       ========================================== */}
 
       <div className="
-        relative isolate flex flex-col
+        relative isolate grid grid-cols-1
         overflow-hidden
       ">
 
@@ -122,9 +122,9 @@ function TaiwanHeroBanner() {
           ${CONTAINER}
           relative z-10
           py-12 sm:py-16
-          lg:absolute lg:inset-0
+          lg:col-start-1 lg:row-start-1
           lg:flex lg:items-center
-          lg:py-0
+          lg:py-10
         `}>
 
           <div className="max-w-[640px] lg:max-w-[43%]">
@@ -276,7 +276,8 @@ function TaiwanHeroBanner() {
           w-full overflow-hidden
           aspect-[4/3]
           sm:aspect-[3/2]
-          lg:aspect-[1918/820]
+          lg:col-start-1 lg:row-start-1
+          lg:aspect-[1918/820] lg:self-stretch
         ">
 
           <Image
@@ -391,7 +392,7 @@ function ChipProductsSection() {
     <section
       id="chip-products"
       className={`
-        scroll-mt-24 bg-white
+        bg-white
         ${SECTION_SPACING}
       `}
     >
@@ -682,7 +683,7 @@ function OxygenProductsSection() {
     <section
       id="oxy-products"
       className={`
-        scroll-mt-24 bg-[#F1F5F2]
+        bg-[#F1F5F2]
         ${SECTION_SPACING}
       `}
     >
@@ -964,7 +965,7 @@ export default function TaiwanHomePage() {
 
       <section
         id="contact"
-        className="scroll-mt-24 bg-white"
+        className="bg-white"
       >
         <ContactSection />
       </section>

@@ -1,5 +1,6 @@
 import { IS_CHINA, COMPANY_NAME } from '@/config/site';
 import { COMPANY_CONTENT } from '@/data/regional/company';
+import { CN_PET_GLASS } from '@/data/regional/products/cn-rfid';
 
 const t = (tw: string, cn: string): string =>
   IS_CHINA ? cn : tw;
@@ -59,39 +60,28 @@ export const PET_GLASS_TUBE: GlassTubeProduct | null =
 
         href: '/products/chip-series/pet/glass-tube',
 
-        description:
-          '面向宠物身份识别应用的 RFID 玻璃管产品。产品图片及详细技术资料将陆续更新。',
+        description: CN_PET_GLASS.description,
 
-        detailDescription: null,
+        detailDescription: CN_PET_GLASS.description,
 
-        // 待正式產品圖片提供後加入
-        images: [],
+        images: CN_PET_GLASS.photos.map((photo) => photo.src),
 
-        // 待正式規格確認後填入
         specifications: [
           {
-            label: '产品型号',
-            value: null,
+            label: '识别技术',
+            value: 'RFID',
           },
           {
-            label: '产品尺寸',
-            value: null,
+            label: '封装形式',
+            value: '玻璃管封装',
           },
           {
-            label: '工作频率',
-            value: null,
+            label: '应用领域',
+            value: '宠物电子身份识别',
           },
           {
-            label: '通信协议',
-            value: null,
-          },
-          {
-            label: '适用读取设备',
-            value: null,
-          },
-          {
-            label: '包装规格',
-            value: null,
+            label: '包装形式',
+            value: '带条码标签的独立包装',
           },
         ],
       }

@@ -122,6 +122,20 @@ export const CHIP_LINKS: NavLink[] = [
 
     href: '/products/chip-series/auto',
   },
+  ...(IS_CHINA
+    ? [
+        {
+          title: '半导体晶圆管理',
+          description: '晶圆 RFID 芯片、卡匣及读取设备',
+          href: '/products/chip-series/semiconductor',
+        },
+        {
+          title: '宠物玻璃管',
+          description: '玻璃封装宠物 RFID 芯片',
+          href: '/products/chip-series/pet/glass-tube',
+        },
+      ]
+    : []),
 ];
 
 export const OXY_LINKS: NavLink[] = [

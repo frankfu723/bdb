@@ -1,14 +1,22 @@
+import { IS_CHINA } from '@/config/site';
+import { CN_AUTO_CHIP } from '@/data/regional/products/cn-rfid';
+import ChinaAutoChipPage from './ChinaAutoChipPage';
+
 import {
   AUTO_CHIP_CONTENT,
   AUTO_CHIP_PRODUCTS,
   AUTO_CHIP_APPLICATIONS,
 } from '@/data/regional/products/auto-chip';
 
-export const metadata = AUTO_CHIP_CONTENT.metadata;
+export const metadata = IS_CHINA
+  ? CN_AUTO_CHIP.metadata
+  : AUTO_CHIP_CONTENT.metadata;
 
 const CONTENT = AUTO_CHIP_CONTENT;
 
 export default function AutoChipPage() {
+  if (IS_CHINA) return <ChinaAutoChipPage />;
+
   return (
     <div className="w-full">
 

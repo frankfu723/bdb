@@ -1,3 +1,7 @@
+import { IS_CHINA } from '@/config/site';
+import { CN_SEMICONDUCTOR } from '@/data/regional/products/cn-rfid';
+import ChinaSemiconductorPage from './ChinaSemiconductorPage';
+
 import type { Metadata } from 'next';
 
 import {
@@ -5,10 +9,13 @@ import {
   SEMICONDUCTOR_SOLUTIONS,
 } from '@/data/regional/products/semiconductor';
 
-export const metadata: Metadata =
-  SEMICONDUCTOR_CONTENT.metadata;
+export const metadata: Metadata = IS_CHINA
+  ? CN_SEMICONDUCTOR.metadata
+  : SEMICONDUCTOR_CONTENT.metadata;
 
 export default function SemiChipPage() {
+  if (IS_CHINA) return <ChinaSemiconductorPage />;
+
   const {
     hero,
     solutions,
