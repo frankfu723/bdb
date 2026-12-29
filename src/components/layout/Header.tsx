@@ -136,7 +136,7 @@ function ChinaHeader() {
             className={
               IS_CHINA
                 ? `
-                  h-auto w-[110px]
+                  h-auto w-[clamp(80px,28vw,110px)] shrink-0
                   max-h-[75px]
                   object-contain object-left
                   sm:w-[130px]
@@ -171,8 +171,8 @@ function ChinaHeader() {
 
               <span
                 className="
-                  max-w-[10em]
-                  text-xs font-semibold
+                  whitespace-nowrap
+                  text-[clamp(10px,3.15vw,12px)] font-semibold
                   leading-[1.5]
                   tracking-normal
                   text-[#0C3028]
