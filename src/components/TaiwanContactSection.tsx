@@ -21,6 +21,9 @@ import {
 } from '@/data/regional/header';
 
 import { MSG } from '@/lib/contact';
+import { IS_CHINA } from '@/config/site';
+
+const t = (tw: string, cn: string) => IS_CHINA ? cn : tw;
 
 type Props = {
   formId: string;
@@ -52,9 +55,9 @@ const TOPICS = Array.from(
   new Set([
     ...CHIP_LINKS.map((item) => item.title),
     ...OXY_LINKS.map((item) => item.title),
-    '設備安裝與售後服務',
-    '商業合作',
-    '其他諮詢',
+    t('設備安裝與售後服務', '设备安装与售后服务'),
+    t('商業合作', '商务合作'),
+    t('其他諮詢', '其他咨询'),
   ]),
 );
 
@@ -85,7 +88,7 @@ export default function TaiwanContactSection({
           text-xs font-medium uppercase
           tracking-[0.2em] text-[#557D6C]
         ">
-          Contact BDB International
+          Contact {company.brandSubtitle}
         </p>
 
         <h2 className="
@@ -93,11 +96,11 @@ export default function TaiwanContactSection({
           tracking-tight text-[#0C3028]
           md:text-4xl
         ">
-          聯絡我們
+          {t('聯絡我們', '联系我们')}
         </h2>
 
         <p className="mt-4 text-base leading-7 text-[#64736B]">
-          歡迎洽詢產品資訊、設備導入、售後服務及商業合作。
+          {t('歡迎洽詢產品資訊、設備導入、售後服務及商業合作。', '欢迎咨询产品信息、设备导入、售后服务及商务合作。')}
         </p>
 
       </div>
@@ -139,7 +142,7 @@ export default function TaiwanContactSection({
                 <div className="min-w-0">
 
                   <p className="text-xs font-medium text-[#557D6C]">
-                    服務電話
+                    {t('服務電話', '服务电话')}
                   </p>
 
                   <a
@@ -166,7 +169,7 @@ export default function TaiwanContactSection({
                 <div className="min-w-0">
 
                   <p className="text-xs font-medium text-[#557D6C]">
-                    電子信箱
+                    {t('電子信箱', '电子邮箱')}
                   </p>
 
                   <a
@@ -212,7 +215,7 @@ export default function TaiwanContactSection({
                         hover:underline
                       "
                     >
-                      查看地圖
+                      {t('查看地圖', '查看地图')}
 
                       <ArrowUpRightIcon
                         className="h-3.5 w-3.5"
@@ -234,7 +237,7 @@ export default function TaiwanContactSection({
                 <div className="min-w-0">
 
                   <p className="text-xs font-medium text-[#557D6C]">
-                    服務時間
+                    {t('服務時間', '服务时间')}
                   </p>
 
                   <p className="mt-1 text-[#0C3028]">
@@ -252,7 +255,7 @@ export default function TaiwanContactSection({
 
           </address>
 
-          {company.contactHref && (
+          {!IS_CHINA && company.contactHref && (
             <a
               href={company.contactHref}
               target={company.contactExternal ? '_blank' : undefined}
@@ -284,11 +287,11 @@ export default function TaiwanContactSection({
         ">
 
           <h3 className="text-xl font-semibold text-[#0C3028]">
-            線上諮詢
+            {t('線上諮詢', '在线咨询')}
           </h3>
 
           <p className="mt-2 text-xs leading-6 text-[#64736B]">
-            標示 * 為必填欄位。
+            {t('標示 * 為必填欄位。', '标有 * 的为必填项。')}
           </p>
 
           <form
@@ -332,7 +335,7 @@ export default function TaiwanContactSection({
                     required
                     maxLength={100}
                     autoComplete="name"
-                    placeholder="請輸入姓名"
+                    placeholder={t('請輸入姓名', '请输入姓名')}
                     className={INPUT_CLASS}
                   />
                 </div>
@@ -342,7 +345,7 @@ export default function TaiwanContactSection({
                     htmlFor={`${formId}-phone`}
                     className={LABEL_CLASS}
                   >
-                    聯絡電話 <span className="text-red-600">*</span>
+                    {t('聯絡電話', '联系电话')} <span className="text-red-600">*</span>
                   </label>
 
                   <input
@@ -352,7 +355,9 @@ export default function TaiwanContactSection({
                     required
                     maxLength={50}
                     autoComplete="tel"
-                    placeholder="請輸入電話"
+                    pattern={IS_CHINA ? String.raw`^(?:[0-9]|\+|\-|\s|\(|\)){6,}$` : undefined}
+                    title={IS_CHINA ? '请输入有效的电话号码' : undefined}
+                    placeholder={t('請輸入電話', '请输入电话')}
                     className={INPUT_CLASS}
                   />
                 </div>
@@ -366,7 +371,7 @@ export default function TaiwanContactSection({
                   htmlFor={`${formId}-email`}
                   className={LABEL_CLASS}
                 >
-                  電子信箱 <span className="text-red-600">*</span>
+                  {t('電子信箱', '电子邮箱')} <span className="text-red-600">*</span>
                 </label>
 
                 <input
@@ -388,7 +393,7 @@ export default function TaiwanContactSection({
                   htmlFor={`${formId}-topic`}
                   className={LABEL_CLASS}
                 >
-                  諮詢類型
+                  {t('諮詢類型', '咨询类型')}
                 </label>
 
                 <div className="relative">
@@ -399,7 +404,7 @@ export default function TaiwanContactSection({
                     defaultValue=""
                     className={`${INPUT_CLASS} appearance-none pr-10`}
                   >
-                    <option value="">請選擇諮詢類型（選填）</option>
+                    <option value="">{t('請選擇諮詢類型（選填）', '请选择咨询类型（选填）')}</option>
 
                     {TOPICS.map((topic) => (
                       <option key={topic} value={topic}>
@@ -429,7 +434,7 @@ export default function TaiwanContactSection({
                   htmlFor={`${formId}-message`}
                   className={LABEL_CLASS}
                 >
-                  諮詢內容 <span className="text-red-600">*</span>
+                  {t('諮詢內容', '咨询内容')} <span className="text-red-600">*</span>
                 </label>
 
                 <textarea
@@ -438,7 +443,7 @@ export default function TaiwanContactSection({
                   required
                   rows={5}
                   maxLength={4800}
-                  placeholder="請簡述您的產品需求或希望了解的資訊"
+                  placeholder={t('請簡述您的產品需求或希望了解的資訊', '请简述您的产品需求或希望了解的信息')}
                   className={`${INPUT_CLASS} resize-y`}
                 />
               </div>
@@ -459,10 +464,10 @@ export default function TaiwanContactSection({
                 "
               >
                 {!enabled
-                  ? '線上諮詢暫未開放'
+                  ? t('線上諮詢暫未開放', '在线咨询暂未开放')
                   : sending
-                    ? '送出中…'
-                    : '送出諮詢'}
+                    ? t('送出中…', '提交中…')
+                    : t('送出諮詢', '提交咨询')}
 
                 <ArrowRightIcon
                   className="h-4 w-4"
@@ -494,7 +499,7 @@ export default function TaiwanContactSection({
 
               {!enabled && (
                 <p className="mt-4 text-sm leading-6 text-[#64736B]">
-                  歡迎透過客服電話或 LINE 與我們聯繫。
+                  {t('歡迎透過客服電話或 LINE 與我們聯繫。', '欢迎通过客服电话或电子邮箱与我们联系。')}
                 </p>
               )}
 

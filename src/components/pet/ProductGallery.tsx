@@ -41,18 +41,7 @@ const TEXT = {
 // NAVIGATION STYLE
 // ==================================================
 
-const ARROW_CLASS = IS_CHINA
-  ? `
-    absolute top-1/2 z-10
-    flex h-10 w-10 -translate-y-1/2
-    items-center justify-center
-    rounded-full border border-white/60
-    bg-white/85 text-[#0C3028]
-    shadow-sm backdrop-blur-sm
-    transition-colors duration-200
-    hover:bg-white sm:h-12 sm:w-12
-  `
-  : `
+const ARROW_CLASS = `
     absolute top-1/2 z-10
     flex h-11 w-8 -translate-y-1/2
     items-center justify-center
@@ -251,23 +240,12 @@ export default function ProductGallery() {
                 type="button"
                 onClick={goToPrevious}
                 aria-label={TEXT.previous}
-                className={`
-                  ${ARROW_CLASS}
-                  ${
-                    IS_CHINA
-                      ? 'left-3 sm:left-5'
-                      : 'left-1 sm:left-2'
-                  }
-                `}
+                className={`${ARROW_CLASS} left-1 sm:left-2`}
               >
 
                 <ChevronLeftIcon
                   aria-hidden="true"
-                  className={
-                    IS_CHINA
-                      ? 'h-5 w-5'
-                      : 'h-4 w-4'
-                  }
+                  className="h-4 w-4"
                 />
 
               </button>
@@ -276,23 +254,12 @@ export default function ProductGallery() {
                 type="button"
                 onClick={goToNext}
                 aria-label={TEXT.next}
-                className={`
-                  ${ARROW_CLASS}
-                  ${
-                    IS_CHINA
-                      ? 'right-3 sm:right-5'
-                      : 'right-1 sm:right-2'
-                  }
-                `}
+                className={`${ARROW_CLASS} right-1 sm:right-2`}
               >
 
                 <ChevronRightIcon
                   aria-hidden="true"
-                  className={
-                    IS_CHINA
-                      ? 'h-5 w-5'
-                      : 'h-4 w-4'
-                  }
+                  className="h-4 w-4"
                 />
 
               </button>
