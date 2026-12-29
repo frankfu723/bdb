@@ -8,6 +8,7 @@ import { IS_CHINA } from '@/config/site';
 interface ProductCarouselProps {
   images: string[];
   title: string;
+  labels?: string[];
   className?: string;
   sizes?: string;
   priority?: boolean;
@@ -32,6 +33,7 @@ const TEXT = IS_CHINA
 export default function ProductCarousel({
   images,
   title,
+  labels,
   className = 'aspect-[5/4]',
   sizes = '(max-width: 767px) 100vw, (max-width: 1400px) 33vw, 420px',
   priority = false,
@@ -208,6 +210,20 @@ export default function ProductCarousel({
             items-center gap-2
           "
         >
+
+          {labels?.[currentIndex] && (
+            <div
+              aria-live="polite"
+              className="
+                col-start-1
+                text-xs font-medium
+                text-[#0C3028]
+                sm:text-sm
+              "
+            >
+              {labels[currentIndex]}
+            </div>
+          )}
 
           {/* PAGINATION DOTS */}
 

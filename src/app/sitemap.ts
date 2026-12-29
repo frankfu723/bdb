@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 
+import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
+
 import {
   SITE_URL,
   SITE_INDEXABLE,
@@ -51,6 +53,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...MAIN_PAGES,
     ...PRODUCT_PAGES,
   ];
+
+  if (LIVESTOCK_EAR_TAG?.images.length) {
+    pages.push(LIVESTOCK_EAR_TAG.href);
+  }
 
   if (RESOURCE_AVAILABILITY.papers) {
     pages.push('/resources/papers');

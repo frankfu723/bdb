@@ -1,7 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { IS_CHINA } from '@/config/site';
-import { PET_OXY_PRODUCT_IMAGES } from '@/data/regional/products/pet-oxy';
+import ControlInterface from '@/components/pet/ControlInterface';
 
 import {
   ArrowRightIcon,
@@ -504,97 +502,7 @@ export default function MainContent() {
 
         <div className={CONTAINER}>
 
-          <div className="
-            grid items-center gap-8
-            lg:grid-cols-[1.2fr_0.8fr]
-            lg:gap-12
-          ">
-
-            {/* CONTROL PANEL IMAGE */}
-
-            <div className="
-              relative aspect-video w-full
-              overflow-hidden rounded-md
-              bg-[#E5E7E6]
-            ">
-
-              <Image
-                src={PET_OXY_PRODUCT_IMAGES.control}
-                alt={
-                  IS_CHINA
-                    ? '宠物高压氧舱智能控制面板'
-                    : '寵物高壓氧艙智慧控制面板'
-                }
-                fill
-                unoptimized
-                className="object-contain"
-              />
-
-            </div>
-
-            {/* CONTROL SYSTEM INFORMATION */}
-
-            <div className="min-w-0">
-
-              <SectionHeading
-                eyebrow="Smart Control System"
-                title={
-                  IS_CHINA
-                    ? '智能控制，双舱独立运行'
-                    : '智慧控制，雙艙獨立運行'
-                }
-                description={
-                  IS_CHINA
-                    ? '通过触控操作界面，整合双舱压力、温度、氧气供应及多项护理功能，实现集中化设备管理。'
-                    : '透過觸控操作介面，整合雙艙壓力、溫度、氧氣供應及多項照護功能，實現集中化設備管理。'
-                }
-              />
-
-              <div className="
-                mt-6 divide-y divide-[#DCE5DF]
-                border-y border-[#DCE5DF]
-              ">
-
-                {(
-                  IS_CHINA
-                    ? [
-                        'A / B 双舱独立控制',
-                        '压力、温度与氧气状态显示',
-                        'ICU、光疗及环境管理',
-                      ]
-                    : [
-                        'A / B 雙艙獨立控制',
-                        '壓力、溫度與氧氣狀態顯示',
-                        'ICU、光療及環境管理',
-                      ]
-                ).map((item) => (
-
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 py-4"
-                  >
-
-                    <span className="
-                      h-1.5 w-1.5 shrink-0
-                      rounded-full bg-[#557D6C]
-                    " />
-
-                    <p className="
-                      text-[15px] font-medium
-                      text-[#0C3028]
-                    ">
-                      {item}
-                    </p>
-
-                  </div>
-
-                ))}
-
-              </div>
-
-            </div>
-
-          </div>
+          <ControlInterface />
 
         </div>
 

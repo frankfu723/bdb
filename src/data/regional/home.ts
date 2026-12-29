@@ -2,6 +2,10 @@ import {
   RESOURCE_AVAILABILITY,
 } from '@/data/regional/resources';
 
+import {
+  HUMAN_SOFT_IMAGES,
+} from '@/data/regional/products/human-soft';
+
 import { IS_CHINA, COMPANY_NAME } from '@/config/site';
 import { COMPANY_CONTENT } from '@/data/regional/company';
 import { PET_CHIP_IMAGES } from '@/data/regional/products/pet-chip';
@@ -336,7 +340,7 @@ export const OXY_PRODUCTS = [
 
     en: 'Mild Hyperbaric Oxygen Chamber',
 
-    image: '/images/products/human/soft/cover_with_machine.jpg',
+    image: HUMAN_SOFT_IMAGES.cover,
 
     desc: t(
       '以溫和加壓、舒適體驗及便利操作為核心，適用於健康管理與多元服務空間。',
