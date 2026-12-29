@@ -20,6 +20,12 @@ import ProductCarousel from '@/components/ProductCarousel';
 import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
 import { COMPANY_CONTENT } from '@/data/regional/company';
 
+import TechnicalSpecifications from '@/components/products/TechnicalSpecifications';
+
+import {
+  getHomeOxygenSpecGroups,
+} from '@/data/regional/products/oxygen-specifications';
+
 // ==================================================
 // METADATA
 // ==================================================
@@ -227,10 +233,6 @@ export default function HomePetOxygenPage() {
                 priority
               />
             )}
-
-            <p className="mt-3 text-center text-xs leading-relaxed text-[#74857A]">
-              产品外观效果图，具体结构及配置以实物为准。
-            </p>
 
           </div>
 
@@ -494,11 +496,6 @@ export default function HomePetOxygenPage() {
             </div>
           </div>
 
-          <p className="mt-5 text-xs leading-[1.8] text-[#64736B]">
-            图片为操作面板外观效果图。具体按键操作逻辑、
-            状态指示灯定义及功能使用条件以正式产品说明书为准。
-          </p>
-
         </section>
 
         {/* ==========================================
@@ -536,98 +533,16 @@ export default function HomePetOxygenPage() {
             TECHNICAL SPECIFICATIONS
         ========================================== */}
 
-        <section
-          id="specifications"
-          className="scroll-mt-36 border-t border-[#DCE5DF] py-12 md:py-16"
-        >
+        <div className="mt-10 md:mt-14">
 
-          <SectionHeading
-            title="技术规格"
-            en="Technical Specifications"
+          <TechnicalSpecifications
+            id="specifications"
+            groups={getHomeOxygenSpecGroups(
+              product.specifications,
+            )}
           />
 
-          <div
-            className="
-              mt-8 overflow-hidden
-              rounded-md border border-[#DCE5DF]
-            "
-          >
-            <table className="w-full border-collapse text-left">
-
-              <thead>
-                <tr className="bg-[#0C3028] text-white">
-
-                  <th
-                    scope="col"
-                    className="w-[40%] px-5 py-4 text-sm font-medium"
-                  >
-                    规格项目
-                  </th>
-
-                  <th
-                    scope="col"
-                    className="px-5 py-4 text-sm font-medium"
-                  >
-                    产品参数
-                  </th>
-
-                </tr>
-              </thead>
-
-              <tbody>
-                {product.specifications.map((spec) => (
-                  <tr
-                    key={spec.label}
-                    className="border-b border-[#DCE5DF] last:border-b-0"
-                  >
-                    <th
-                      scope="row"
-                      className="
-                        bg-[#F6F8F6] px-5 py-4
-                        text-sm font-medium text-[#0C3028]
-                      "
-                    >
-                      {spec.label}
-                    </th>
-
-                    <td className="px-5 py-4 text-sm leading-relaxed text-[#64736B]">
-                      {spec.value ?? '请咨询'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-
-            </table>
-          </div>
-
-          <p className="mt-4 text-xs leading-relaxed text-[#64736B]">
-            氧浓度为产品资料标称上限，实际性能与测试条件、
-            使用环境及设备配置有关，不作为治疗目标。
-            具体参数以正式技术资料及产品说明书为准。
-          </p>
-
-          {/* SAFETY INFORMATION */}
-
-          <aside
-            className="
-              mt-6 rounded-md border
-              border-[#DCE5DF] bg-[#F6F8F6]
-              px-6 py-5
-            "
-          >
-            <h3 className="text-sm font-semibold text-[#0C3028]">
-              使用注意事项
-            </h3>
-
-            <p className="mt-3 text-xs leading-[1.9] text-[#64736B]">
-              本产品为常压设备，不属于高压氧舱。
-              请遵循产品说明书及兽医指导，使用期间应有人观察，
-              远离明火及热源。不得自行雾化消毒液、精油或药物。
-              本产品不能替代专业兽医诊疗或紧急救治。
-            </p>
-
-          </aside>
-        </section>
+        </div>
 
         {/* ==========================================
             BACK TO COLLECTION

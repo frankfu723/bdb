@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import MainContent from '@/components/human/soft/MainContent';
 import SpecsTable from '@/components/human/soft/SpecsTable';
-import ContactSection from '@/components/ContactSection';
 
 import {
   HUMAN_SOFT_CONTENT,
@@ -34,9 +33,6 @@ export default function Page() {
         <section className="mb-14 md:mb-16">
           <SpecsTable />
         </section>
-
-        {/* 共用表單 */}
-        <ContactSection />
 
       </div>
     </div>

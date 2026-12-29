@@ -1,7 +1,6 @@
 import PageHeader from '@/components/PageHeader';
 import MainContent from '@/components/pet/MainContent';
 import SpecsTable from '@/components/pet/SpecsTable';
-import ContactSection from '@/components/ContactSection';
 
 import HomeOxygenProduct from './HomeOxygenProduct';
 import ProductGallery from '@/components/pet/ProductGallery';
@@ -148,13 +147,7 @@ export default function Page() {
 
           </div>
         )}
-
-        {/* ==========================================
-            CONTACT
-        ========================================== */}
-
-        <ContactSection />
-
+        
       </div>
 
     </div>
