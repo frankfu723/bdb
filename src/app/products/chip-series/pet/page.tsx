@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 
@@ -459,12 +460,24 @@ export default function PetChipPage() {
         <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
 
           <div className="lg:col-span-7">
-            <ProductImage
-              src={PET_CHIP_IMAGES.packaging}
-              alt={CONTENT.packaging.imageAlt}
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="aspect-[5/4] sm:aspect-[6/4]"
-            />
+            <div className="
+              relative aspect-[16/10]
+              w-full overflow-hidden
+              rounded-[24px] bg-white
+            ">
+              <Image
+                src={PET_CHIP_IMAGES.packaging}
+                alt={CONTENT.packaging.imageAlt}
+                fill
+                quality={90}
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="
+                  object-contain
+                  scale-[1.7]
+                  sm:scale-[1.8]
+                "
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-5">
