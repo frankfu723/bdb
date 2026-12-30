@@ -83,14 +83,17 @@ function Casters({ x, w, bottom }: { x: number; w: number; bottom: number }) {
 function MachineFront({ x, y, w, h }: Bounds) {
   const bodyH = h - 14;
   const seam = y + bodyH * 0.24;
+  const buttonX = x + w * 0.23;
+  const screenBottom = y + 9 + bodyH * 0.10;
   return (
     <g stroke={STROKE} strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
       <rect x={x} y={y} width={w} height={bodyH} rx="5" fill={BODY} />
       <path d={`M${x + 7} ${y + 2}V${y + bodyH - 2} M${x + w - 7} ${y + 2}V${y + bodyH - 2} M${x} ${seam}H${x + w}`} fill="none" />
       <rect x={x + w * 0.23} y={y + 9} width={w * 0.54} height={bodyH * 0.10} rx="2" fill={STROKE} />
       <rect x={x + w * 0.29} y={y + 13} width={w * 0.42} height={bodyH * 0.10 - 8} rx="1" fill={ACCENT} stroke="none" />
-      <rect x={x + w * 0.23} y={seam - 13} width="7" height="4" rx="1" fill={PANEL} />
-      <circle cx={x + w * 0.36} cy={seam - 11} r="2.5" fill={DIMENSION} />
+      {/* Red and green controls are vertically aligned below the display. */}
+      <rect x={buttonX} y={screenBottom + 3} width="7" height="4" rx="1" fill="#AD4747" strokeWidth="0.8" />
+      <circle cx={buttonX + 3.5} cy={screenBottom + 11} r="2.5" fill="#80A88A" strokeWidth="0.8" />
       <Casters x={x} w={w} bottom={y + h} />
     </g>
   );
@@ -98,6 +101,10 @@ function MachineFront({ x, y, w, h }: Bounds) {
 
 function MachineSide({ x, y, w, h }: Bounds) {
   const bottom = y + h - 14;
+  const slopeWidth = w - 23;
+  const slopeRise = h * 0.22;
+  const consoleLength = Math.hypot(slopeWidth, slopeRise);
+  const consoleAngle = Math.atan2(slopeRise, slopeWidth) * 180 / Math.PI;
   // Sloped control console and side ventilation match the existing product views.
   return (
     <g stroke={STROKE} strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
@@ -105,7 +112,14 @@ function MachineSide({ x, y, w, h }: Bounds) {
         d={`M${x + 7} ${y} H${x + 17} L${x + w - 6} ${y + h * 0.22} Q${x + w} ${y + h * 0.24} ${x + w} ${y + h * 0.27} V${bottom - 4} Q${x + w} ${bottom} ${x + w - 5} ${bottom} H${x + 5} Q${x} ${bottom} ${x} ${bottom - 5} V${y + 10} Q${x} ${y} ${x + 7} ${y}Z`}
         fill={BODY}
       />
-      <path d={`M${x + 5} ${y + 8} L${x + w - 5} ${y + h * 0.26}`} fill="none" />
+      {/* Show the sloping control panel in shallow projection, as in the product side photo. */}
+      <path d={`M${x + 5} ${y + 15} L${x + w - 5} ${y + h * 0.30}`} fill="none" />
+      <g transform={`translate(${x + 17} ${y}) rotate(${consoleAngle})`} strokeWidth="0.8">
+        <rect x={consoleLength * 0.15} y="3" width={consoleLength * 0.44} height="8.5" rx="1.4" fill={STROKE} />
+        <rect x={consoleLength * 0.19} y="5" width={consoleLength * 0.36} height="4.5" rx="0.6" fill={ACCENT} stroke="none" />
+        <rect x={consoleLength * 0.65} y="5" width="6.5" height="4" rx="0.7" fill="#AD4747" />
+        <circle cx={consoleLength * 0.81} cy="7" r="2.5" fill="#80A88A" />
+      </g>
       <g stroke={STROKE} strokeWidth="1.1" opacity="0.85">
         {Array.from({ length: 12 }, (_, i) => (
           <path key={i} d={`M${x + w * 0.17} ${y + h * 0.31 + i * h * 0.021}h${w * 0.23}m4 0h${w * 0.23}m4 0h${w * 0.14}`} />
