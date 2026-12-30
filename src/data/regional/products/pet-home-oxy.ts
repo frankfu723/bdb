@@ -166,8 +166,8 @@ export const PET_HOME_OXY: PetHomeOxyProduct = {
       value: t('常壓', '常压'),
     },
     {
-      label: t('設備尺寸（長 × 寬 × 高）', '设备尺寸（长 × 宽 × 高）'),
-      value: '48.5 × 44 × 50 cm',
+      label: t('設備尺寸', '设备尺寸'),
+      value: '485 × 440 × 500 mm',
     },
     {
       label: t('設備功率', '设备功率'),

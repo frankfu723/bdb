@@ -715,6 +715,13 @@ export type HumanSoftSpecRow = {
   v: string[];
 };
 
+// Overall external equipment dimensions, in millimetres.
+export const HUMAN_SOFT_DIMENSIONS_MM = {
+  chamber: { length: 1780, width: 1000, height: 1400 },
+  dual: { width: 470, depth: 520, height: 880 },
+  single: { width: 440, depth: 480, height: 810 },
+} as const;
+
 export const HUMAN_SOFT_SPECS = {
 
   title: t(
@@ -752,9 +759,9 @@ export const HUMAN_SOFT_SPECS = {
       ),
 
       v: [
-        'L 178 × W 100 × H 140 cm',
-        'W 47 × D 52 × H 88 cm',
-        'W 44 × D 48 × H 81 cm',
+        `L ${HUMAN_SOFT_DIMENSIONS_MM.chamber.length} × W ${HUMAN_SOFT_DIMENSIONS_MM.chamber.width} × H ${HUMAN_SOFT_DIMENSIONS_MM.chamber.height} mm`,
+        `W ${HUMAN_SOFT_DIMENSIONS_MM.dual.width} × D ${HUMAN_SOFT_DIMENSIONS_MM.dual.depth} × H ${HUMAN_SOFT_DIMENSIONS_MM.dual.height} mm`,
+        `W ${HUMAN_SOFT_DIMENSIONS_MM.single.width} × D ${HUMAN_SOFT_DIMENSIONS_MM.single.depth} × H ${HUMAN_SOFT_DIMENSIONS_MM.single.height} mm`,
       ],
     },
     {
