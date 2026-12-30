@@ -1,4 +1,5 @@
 import TechnicalSpecifications from '@/components/products/TechnicalSpecifications';
+import PetOxygenDimensions from './PetOxygenDimensions';
 
 import {
   PET_OXY_UNIFIED_SPECS,
@@ -12,6 +13,7 @@ export default function SpecsTable({
   return (
     <TechnicalSpecifications
       groups={PET_OXY_UNIFIED_SPECS}
+      overview={<PetOxygenDimensions />}
       className={wide ? '!max-w-none' : ''}
     />
   );
