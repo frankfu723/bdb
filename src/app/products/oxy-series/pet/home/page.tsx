@@ -21,7 +21,7 @@ import {
 
 import ProductCarousel from '@/components/ProductCarousel';
 
-import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
+import { PET_HOME_OXY, PET_HOME_CONTROL_IMAGE } from '@/data/regional/products/pet-home-oxy';
 import { COMPANY_CONTENT } from '@/data/regional/company';
 
 import TechnicalSpecifications from '@/components/products/TechnicalSpecifications';
@@ -168,9 +168,7 @@ export default function HomePetOxygenPage() {
     notFound();
   }
 
-  const controlImage = product.images.find((image) =>
-    image.src.endsWith('/pet-home-control.webp')
-  );
+  const controlImage = PET_HOME_CONTROL_IMAGE;
 
   return (
     <div className="w-full bg-white font-sans">
