@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { IS_CHINA } from '@/config/site';
 
 import type {
@@ -24,6 +26,8 @@ type Props = {
   id?: string;
 
   className?: string;
+
+  overview?: ReactNode;
 };
 
 // ==================================================
@@ -36,6 +40,8 @@ export default function TechnicalSpecifications({
   id = 'specifications',
 
   className = '',
+
+  overview,
 }: Props) {
 
   const validGroups = groups.filter(
@@ -89,6 +95,8 @@ export default function TechnicalSpecifications({
         </h2>
 
       </div>
+
+      {overview && <div className="mb-5 md:mb-6">{overview}</div>}
 
       {/* ==========================================
           SPECIFICATION GRID
