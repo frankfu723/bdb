@@ -1,4 +1,5 @@
 import TechnicalSpecifications from '@/components/products/TechnicalSpecifications';
+import HumanOxygenDimensions from './HumanOxygenDimensions';
 
 import {
   HUMAN_SOFT_UNIFIED_SPECS,
@@ -16,6 +17,7 @@ export default function SpecsTable({
   return (
     <TechnicalSpecifications
       groups={HUMAN_SOFT_UNIFIED_SPECS}
+      overview={<HumanOxygenDimensions />}
       className={wide ? '!max-w-none' : ''}
     />
   );
