@@ -45,7 +45,7 @@ export type PetHomeOxyProduct = {
 const IMAGE_PATH = '/images/cn/products/pet-home';
 
 export const PET_HOME_CONTROL_IMAGE: PetHomeOxyImage = {
-  src: `${IMAGE_PATH}/pet-home-control-${IS_CHINA ? 'cn' : 'tw'}-v2.webp`,
+  src: `${IMAGE_PATH}/pet-home-control-${IS_CHINA ? 'cn' : 'tw'}-v3.webp`,
   alt: t('家用寵物氧艙整合式功能控制面板', '家用宠物氧舱集成式功能控制面板'),
 };
 
