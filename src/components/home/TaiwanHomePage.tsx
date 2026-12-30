@@ -266,7 +266,7 @@ function TaiwanHeroBanner() {
         {/* ==========================================
             HERO BRAND PHOTOGRAPHY
 
-            Original image: 1918 × 820
+            Original image: 1942 × 809
             Desktop: original ratio, no cropping
             Mobile: right-aligned animal composition
         ========================================== */}
@@ -276,12 +276,12 @@ function TaiwanHeroBanner() {
           w-full overflow-hidden
           aspect-[4/3]
           sm:aspect-[3/2]
-          lg:aspect-[1918/820]
+          lg:aspect-[1942/809]
         ">
 
           <Image
-            src="/images/tw/bdb-hero-banner.png"
-            alt="BDB 寶的寶品牌形象，兩隻貓咪與一隻柯基"
+            src="/images/tw/bdb-pet-technology-hero.webp"
+            alt="BDB 寶的寶品牌形象，現代動物科技照護空間中的兩隻貓咪與一隻柴犬"
             fill
             priority
             quality={90}
