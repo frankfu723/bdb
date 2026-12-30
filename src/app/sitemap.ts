@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { CN_RFID_ACCESSORIES_HREF } from '@/data/regional/products/cn-rfid-catalog';
 
 import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
 import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
@@ -57,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   if (IS_CHINA) {
-    pages.push('/products/chip-series/pet/glass-tube');
+    pages.push('/products/chip-series/pet/glass-tube', CN_RFID_ACCESSORIES_HREF);
   }
 
   if (PET_HOME_OXY) {

@@ -1,4 +1,5 @@
 import { IS_CHINA } from '@/config/site';
+import { CN_RFID_ACCESSORIES_HREF } from '@/data/regional/products/cn-rfid-catalog';
 import { LIVESTOCK_EAR_TAG } from '@/data/regional/products/livestock';
 import { PET_HOME_OXY } from '@/data/regional/products/pet-home-oxy';
 import { partnerRegions } from '@/data/partnerRegions';
@@ -133,6 +134,11 @@ export const CHIP_LINKS: NavLink[] = [
           title: '宠物玻璃管',
           description: '玻璃封装宠物 RFID 芯片',
           href: '/products/chip-series/pet/glass-tube',
+        },
+        {
+          title: 'RFID 标签与配套组件',
+          description: '读取设备、电子标签、注射器材及精密组件',
+          href: CN_RFID_ACCESSORIES_HREF,
         },
       ]
     : []),

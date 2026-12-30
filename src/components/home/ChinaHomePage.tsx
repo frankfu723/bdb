@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CN_RFID_ACCESSORIES_HREF } from '@/data/regional/products/cn-rfid-catalog';
 import type { ReactNode } from 'react';
 import { ArrowRightIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 import ContactSection from '@/components/ContactSection';
+import ChinaCompanyIntro from '@/components/home/ChinaCompanyIntro';
 import ProductCarousel from '@/components/ProductCarousel';
 import { CN_HOME } from '@/data/regional/cn-home';
 
@@ -151,6 +153,9 @@ function PetProducts() {
             </article>
           ))}
         </div>
+        <div className="mt-7 flex justify-end">
+          <TextLink href={CN_RFID_ACCESSORIES_HREF}>查看 RFID 标签与配套组件</TextLink>
+        </div>
       </div>
     </section>
   );
@@ -159,15 +164,16 @@ function PetProducts() {
 function Manufacturing() {
   const { manufacturing } = CN_HOME;
   return (
-    <section aria-labelledby="cn-manufacturing-title" className="rounded-2xl bg-[#F2F6F3]">
+    <section aria-labelledby="cn-manufacturing-title" className="bg-white">
       <div className={`${CONTAINER} ${SECTION}`}>
         <SectionHeading
           id="cn-manufacturing-title"
           title={manufacturing.title}
           description={manufacturing.description}
-          action={<TextLink href="/about">了解研发与制造</TextLink>}
+          action={<TextLink href="/about">了解硕电</TextLink>}
         />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:gap-7">
+        <ChinaCompanyIntro />
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:gap-7">
           {manufacturing.equipment.map((item) => (
             <article key={item.src} className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white">
               <div className="relative aspect-[4/3]">
@@ -252,19 +258,9 @@ export default function ChinaHomePage() {
     <div className="w-full bg-white font-sans text-[#33443D]">
       <Hero />
       <PetProducts />
-      <Manufacturing />
       <IndustryProducts />
       <OxygenProducts />
-      <section aria-labelledby="cn-about-title" className={SECTION}>
-        <div className={CONTAINER}>
-          <SectionHeading
-            id="cn-about-title"
-            title={CN_HOME.company.title}
-            description={CN_HOME.company.description}
-            action={<TextLink href="/about">认识硕电</TextLink>}
-          />
-        </div>
-      </section>
+      <Manufacturing />
       <section id="contact" className="bg-white">
         <ContactSection />
       </section>

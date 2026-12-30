@@ -9,10 +9,13 @@ import {
 
 import {
   COMPANY_NAME,
+  IS_CHINA,
   SITE_INDEXABLE,
 } from '@/config/site';
 
 import PageHeader from '@/components/PageHeader';
+import { RfidCatalogFeature } from '@/components/products/RfidCatalogGrid';
+import { CN_CATTLE_BOLUS, CN_RFID_ACCESSORIES_HREF } from '@/data/regional/products/cn-rfid-catalog';
 
 import {
   LIVESTOCK_EAR_TAG,
@@ -29,7 +32,7 @@ export const metadata: Metadata = {
   title: `畜牧业电子耳标｜RFID 动物身份识别｜${COMPANY_NAME}`,
 
   description:
-    '硕电提供圆形耳标、牛用耳标、一体式耳标及 UHF 羊用耳标等动物识别产品，面向畜牧养殖、牲畜个体识别与信息追溯应用。',
+    '硕电提供圆形耳标、牛用耳标、一体式耳标、UHF 羊用耳标及牛胃丸等动物识别产品，面向畜牧养殖、牲畜个体识别与信息追溯应用。',
 
   robots: {
     index:
@@ -372,6 +375,19 @@ export default function LivestockPage() {
           </p>
 
         </section>
+
+        {IS_CHINA && (
+          <section id="rumen-bolus" className="scroll-mt-28 border-t border-[#E1E8E3] py-14 md:py-20">
+            <h2 className="mb-8 text-3xl font-semibold text-[#0C3028] md:text-4xl">其他畜牧 RFID 标签</h2>
+            <RfidCatalogFeature product={CN_CATTLE_BOLUS} />
+            <Link
+              href={`${CN_RFID_ACCESSORIES_HREF}#readers`}
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#0C3028] hover:underline"
+            >
+              查看配套读取设备 <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </section>
+        )}
 
         {/* ==========================================
             INDUSTRY APPLICATIONS

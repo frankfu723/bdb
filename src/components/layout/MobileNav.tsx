@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { IS_CHINA } from '@/config/site';
 import { FaChevronDown } from 'react-icons/fa';
 import type { PartnerRegion } from '@/types/locations';
 
@@ -12,6 +13,7 @@ import {
   RESOURCE_LINKS,
   type NavLink,
 } from '@/data/regional/header';
+import { CN_PRODUCT_MENU_GROUPS } from '@/data/regional/product-navigation';
 
 type Props = {
   partnerRegions: PartnerRegion[];
@@ -50,7 +52,7 @@ export default function MobileNav({
   return (
     <nav
       aria-label={NAV_CONTENT.ariaLabel}
-      className="sm:hidden bg-white border-t font-serif font-semibold"
+      className={`sm:hidden bg-white border-t font-serif font-semibold ${IS_CHINA ? 'max-h-[calc(100dvh_-_var(--site-header-height,144px))] overflow-y-auto overscroll-contain' : ''}`}
     >
       <ul className="flex flex-col items-start p-4 space-y-4 text-base text-green-900">
 
@@ -100,21 +102,32 @@ export default function MobileNav({
               className="pl-4 mt-2 space-y-2"
             >
 
-              {/* RFID 晶片系列 */}
-              <div className="tracking-wide text-green-800/80 select-none">
-                {NAV_CONTENT.chipSeries}
-              </div>
-
-              {renderLinks(CHIP_LINKS)}
-
-              <hr className="my-3 border-green-100" />
-
-              {/* 氧艙系列 */}
-              <div className="tracking-wide text-green-800/80 select-none">
-                {NAV_CONTENT.oxySeries}
-              </div>
-
-              {renderLinks(OXY_LINKS)}
+              {IS_CHINA ? (
+                <div className="divide-y divide-[#E1E8E3]">
+                  {CN_PRODUCT_MENU_GROUPS.map((group) => (
+                    <div key={group.id} className="space-y-2 py-3 first:pt-1">
+                      <p className="text-sm font-semibold text-[#557D6C]">
+                        {group.title}
+                      </p>
+                      {renderLinks(group.links)}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  {/* RFID 晶片系列 */}
+                  <div className="tracking-wide text-green-800/80 select-none">
+                    {NAV_CONTENT.chipSeries}
+                  </div>
+                  {renderLinks(CHIP_LINKS)}
+                  <hr className="my-3 border-green-100" />
+                  {/* 氧艙系列 */}
+                  <div className="tracking-wide text-green-800/80 select-none">
+                    {NAV_CONTENT.oxySeries}
+                  </div>
+                  {renderLinks(OXY_LINKS)}
+                </>
+              )}
 
             </div>
           )}

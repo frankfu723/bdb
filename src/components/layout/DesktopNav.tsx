@@ -10,6 +10,7 @@ import {
   ArrowUpRightIcon,
   ArrowRightIcon,
   CpuChipIcon,
+  Squares2X2Icon,
   CubeIcon,
   MapPinIcon,
   DocumentTextIcon,
@@ -27,6 +28,7 @@ import {
   RESOURCE_LINKS,
   type NavLink,
 } from '@/data/regional/header';
+import { CN_PRODUCT_MENU_GROUPS } from '@/data/regional/product-navigation';
 
 // ==================================================
 // TYPES
@@ -96,10 +98,12 @@ function ProductLink({
   item,
   onClose,
   active,
+  compact = false,
 }: {
   item: NavLink;
   onClose: () => void;
   active: boolean;
+  compact?: boolean;
 }) {
   return (
     <Link
@@ -108,18 +112,18 @@ function ProductLink({
       aria-current={active ? 'page' : undefined}
       className={`
         group/product flex items-start
-        justify-between gap-4
-        rounded-sm px-4 py-4
+        justify-between rounded-sm
         transition-colors duration-200
+        ${compact ? 'gap-2 px-2.5 py-2.5 lg:gap-3 lg:px-3' : 'gap-4 px-4 py-4'}
         ${active ? 'bg-[#EDF3EF]' : 'hover:bg-[#F1F5F2]'}
       `}
     >
       <div className="min-w-0">
-        <p className="text-[15px] font-semibold text-[#0C3028]">
+        <p className={`${compact ? 'text-[13px] leading-snug lg:text-[14px]' : 'text-[15px]'} font-semibold text-[#0C3028]`}>
           {item.title}
         </p>
 
-        <p className="mt-1.5 text-[12px] font-normal leading-relaxed text-[#64736B]">
+        <p className={`${compact ? 'mt-1 hidden md:block' : 'mt-1.5'} text-[12px] font-normal leading-relaxed text-[#64736B]`}>
           {item.description}
         </p>
       </div>
@@ -368,18 +372,21 @@ export default function DesktopNav(
     Icon: typeof CpuChipIcon,
     links: NavLink[],
   ) {
-    return (
-      <div className="min-w-0 p-4">
+    const compact = IS_CHINA;
 
-        <div className="mb-2 flex items-center gap-3 px-4 pb-4 pt-2">
+    return (
+      <div className={compact ? 'min-w-0 p-3 lg:p-4' : 'min-w-0 p-4'}>
+
+        <div className={compact
+          ? 'mb-2 flex min-h-[58px] items-center gap-2 border-b border-[#E1E8E3] px-2.5 pb-3 lg:gap-3 lg:px-3'
+          : 'mb-2 flex items-center gap-3 px-4 pb-4 pt-2'}>
 
           <span
-            className="
-              flex h-10 w-10 shrink-0
-              items-center justify-center
-              rounded-sm bg-[#EDF3EF]
-              text-[#557D6C]
-            "
+            className={`
+              flex shrink-0 items-center justify-center
+              rounded-sm bg-[#EDF3EF] text-[#557D6C]
+              ${compact ? 'h-8 w-8 md:h-9 md:w-9' : 'h-10 w-10'}
+            `}
           >
             <Icon
               aria-hidden="true"
@@ -387,12 +394,12 @@ export default function DesktopNav(
             />
           </span>
 
-          <div>
-            <p className="text-[15px] font-semibold text-[#0C3028]">
+          <div className={compact ? 'min-w-0' : undefined}>
+            <p className={`${compact ? 'text-[13px] leading-snug lg:text-[15px]' : 'text-[15px]'} font-semibold text-[#0C3028]`}>
               {title}
             </p>
 
-            <p className="mt-1 text-[10px] tracking-wide text-[#64736B]">
+            <p className={`${compact ? 'mt-1 hidden md:block' : 'mt-1'} text-[10px] tracking-wide text-[#64736B]`}>
               {subtitle}
             </p>
           </div>
@@ -406,6 +413,7 @@ export default function DesktopNav(
               item={item}
               active={isActive(item.href)}
               onClose={closeMenu}
+              compact={compact}
             />
           ))}
         </div>
@@ -546,7 +554,7 @@ export default function DesktopNav(
       aria-label={NAV_CONTENT.ariaLabel}
       className={`
         hidden flex-1 justify-end font-sans
-        ${IS_CHINA ? 'sm:flex' : 'xl:flex'}
+        ${IS_CHINA ? 'relative sm:flex' : 'xl:flex'}
       `}
       onBlur={(event) => {
         if (
@@ -568,7 +576,7 @@ export default function DesktopNav(
 
         {/* 03. PRODUCTS */}
         <li
-          className="relative"
+          className={IS_CHINA ? 'static' : 'relative'}
           onPointerEnter={(event) =>
             handleMouseEnter(
               'products',
@@ -590,9 +598,10 @@ export default function DesktopNav(
           <div
             id="desktop-products-menu"
             className={`
-              absolute left-1/2 top-full
-              z-50 w-[min(560px,calc(100vw_-_32px))]
-              -translate-x-1/2 pt-3
+              absolute top-full z-50 pt-3
+              ${IS_CHINA
+                ? 'right-0 w-[min(872px,calc(100vw_-_48px))]'
+                : 'left-1/2 w-[min(560px,calc(100vw_-_32px))] -translate-x-1/2'}
               transition-all duration-200
               motion-reduce:transition-none
               ${menuVisibility('products')}
@@ -601,44 +610,60 @@ export default function DesktopNav(
             <div className={MENU_PANEL_CLASS}>
 
               {/* Mega Menu Header */}
-              <div className="border-b border-[#E1E8E3] bg-[#F8FAF8] px-6 py-5">
+              <div className={`border-b border-[#E1E8E3] bg-[#F8FAF8] px-6 ${IS_CHINA ? 'py-3' : 'py-5'}`}>
 
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#557D6C]">
                   {NAV_CONTENT.productEyebrow}
                 </p>
 
-                <p className="mt-2 text-lg font-semibold text-[#0C3028]">
+                <p className={`${IS_CHINA ? 'mt-1 text-base' : 'mt-2 text-lg'} font-semibold text-[#0C3028]`}>
                   {NAV_CONTENT.exploreProducts}
                 </p>
 
               </div>
 
               {/* Product Columns */}
-              <div className="grid grid-cols-2 divide-x divide-[#E1E8E3]">
-
-                {renderProductColumn(
-                  NAV_CONTENT.chipSeries,
-                  'RFID Technology',
-                  CpuChipIcon,
-                  CHIP_LINKS,
+              <div className={`grid divide-x divide-[#E1E8E3] ${IS_CHINA ? 'max-h-[55dvh] grid-cols-3 overflow-y-auto overscroll-contain' : 'grid-cols-2'}`}>
+                {IS_CHINA ? (
+                  CN_PRODUCT_MENU_GROUPS.map((group) => (
+                    <div key={group.id} className="min-w-0">
+                      {renderProductColumn(
+                        group.title,
+                        group.subtitle,
+                        group.id === 'applications'
+                          ? CpuChipIcon
+                          : group.id === 'components'
+                            ? Squares2X2Icon
+                            : CubeIcon,
+                        group.links,
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <>
+                    {renderProductColumn(
+                      NAV_CONTENT.chipSeries,
+                      'RFID Technology',
+                      CpuChipIcon,
+                      CHIP_LINKS,
+                    )}
+                    {renderProductColumn(
+                      NAV_CONTENT.oxySeries,
+                      'Oxygen Systems',
+                      CubeIcon,
+                      OXY_LINKS,
+                    )}
+                  </>
                 )}
-
-                {renderProductColumn(
-                  NAV_CONTENT.oxySeries,
-                  'Oxygen Systems',
-                  CubeIcon,
-                  OXY_LINKS,
-                )}
-
               </div>
 
               {/* Mega Menu Footer */}
               <div
-                className="
+                className={`
                   flex items-center justify-between
                   gap-4 border-t border-[#E1E8E3]
-                  bg-[#F8FAF8] px-6 py-4
-                "
+                  bg-[#F8FAF8] px-6 ${IS_CHINA ? 'py-3' : 'py-4'}
+                `}
               >
                 <p className="text-xs text-[#64736B]">
                   {NAV_CONTENT.productCooperation}

@@ -4,6 +4,7 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline';
 
 import { IS_CHINA } from '@/config/site';
 import { CN_PET_GLASS } from '@/data/regional/products/cn-rfid';
+import { CN_RFID_ACCESSORIES_HREF } from '@/data/regional/products/cn-rfid-catalog';
 
 import ContactSection from '@/components/ContactSection';
 import ProductCarousel from '@/components/ProductCarousel';
@@ -357,6 +358,18 @@ export default function PetChipPage() {
             </article>
           )}
 
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-12 sm:px-8 lg:px-12">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-xl border border-[#DCE5DF] bg-[#F7F9F7] p-5 sm:flex-row sm:items-center sm:p-7">
+          <div>
+            <h2 className="text-lg font-semibold text-green-900 sm:text-xl">RFID 标签与配套组件</h2>
+            <p className="mt-2 text-sm leading-7 text-gray-600">浏览 ST800 手持机、电子标签、注射枪及配套器材。</p>
+          </div>
+          <Link href={CN_RFID_ACCESSORIES_HREF} className="inline-flex shrink-0 items-center gap-3 rounded-sm bg-green-900 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+            查看配套产品 <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
