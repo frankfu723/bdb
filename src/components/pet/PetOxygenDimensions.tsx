@@ -5,9 +5,6 @@ const TEXT = {
   title: IS_CHINA ? '设备外形尺寸' : '設備外觀尺寸',
   side: IS_CHINA ? '侧视图' : '側視圖',
   front: IS_CHINA ? '正视图' : '正視圖',
-  note: IS_CHINA
-    ? '尺寸示意图，非工程施工图。'
-    : '尺寸示意圖，非工程施工圖。',
 };
 
 const STROKE = '#33443D';
@@ -126,10 +123,6 @@ export default function PetOxygenDimensions() {
           <p className="-mt-3 text-sm font-medium text-[#64736B]">{TEXT.front}</p>
         </div>
       </div>
-
-      <figcaption className="mt-5 text-center text-xs leading-5 text-[#64736B]">
-        {TEXT.note}
-      </figcaption>
     </figure>
   );
 }
