@@ -44,6 +44,11 @@ export type PetHomeOxyProduct = {
 
 const IMAGE_PATH = '/images/cn/products/pet-home';
 
+export const PET_HOME_CONTROL_IMAGE: PetHomeOxyImage = {
+  src: `${IMAGE_PATH}/pet-home-control-${IS_CHINA ? 'cn' : 'tw'}.webp`,
+  alt: t('家用寵物氧艙整合式功能控制面板', '家用宠物氧舱集成式功能控制面板'),
+};
+
 // ==================================================
 // HOME PET OXYGEN CHAMBER
 // ==================================================
@@ -78,10 +83,7 @@ export const PET_HOME_OXY: PetHomeOxyProduct = {
       src: `${IMAGE_PATH}/pet-home-open.webp`,
       alt: t('家用寵物氧艙內部結構', '家用宠物氧舱内部结构'),
     },
-    {
-      src: `${IMAGE_PATH}/pet-home-control.webp`,
-      alt: t('家用寵物氧艙整合式功能控制面板', '家用宠物氧舱集成式功能控制面板'),
-    },
+    PET_HOME_CONTROL_IMAGE,
   ],
 
   // ==========================================
