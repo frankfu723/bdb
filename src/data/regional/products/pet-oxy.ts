@@ -393,6 +393,15 @@ export type SpecGroup = {
 // TECHNICAL SPECIFICATIONS
 // ==================================================
 
+// Overall external equipment dimensions (mm) and net weight (kg).
+export const PET_OXY_DIMENSIONS_MM = {
+  length: 1245,
+  width: 788,
+  height: 1620,
+} as const;
+
+export const PET_OXY_NET_WEIGHT_KG = 370;
+
 export const PET_OXY_SPEC_GROUPS: SpecGroup[] = [
   {
     title: t(
@@ -405,7 +414,11 @@ export const PET_OXY_SPEC_GROUPS: SpecGroup[] = [
     items: [
       {
         label: t('主機尺寸', '主机尺寸'),
-        value: 'L 120 × W 79 × H 162 cm',
+        value: `L ${PET_OXY_DIMENSIONS_MM.length} × W ${PET_OXY_DIMENSIONS_MM.width} × H ${PET_OXY_DIMENSIONS_MM.height} mm`,
+      },
+      {
+        label: t('淨重', '净重'),
+        value: `${PET_OXY_NET_WEIGHT_KG} kg`,
       },
       {
         label: t('電源', '电源'),
